@@ -20,7 +20,7 @@ const VIBES = [
   V("Midnight", "Dark, wide, floating", "#8b5cff", { tuneSpeed: 4, tuneHuman: 0, eqHpf: 110, eqLow: -2, eqMidF: 380, eqMid: -3.5, eqPres: 2.5, eqAir: .5, ...A.lit, deess: .6, ...C.fet, compThr: -28, compMakeup: 11.8, driveOn: 1, driveMode: 1, drive: .42, wideOn: 1, wide: .32, wideTime: .8, dlyOn: 1, dlyMode: 1, dlyBeats: 1, dlyFb: .28, dlyMix: .17, dlyTone: .4, dlySmear: .35, dlyDuck: .7, revOn: 1, ...R.dark, revMix: .3 }),
   V("Silk", "Natural tune, clean and close", "#4cc9f0", { tuneSpeed: 60, tuneHuman: .7, tuneNatural: 1, tuneSteady: 60, eqHpf: 85, eqMid: -2.5, eqPres: 1.5, eqAir: 1, ...A.lit, ...C.opto, compThr: -27, compMakeup: 11.5, driveOn: 1, driveMode: 1, drive: .15, dlyOn: 1, dlyMode: 1, dlyBeats: .5, dlyFb: .15, dlyMix: .07, dlyTone: .5, dlyDuck: .7, revOn: 1, ...R.plate, revMix: .15 }),
   V("Redline", "Hard tune, blown out, loud", "#ff4d5e", { tuneSpeed: 0, tuneHuman: 0, eqHpf: 130, eqLow: -1, eqMid: -3, eqPres: 4, eqAir: 0, ...A.edge, deess: .75, ...C.fet, compThr: -34, compRatio: 12, compAtt: .1, compRel: 50, compMakeup: 16.4, driveOn: 1, driveMode: 0, drive: .68, driveTone: -.15, wideOn: 1, wide: .3, dlyOn: 1, dlyBeats: .5, dlyFb: .22, dlyMix: .12, dlyTone: .5, dlyDuck: .75, revOn: 1, ...R.plate, revMix: .14 }),
-  V("Broken halo", "Melodic, airy, sad", "#ff7ac6", { tuneSpeed: 14, tuneHuman: .1, eqHpf: 100, eqLow: -1, eqMidF: 350, eqMid: -2.5, eqPres: 2.5, eqAir: 2, ...A.lit, deess: .65, ...C.vox, compThr: -24, compMakeup: 0.3, driveOn: 1, driveMode: 1, drive: .3, wideOn: 1, wide: .3, dlyOn: 1, dlyMode: 1, dlyBeats: .75, dlyFb: .3, dlyMix: .17, dlyTone: .5, dlySmear: .2, dlyDuck: .7, revOn: 1, ...R.hall, revMix: .26 }),
+  V("Broken halo", "Melodic, airy, sad", "#ff7ac6", { tuneSpeed: 14, tuneHuman: .1, eqHpf: 100, eqLow: -1, eqMidF: 350, eqMid: -2.5, eqPres: 2.5, eqAir: 2, ...A.lit, deess: .65, ...C.fet, compThr: -28, compMakeup: 12, driveOn: 1, driveMode: 1, drive: .38, wideOn: 1, wide: .3, dlyOn: 1, dlyMode: 1, dlyBeats: .75, dlyFb: .3, dlyMix: .17, dlyTone: .5, dlySmear: .2, dlyDuck: .7, revOn: 1, ...R.hall, revMix: .26 }),
   V("Zero gravity", "Huge, slow, weightless", "#7ae7c7", { tuneSpeed: 8, tuneHuman: 0, eqHpf: 140, eqLow: -2, eqMid: -3, eqPres: 1.5, eqAir: 2, ...A.lit, deess: .6, ...C.opto, compThr: -30, compMakeup: 13.1, driveOn: 1, driveMode: 1, drive: .25, wideOn: 1, wide: .5, wideTime: 1.2, dlyOn: 1, dlyMode: 1, dlyBeats: 1.5, dlyFb: .45, dlyMix: .2, dlyTone: .4, dlySmear: .8, dlyDuck: .6, revOn: 1, ...R.cloud, revMix: .34 }),
   V("Up close", "Dry, intimate, crisp", "#ffd166", { tuneSpeed: 35, tuneHuman: .5, tuneNatural: 1, eqHpf: 75, eqLow: 1, eqMid: -2, eqPres: 2, eqAir: 1.5, ...A.lit, deess: .7, ...C.vox, compThr: -30, compMakeup: 3.3, driveOn: 1, driveMode: 1, drive: .22, wideOn: 1, wide: .1, revOn: 1, ...R.room, revMix: .1 }),
   V("Ghost choir", "Your own dark harmonies", "#c77dff", { tuneSpeed: 10, tuneHuman: 0, eqHpf: 120, eqMid: -3, eqPres: 1.5, eqAir: 1, ...A.lit, deess: .6, ...C.opto, compThr: -29, compMakeup: 13.4, harmOn: 1, harmType: 1, harmMix: .5, wideOn: 1, wide: .35, dlyOn: 1, dlyMode: 1, dlyBeats: 1, dlyFb: .3, dlyMix: .11, dlySmear: .5, dlyDuck: .7, revOn: 1, ...R.dark, revMix: .3 }),
@@ -79,6 +79,16 @@ const MOVES = [
 const KEYS = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
 const SCALES = [["Major", [0,2,4,5,7,9,11]], ["Minor", [0,2,3,5,7,8,10]], ["Major pentatonic", [0,2,4,7,9]], ["Minor pentatonic", [0,3,5,7,10]], ["Every note", [0,1,2,3,4,5,6,7,8,9,10,11]], ["Harmonic minor", [0,2,3,5,7,8,11]]];
 const INSTRUMENTS = [["Drums", 0], ["808", 1], ["Piano", 2], ["Bell", 3], ["Pad", 4], ["Lead", 5], ["Pluck", 6]];
+// What a new track of each instrument starts with: a place in the room, so a melody never sits there bone dry. Same order as INSTRUMENTS.
+const INST_FX = [
+  { compOn: 1, ...C.fet, compThr: -14, compAtt: 8, compRel: 90, compMakeup: 2, compGrab: 0, revOn: 1, ...R.room, revLowcut: 700, revMix: .05 },
+  {},
+  { eqOn: 1, eqHpf: 110, eqMidF: 350, eqMid: -2, eqAir: 1.5, wideOn: 1, wide: .16, revOn: 1, ...R.hall, revDuck: .2, revMix: .2 },
+  { eqOn: 1, eqHpf: 220, eqAir: -1.5, wideOn: 1, wide: .4, dlyOn: 1, dlyMode: 1, dlyBeats: .75, dlyFb: .35, dlyMix: .2, dlyTone: .4, dlySmear: .3, dlyDuck: .3, revOn: 1, ...R.dark, revDuck: .2, revMix: .34 },
+  { eqOn: 1, eqHpf: 170, eqMidF: 350, eqMid: -2.5, wideOn: 1, wide: .65, wideTime: 1.3, revOn: 1, ...R.cloud, revDecay: 4, revDuck: 0, revMix: .24 },
+  { eqOn: 1, eqHpf: 180, eqAir: -2, driveOn: 1, driveMode: 1, drive: .35, wideOn: 1, wide: .45, dlyOn: 1, dlyBeats: .75, dlyFb: .3, dlyMix: .14, dlyTone: .45, dlyDuck: .5, revOn: 1, ...R.hall, revDuck: .3, revMix: .16 },
+  { eqOn: 1, eqHpf: 160, wideOn: 1, wide: .35, dlyOn: 1, dlyMode: 1, dlyBeats: .75, dlyFb: .4, dlyMix: .22, dlyTone: .5, dlySmear: .2, dlyDuck: .3, revOn: 1, ...R.dark, revDuck: .2, revMix: .26 }
+];
 const KIT = ["Kick", "Snare", "Clap", "Hat", "Open hat", "Rim", "Shaker", "Tom"];
 // Each string is one bar of 16 steps.
 const GROOVES = {
