@@ -142,3 +142,4 @@ details{border-bottom:1px solid var(--line)}summary{display:flex;align-items:cen
 @media(max-width:380px){.fx .dl{--s:132px!important}.kn.sl{padding:0 10px 6px;font-size:13px}.top .ib{width:40px}}
 @media(max-height:500px){.strip .sy,.strip .kn,.strip .gap{display:none}.fader{min-height:110px}.fx .gls,.fx .gls.two{flex-basis:200px}.stage{display:none}.dock{padding:3px 14px}.rec{width:50px;height:50px}.sheet{max-height:94%}.wel canvas{min-height:90px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.row:has(>[data-c]){flex-wrap:nowrap}.row>[data-c]{flex:1;width:auto}
