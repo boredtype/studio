@@ -61,12 +61,11 @@ function qr(text) {
 
 // ---------- the card: a picture the size of a phone screen, for stories and group chats
 async function soundCard(m) {
-  await Promise.all([document.fonts?.load("700 100px Instrument"), document.fonts?.load("600 40px Onest")]).catch(() => {}); const c = document.createElement("canvas"), W = c.width = 1080, H = c.height = 1920, g = c.getContext("2d"), col = m.color;
-  g.fillStyle = "#050406"; g.fillRect(0, 0, W, H); halo(g, W / 2, 560, 760, col, .3); halo(g, W / 2, 1900, 700, col, .14);
-  g.save(); g.translate(W / 2, 520); g.scale(15, 15); g.fillStyle = col; g.fill(new Path2D(markOf(m.name))); g.restore(); g.textAlign = "center"; g.fillStyle = "#fff"; g.fontStretch = "condensed";
-  let z = 168; do { g.font = `700 ${z}px Instrument,Onest,sans-serif`; z -= 6; } while (z > 60 && g.measureText(m.name).width > W - 130); g.fillText(m.name, W / 2, 1010); g.fillStyle = "#cfc9d7"; g.font = "600 46px Onest,sans-serif"; g.fillText(m.by ? `A vocal sound by ${m.by}` : "A vocal sound", W / 2, 1090, W - 120);
+  await Promise.all([document.fonts?.load("850 100px Archivo")]).catch(() => {}); const c = document.createElement("canvas"), W = c.width = 1080, H = c.height = 1920, g = c.getContext("2d"), [, body, col, white] = fam(hue(m.color));
+  g.fillStyle = "#000"; g.fillRect(0, 0, W, H); { const G = g.createRadialGradient(W * .7, 200, 40, W / 2, 500, 1150); G.addColorStop(0, white); G.addColorStop(.3, col); G.addColorStop(.75, body); G.addColorStop(1, body); g.save(); g.shadowColor = body; g.shadowBlur = 160; g.fillStyle = G; g.beginPath(); g.roundRect(70, 250, W - 140, 800, 90); g.fill(); g.restore(); } g.textAlign = "center"; g.fillStyle = "#000"; g.fontStretch = "expanded";
+  let z = 168; do { g.font = `850 ${z}px Archivo,sans-serif`; z -= 6; } while (z > 60 && g.measureText(m.name).width > W - 260); g.fillText(m.name, W / 2, 690); g.fontStretch = "normal"; g.font = "700 46px Archivo,sans-serif"; g.fillText(m.by ? `A vocal sound by ${m.by}` : "A vocal sound", W / 2, 790, W - 260);
   const M = qr(soundLink(m)), box = 540, x0 = (W - box) / 2, y0 = 1170, s = Math.floor((box - 44) / M.length), o = (box - s * M.length) / 2; g.fillStyle = "#fff"; g.beginPath(); g.roundRect(x0, y0, box, box, 44); g.fill(); g.fillStyle = "#000"; M.forEach((r, y) => r.forEach((v, x) => v && g.fillRect(Math.round(x0 + o) + x * s, Math.round(y0 + o) + y * s, s, s)));
-  g.fillStyle = "#fff"; g.font = "650 44px Onest,sans-serif"; g.fillText("Scan it to hear it on your own voice", W / 2, 1792); g.fillStyle = "#b4adbc"; g.font = "600 36px Onest,sans-serif"; g.fillText(BRAND, W / 2, 1852);
+  g.fillStyle = "#fff"; g.font = "650 44px Archivo,sans-serif"; g.fillText("Scan it to hear it on your own voice", W / 2, 1792); g.fillStyle = "#b4adbc"; g.font = "600 36px Archivo,sans-serif"; g.fillText(BRAND, W / 2, 1852);
   const blob = await new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(Error("The card couldn't be made. Send the link instead.")), "image/png")); return new File([blob], fileName(m.name, "Sound") + ".png", { type: "image/png" });
 }
 
@@ -88,13 +87,13 @@ function shareSheet(m) {
 }
 
 // ---------- receiving
-const tileOf = (m, attr, cls = "") => `<button class="vb${cls}" ${attr} style="--v:${m.color}">${cover(m.name)}<b>${esc(m.name)}</b><small>${m.by ? "by " + esc(m.by) : m.hint || "Your sound"}</small></button>`;
+const tileOf = (m, attr, cls = "") => `<button class="vb${cls}" ${attr} style="--c:${hue(m.color)}"><b>${esc(m.name)}</b><small>${m.by ? "by " + esc(m.by) : m.hint || "Your sound"}</small></button>`;
 const sungTrack = () => { const has = t => t?.type === "vocal" && t.clips.some(c => !c.mute); return has(tr()) ? tr() : song?.tracks.find(has); };
 // Finds a voice to try a sound on: the open song, else the latest song with one, else the demo.
 async function toVoice() { if (!song || !sungTrack()) { const s = (await Host.list().catch(() => [])).find(s => s.tracks.some(t => t.type === "vocal" && t.clips.length)); setMe({ ready: 1 }); if (s) { if (song) await save(); await openSong(s.id); } else await demo(); } const t = sungTrack(); if (t && sel !== t.id) { sel = t.id; selClip = null; draw(); } return t; }
 async function incoming(s) {
   const had = song && sungTrack() || (await Host.list().catch(() => [])).some(q => q.tracks.some(t => t.type === "vocal" && t.clips.length)), on = FX.filter(f => f.id !== "fit" && s.p[f.on]).map(f => f.type);
-  over("Someone sent you a sound", `<div class="inc" style="--v:${s.color}">${glyph(s.name)}<h1>${esc(s.name)}</h1><p>${s.by ? "by " + esc(s.by) : "A vocal sound"}</p>${on.length ? `<small>${on.join(", ")}</small>` : ""}</div><button class="big lite" data-n="hear">${ic.play} ${had ? "Hear it on my voice" : "Hear it on a demo voice"}</button><button class="big alt" data-n="keep">${ic.plus} Keep it</button>${appleTab ? `<button class="big ghost" data-n="copy">Copy it for the home screen app</button>` : ""}`, async (b, el) => {
+  over("A sound for you", `<div class="inc" style="--c:${hue(s.color)}"><h1>${esc(s.name)}</h1><p>${s.by ? "by " + esc(s.by) : "A vocal sound"}</p>${on.length ? `<small>${on.join(", ")}</small>` : ""}</div><button class="big lite" data-n="hear">${ic.play} ${had ? "Hear it on my voice" : "Hear it on a demo voice"}</button><button class="big alt" data-n="keep">${ic.plus} Keep it</button>${appleTab ? `<button class="big ghost" data-n="copy">Copy it for the home screen app</button>` : ""}`, async (b, el) => {
     const n = b.dataset.n; if (n === "copy") return await copyLink({ ...s }, "Copied. In the app, open You, then Your sounds, and paste it."); if (n === "keep") { keepSound(s); clearInbox(); el.remove(); if (!me?.ready) { setMe({ ready: 1 }); await home(); } else if (sheet?.kind === "vibes") openSheet("vibes"); return toast("Kept. It's under Mine in every song.", 3500); }
     clearInbox(); el.remove(); const t = await toVoice(); if (t) await startBattle(t, [nowSound(t), s]);
   });
@@ -137,7 +136,7 @@ async function startBattle(t, list, blind = false) {
 function hearBattle(A, i) { const m = A.list[i], t = song.tracks.find(t => t.id === A.t); if (!m || !t) return; A.cur = i; tryOut(t.id, { ...m.p, gain: clamp((t.p.gain ?? 1) * m.trim, 0, 4) }); sheet.el.querySelectorAll("[data-b]").forEach(b => b.classList.toggle("on", +b.dataset.b === i)); if (!st[1]) { seek(A.at); play(); } }
 SHEETS.battle = (el, A) => {
   const t = song.tracks.find(t => t.id === A?.t); if (!t) return; const w = A.list[A.win], hide = A.blind && !w, L = "ABCDEF";
-  return { title: w ? `${esc(w.name)} wins` : A.list.length === 2 && !A.blind ? "Which one?" : "Preset battle", in: 1, html: `<p class="note bnote">${w ? w.by ? `Made by ${esc(w.by)}.` : "" : "Tap one to hear it."}</p><div class="vibes btl">${A.list.map((m, i) => hide ? `<button class="vb ltr" data-b="${i}" style="--v:${COLORS[i]}"><b>${L[i]}</b></button>` : tileOf(m, `data-b="${i}"`, A.win === i ? " won" : "")).join("")}</div>`,
+  return { title: w ? `${esc(w.name)} wins` : A.list.length === 2 && !A.blind ? "Which one?" : "Preset battle", in: 1, html: `<p class="note bnote">${w ? w.by ? `Made by ${esc(w.by)}.` : "" : "Tap one to hear it."}</p><div class="vibes btl">${A.list.map((m, i) => hide ? `<button class="vb ltr" data-b="${i}" style="--c:${FAM[i][2]}"><b>${L[i]}</b></button>` : tileOf(m, `data-b="${i}"`, A.win === i ? " won" : "")).join("")}</div>`,
     foot: w ? `<button class="big alt" data-k="again">Go again</button><button class="big" data-k="use">${ic.chk} Use it</button>` : A.blind ? `<button class="big" data-k="win">${ic.star} This one wins</button>` : `<button class="big alt" data-k="no">Not now</button><button class="big" data-k="use">${ic.chk} Use this one</button>`,
     on(b) { if (A.cur >= 0) hearBattle(A, A.cur); b.parentNode.addEventListener("click", async e => { const q = e.target.closest("[data-b]"), k = e.target.closest("[data-k]")?.dataset.k, m = A.list[A.cur]; try {
       if (q) return hearBattle(A, +q.dataset.b); if (!k) return; if (k === "no") return closeSheet(); if (!m) return toast("Listen to them first"); if (k === "win") { A.win = A.cur; return openSheet("battle", A); } if (k === "again") { closeSheet(); return pickBattle(t); }
