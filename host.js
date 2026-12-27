@@ -60,11 +60,13 @@ function peaksOf(data, frames) {
   return out;
 }
 function put(id, data, ch) {
+  for (const k of savedAudio) if (k.endsWith("/" + id)) savedAudio.delete(k);   // new sound on this number: what is stored under it is old
   src.set(id, { data, ch, frames: data.length / ch }); const m = { t: "src", id, ch, data };
   node ? node.port.postMessage(m) : pending.push(m); return { id, ch, frames: data.length / ch, peaks: peaks(id) };
 }
 const db = () => new Promise((ok, no) => { const r = indexedDB.open("takehouse", 1); r.onupgradeneeded = () => { r.result.createObjectStore("songs"); r.result.createObjectStore("audio"); }; r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
 const tx = async (store, mode, fn) => { const d = await db(); return new Promise((ok, no) => { const t = d.transaction(store, mode), q = fn(t.objectStore(store)); t.oncomplete = () => { d.close(); ok(q?.result); }; t.onerror = t.onabort = () => { d.close(); no(t.error); }; }); };
+let saving = Promise.resolve();
 const savedAudio = new Set(), memSongs = new Map(), memAudio = new Map();   // the two maps hold only what the browser refused to store
 
 function wav24(L, R) {
@@ -196,15 +198,19 @@ window.Host = {
     return data.byteLength;
   },
   // Every save tries again, so freeing up space is enough. Returns whether the song is really stored.
-  async save(song, ids) {
+  // One save at a time. `tidy`: ids is everything the song uses, so other audio stored for it can go.
+  save(song, ids, tidy) { const copy = structuredClone(song); return (saving = saving.then(() => this.write(copy, ids, tidy), () => this.write(copy, ids, tidy))); },
+  async write(song, ids, tidy) {
     let ok = true; navigator.storage?.persist?.().catch(() => {});
-    for (const id of ids) { const k = song.id + "/" + id, s = src.get(id); if (!s || savedAudio.has(k)) continue; try { await tx("audio", "readwrite", o => o.put({ data: s.data, ch: s.ch }, k)); savedAudio.add(k); memAudio.delete(k); } catch { ok = false; memAudio.set(k, s); } }
-    const copy = structuredClone(song); try { await tx("songs", "readwrite", o => o.put(copy, song.id)); } catch { ok = false; } ok ? memSongs.delete(song.id) : memSongs.set(song.id, copy); return ok;
+    for (const id of ids) { const k = song.id + "/" + id, s = src.get(id); if (!s || savedAudio.has(k)) continue; try { await tx("audio", "readwrite", o => o.put({ data: s.data, ch: s.ch }, k)); if (src.get(id) === s) savedAudio.add(k); memAudio.delete(k); } catch { ok = false; memAudio.set(k, s); } }
+    try { await tx("songs", "readwrite", o => o.put(song, song.id)); } catch { ok = false; } ok ? memSongs.delete(song.id) : memSongs.set(song.id, song);
+    if (ok && tidy) try { const at = song.id + "/", keep = new Set(ids.map(i => at + i)), old = (await tx("audio", "readonly", o => o.getAllKeys(IDBKeyRange.bound(at, at + "\uffff")))).filter(k => !keep.has(k)); for (const k of old) { savedAudio.delete(k); memAudio.delete(k); await tx("audio", "readwrite", o => o.delete(k)); } } catch {}
+    return ok;
   },
   async list() { const a = await tx("songs", "readonly", o => o.getAll()).catch(() => []); return [...a.filter(s => !memSongs.has(s.id)), ...memSongs.values()].sort((p, q) => q.saved - p.saved); },
   async loadAudio(songId, ids) {
     for (const i of [...src.keys()]) this.free(i); const out = {};
-    for (const id of ids) { const k = songId + "/" + id; let s = memAudio.get(k); if (!s) try { s = await tx("audio", "readonly", o => o.get(k)); } catch {} if (s) { savedAudio.add(k); out[id] = put(id, s.data, s.ch); } } return out;
+    for (const id of ids) { const k = songId + "/" + id; let s = memAudio.get(k); if (!s) try { s = await tx("audio", "readonly", o => o.get(k)); } catch {} if (s) { out[id] = put(id, s.data, s.ch); if (!memAudio.has(k)) savedAudio.add(k); } } return out;
   },
   async remove(songId) { memSongs.delete(songId); for (const k of [...memAudio.keys()]) if (k.startsWith(songId + "/")) memAudio.delete(k); try { await tx("songs", "readwrite", o => o.delete(songId)); await tx("audio", "readwrite", o => o.delete(IDBKeyRange.bound(songId + "/", songId + "/\uffff"))); } catch {} }
 };
