@@ -45,7 +45,7 @@ const clipNow = () => trk()?.clips.find(c => c.pat === U.pid && st[0] >= c.start
 let seen = -1, seenAt = 0;   // the engine reports its position every 20 ms or so; between reports it is worked out
 function where() { const c = clipNow(), n = performance.now(); if (!st[1] || !c) return -1; if (st[0] !== seen) { seen = st[0]; seenAt = n; } return ((st[0] + Math.min(80, n - seenAt) * SR / 1000 - c.start + c.off) / (spb() / 4)) % (cur().bars * 16); }
 // The settings a sound brings for its track. Kept if the person has changed them since.
-const MINE = ["gain", "pan", "mute", "solo", "pocket"], bare2 = p => JSON.stringify(Object.keys(p).filter(k => !MINE.includes(k)).sort().map(k => [k, p[k]]));
+const MINE = ["gain", "pan", "mute", "solo", "pocket", "sendRev", "sendDly"], bare2 = p => JSON.stringify(Object.keys(p).filter(k => !MINE.includes(k)).sort().map(k => [k, p[k]]));
 function wear(t, was, now) { if (bare2(t.p) !== bare2(was || {})) return; t.p = { ...Object.fromEntries(MINE.filter(k => k in t.p).map(k => [k, t.p[k]])), ...now }; }
 const fxOf = q => (q.inst === 9 ? kitOf(q).fx : q.inst === 7 ? got(() => soundOf(q.snd).sound.fx) : INST_FX[q.inst]) || {};
 let liveN = 0; async function liveSound() { const q = cur(), t = trk(), n = ++liveN; if (q.inst < 7 || !t) return; const rows = await soundRows(q); if (n === liveN && song.pats[U.pid]) Host.cmd(rows.map(([i, v]) => [24, t.id, i, v])); }

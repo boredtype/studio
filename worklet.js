@@ -3,7 +3,7 @@ const imports = m => { const o = {}; for (const i of WebAssembly.Module.imports(
 registerProcessor("takehouse", class extends AudioWorkletProcessor {
   constructor(o) {
     super(); const m = new WebAssembly.Module(o.processorOptions.wasm), x = this.x = new WebAssembly.Instance(m, imports(m)).exports;
-    x._initialize && x._initialize(); x.th_sound_init(); this.t = x.th_create(sampleRate); this.i = x.malloc(4096); this.l = x.malloc(4096); this.r = x.malloc(4096); this.s = x.malloc(1280); this.n = 0;
+    x._initialize && x._initialize(); x.th_sound_init(); this.t = x.th_create(sampleRate); this.i = x.malloc(4096); this.l = x.malloc(4096); this.r = x.malloc(4096); this.s = x.malloc(1600); this.n = 0;
     this.port.onmessage = e => this.msg(e.data); this.port.postMessage({ t: "ready" });
   }
   msg(d) {
@@ -25,7 +25,7 @@ registerProcessor("takehouse", class extends AudioWorkletProcessor {
     if (a) new Float32Array(x.memory.buffer, this.i, n).set(a);
     x.th_process(this.t, a ? this.i : 0, this.l, this.r, n); const b = x.memory.buffer;
     o[0].set(new Float32Array(b, this.l, n)); (o[1] || o[0]).set(new Float32Array(b, this.r, n));
-    if (++this.n % 8 === 0) { x.th_state(this.t, this.s); this.port.postMessage({ t: "s", s: new Float64Array(x.memory.buffer, this.s, 160).slice() }); }
+    if (++this.n % 8 === 0) { x.th_state(this.t, this.s); this.port.postMessage({ t: "s", s: new Float64Array(x.memory.buffer, this.s, 200).slice() }); }
     if (this.live && this.n % 96 === 0) { x.th_rec_grow(this.t); this.tape(); }
     return true;
   }
