@@ -636,5 +636,162 @@ const LOOPS = [
   { id: "crate-dig", name: "Crate dig", style: "Old school", mood: "Dark", bpm: 88, key: 0, c: 0, swing: .35, mix: { bass: .45 }, chords: "c c f g c c ab g",
     parts: { bass: { play: ["upright-bass", "butter"], notes: "0:0-3 3:0-1 6:3-2 8:5-2 10:7-3 14:3-2 | 0:0-3 3:0-1 6:-2-2 8:0-6 | 0:0-3 3:0-1 6:3-2 8:7-2 10:10-3 14:7-2 | 0:0-3 3:0-1 6:3-2 8:7-6 | =1 | =2 | 0:0-3 3:0-1 6:4-2 8:7-2 10:11-3 14:7-2 | 0:0-3 3:0-1 6:-2-2 8:0-6" } } },
   { id: "front-steps", name: "Front steps", style: "Old school", mood: "Chill", bpm: 94, key: 2, major: 1, c: 6, swing: .3, mix: { lead: .5 }, chords: "f e d c f e d g",
-    parts: { lead: { play: ["vibes", "moonstone"], notes: "2:a5! 4:c6 5:a5 7:g5-3 10:e5 12:c5-3 | 2:b5! 4:g5 5:e5 7:d5-6 | 2:a5! 4:f5 5:d5 7:c5-3 10:d5 12:f5-3 | 0:e5-3! 3:g5-8 | 2:a5! 4:c6 5:e6 7:c6-3 10:a5 12:g5-3 | 2:b5! 4:g5 5:b5 7:e5-6 | 2:f5! 4:a5 5:c6 7:a5-3 10:f5 12:e5-3 | 0:d5-3! 3:b4-8" } } }
+    parts: { lead: { play: ["vibes", "moonstone"], notes: "2:a5! 4:c6 5:a5 7:g5-3 10:e5 12:c5-3 | 2:b5! 4:g5 5:e5 7:d5-6 | 2:a5! 4:f5 5:d5 7:c5-3 10:d5 12:f5-3 | 0:e5-3! 3:g5-8 | 2:a5! 4:c6 5:e6 7:c6-3 10:a5 12:g5-3 | 2:b5! 4:g5 5:b5 7:e5-6 | 2:f5! 4:a5 5:c6 7:a5-3 10:f5 12:e5-3 | 0:d5-3! 3:b4-8" } } },
+  // Sets: a melody, chords, an 808 and drums under one name. Each is listed on its own and they go together.
+  { id: "late-checkout", name: "Late checkout", style: "Club", mood: "Chill", bpm: 122, key: 5, kit: "rooftop", swing: .25, c: 4, mix: { drums: 1, bass: 1.16, keys: .22, lead: .53 }, chords: "f f c c ab ab bb g",
+    drums: { k: "X...X...X...X...", c: "....X.......X...", o: "..x...x...x...x.", h: "x.xxx.xxx.xxx.xx", r: "...x......x..... .......x..x....." , p: "................ ..............x." },
+    parts: {
+      bass: { play: ["finger-bass", "butter"], notes: "0:0-2 3:0-2 6:7-2 10:10-1 11:12-2 14:7-2 | 0:0-2 3:0-2 6:7-2 9:3-2 12:5-2 14:7-2 | =1 | 0:0-2 3:0-2 6:7-2 9:-2-2 12:-5-2 14:-4-2 | 0:0-2 3:0-2 6:7-2 10:9-1 11:12-2 14:7-2 | 0:0-2 3:0-2 6:7-2 9:4-2 12:2-2 14:4-2 | 0:0-2 3:0-2 6:7-2 10:10-1 11:12-2 14:7-2 | 0:0-2 3:0-2 6:7-2 9:3-2 12:1-2 14:3-2" },
+      keys: { play: ["reed-keys", "vhs"], notes: "0:ab3+c4+eb4+g4-3! 6:ab3+c4+eb4+g4-1? 7:ab3+c4+eb4+g4-3 13:ab3+c4+eb4-2? | =1 | 0:g3+bb3+eb4-3! 6:g3+bb3+eb4-1? 7:g3+bb3+eb4+f4-3 13:g3+bb3+eb4-2? | =3 | 0:g3+c4+eb4-3! 6:g3+c4+eb4-1? 7:g3+c4+eb4+ab4-3 13:g3+c4+eb4-2? | =5 | 0:ab3+c4+d4+f4-3! 6:ab3+c4+d4+f4-1? 7:ab3+bb3+d4+f4-3 13:ab3+bb3+d4-2? | 0:f3+bb3+d4-3! 6:f3+bb3+d4-1? 7:f3+bb3+d4+g4-7" },
+      lead: { play: ["sax", "siren-song"], notes: "2:c4-2! 4:eb4-2 6:f4-6 13:eb4-2 | 0:c4-8! 10:bb3-2 12:c4-4 | 2:eb4-2! 4:g4-2 6:bb4-6 13:g4-2 | 0:f4-4! 4:eb4-8 | 2:c4-2! 4:eb4-2 6:ab4-6 13:g4-2 | 0:eb4-8! 10:c4-2 12:eb4-4 | 0:f4-3! 3:d4-3 6:bb3-6 13:c4-2 | 0:d4-10!" }
+    } },
+  { id: "last-tram", name: "Last tram", style: "Club", mood: "Dark", bpm: 133, key: 10, kit: "nineclub", swing: .55, c: 0, mix: { drums: 1.08, bass: .39, lead: .51, keys: .27 }, chords: "c c ab bb c c eb d",
+    drums: { k: "X.........x..... ...x......x.....", s: "....X.......X...", h: "x.x.x.x.x.x.x.x. x.x.xxx.x.x.x.x.", o: "..............x. ......x.........", r: ".......x.x...... .......x......x.", z: "xxxxxxxxxxxxxxxx" },
+    parts: {
+      bass: { play: ["black-water"], notes: "0:12-3 6:12-2 10:12-1 11:15-2 14:12-2 | 3:12-4 8:10-2 10:12-4 | 0:12-3 6:12-2 10:12-1 11:16-2 14:12-2 | 3:12-4 8:9-2 10:12-4 | =1 | =2 | 0:12-3 6:12-2 10:12-1 11:14-2 14:12-2 | 0:5-4 6:5-2 8:5-4 13:8-3" },
+      lead: { play: ["vocal-chops", "talk-to-me"], notes: "0:g5-1! 3:g5-1 6:bb5-2 9:g5-1 11:eb5-2 14:c5-2 | 3:eb5-2! 6:f5-2 9:eb5-1 11:c5-4 | 0:ab5-1! 3:ab5-1 6:c6-2 9:ab5-1 11:eb5-2 14:c5-2 | 3:d5-2! 6:f5-2 9:d5-1 11:bb4-4 | =1 | =2 | 0:bb5-1! 3:bb5-1 6:g5-2 9:bb5-1 11:g5-2 14:eb5-2 | 0:g5-4! 6:f5-2 9:d5-6" },
+      keys: { play: ["quick-stab"], notes: "3:g4+bb4+eb5! 11:g4+bb4+eb5? | 3:g4+c5+eb5! 9:g4+bb4+d5 | 3:g4+c5+eb5! 11:g4+c5+eb5? | 3:f4+bb4+d5! 9:f4+bb4+d5 | =1 | =2 | 3:g4+bb4+eb5! 11:g4+bb4+eb5? | 3:g4+bb4+d5! 9:f4+bb4+d5" }
+    } },
+  { id: "black-sand", name: "Black sand", style: "Latin", mood: "Dark", bpm: 92, key: 11, kit: "backseat", c: 7, mix: { drums: 1.1, bass: .44, keys: .29, lead: .28 }, chords: "c c ab ab f f g g",
+    drums: { k: "X...x...X...x...", s: "...x..x....x..x. ...x..x....x..xx", h: "x.x.x.x.x.x.x.x. x.x.x.x.x.x.t.x.", q: "................ ..........x..x.." },
+    parts: {
+      bass: { play: ["low-tide"], notes: "0:0-3 3:0-3 6:0-6 14:3-2 | 0:0-3 3:0-3 6:0-6 14:-2-2 | 0:0-3 3:0-3 6:0-6 14:4-2 | 0:0-3 3:0-3 6:0-6 12:2-4 | 0:0-3 3:0-3 6:0-6 14:3-2 | 0:0-3 3:0-3 6:0-6 14:2-2 | 0:0-3 3:0-3 6:0-6 14:3-2 | 0:0-3 3:0-3 6:0-6 12:-2-4" },
+      keys: { play: ["nylon", "dew"], notes: "0:c4+g4+eb5-3! 3:c4+g4-3 6:eb5-2 8:d5-2 10:c5-2 12:g4-4 | 0:c4+g4+eb5-3! 3:c4+g4-3 6:f5-2 8:eb5-2 10:d5-2 12:c5-4 | 0:ab3+eb4+c5-3! 3:ab3+eb4-3 6:c5-2 8:bb4-2 10:ab4-2 12:eb4-4 | 0:ab3+eb4+c5-3! 3:ab3+eb4-3 6:eb5-2 8:d5-2 10:c5-2 12:ab4-4 | 0:f3+c4+ab4-3! 3:f3+c4-3 6:ab4-2 8:g4-2 10:f4-2 12:c4-4 | 0:f3+c4+ab4-3! 3:f3+c4-3 6:c5-2 8:bb4-2 10:ab4-2 12:f4-4 | 0:g3+d4+bb4-3! 3:g3+d4-3 6:bb4-2 8:ab4-2 10:g4-2 12:d4-4 | 0:g3+d4+bb4-3! 3:g3+d4-3 6:d5-2 8:bb4-2 10:g4-4" },
+      lead: { play: ["night-whistle"], notes: "0:g5-8! 8:ab5-2 10:g5-6 | 0:eb5-6! 6:d5-2 8:c5-8 | 0:c5-4! 4:eb5-4 8:ab5-8 | 0:g5-6! 6:f5-2 8:eb5-8 | 0:f5-8! 8:g5-2 10:ab5-6 | 0:c6-6! 6:bb5-2 8:ab5-8 | 0:g5-8! 8:f5-2 10:d5-6 | 0:d5-3! 3:f5-3 6:g5-8" }
+    } },
+  { id: "scooter", name: "Scooter", style: "Latin", mood: "Bright", bpm: 118, key: 7, major: 1, kit: "heat", c: 2, mix: { drums: 1.11, bass: .38, lead: .44, keys: .42 }, chords: "a f c g a f g g",
+    drums: { k: "X...x...x...x...", s: "...X..X....X..X. ...X..X....X..X. ...X..X....X..X. ...X..X...xX.xX.", z: "x.x.x.x.x.x.x.x.", p: "................ ......x..x..x...", w: "...x..x....x..x." },
+    parts: {
+      bass: { play: ["rubber-band"], notes: "0:0-2 3:0-1 6:0-2 8:7-2 11:7-1 14:0-2 | 0:0-2 3:0-1 6:0-2 8:7-2 11:4-1 14:2-2 | =1 | 0:0-2 3:0-1 6:0-2 8:7-2 11:4-1 14:-2-2 | =1 | =2 | =1 | 0:0-2 3:0-1 6:0-2 8:5-2 11:4-1 14:2-2" },
+      lead: { play: ["steel-drum", "pogo"], notes: "0:e5! 2:a5 3:c6 6:b5 8:a5 11:e5 14:g5 | 0:f5! 2:a5 3:c6 6:d6 8:c6 11:a5-4 | 0:e5! 2:g5 3:c6 6:b5 8:g5 11:e5 14:g5 | 0:d5! 2:g5 3:b5 6:a5 8:g5 11:d5-4 | =1 | 0:f5! 2:a5 3:c6 6:e6 8:d6 11:c6-4 | 0:b5! 2:d6 3:g6 6:e6 8:d6 11:b5 14:c6 | 0:d6-3! 3:b5-3 6:g5-8" },
+      keys: { play: ["accordion", "chapel-club"], notes: "2:a4+c5+e5-1 6:a4+c5+e5-1 10:a4+c5+e5-1 14:a4+c5+e5-1 | 2:a4+c5+f5-1 6:a4+c5+f5-1 10:a4+c5+f5-1 14:a4+c5+f5-1 | 2:g4+c5+e5-1 6:g4+c5+e5-1 10:g4+c5+e5-1 14:g4+c5+e5-1 | 2:g4+b4+d5-1 6:g4+b4+d5-1 10:g4+b4+d5-1 14:g4+b4+d5-1 | =1 | =2 | =4 | 2:g4+b4+d5-1 6:g4+b4+d5-1 8:g4+b4+d5-6!" }
+    } },
+  { id: "glitter-bomb", name: "Glitter bomb", style: "Hyperpop", mood: "Hype", bpm: 156, key: 1, kit: "basement", c: 1, mix: { drums: .99, bass: .43, lead: .45, keys: .57 }, chords: "ab bb c c ab bb eb g",
+    drums: { k: "X...X...X...X... X...X...X..X.X.X", c: "....X.......X... ....X.......X.XX", o: "..x...x...x...x.", v: "xxxxxxxxxxxxxxxx", y: "x............... ................ ................ ................" },
+    parts: {
+      bass: { play: ["acid-rain"], notes: "2:0-1 3:0-1 6:0-1 7:12-1 10:0-1 11:0-1 14:0-1 15:12-1 | =1 | =1 | 2:0-1 3:0-1 6:0-1 7:12-1 10:3-1 11:3-1 14:-2-1 15:-2-1 | =1 | =1 | =1 | 2:0-1 3:0-1 6:0-1 7:12-1 10:3-1 11:3-1 14:5-1 15:7-1" },
+      lead: { play: ["sugar-rush"], notes: "0:c6-3! 3:eb6-3 6:c6-2 8:ab5-4 12:bb5-4 | 0:d6-3! 3:f6-3 6:d6-2 8:bb5-8 | 0:eb6-3! 3:g6-3 6:eb6-2 8:c6-4 12:d6-4 | 0:c6-12! | 0:c6-3! 3:eb6-3 6:ab6-2 8:g6-4 12:eb6-4 | 0:f6-3! 3:d6-3 6:bb5-2 8:d6-8 | 0:g6-4! 4:f6-2 6:eb6-4 10:bb5-6 | 0:d6-12!" },
+      keys: { play: ["skyline"], notes: "2:c4+eb4+ab4-1 6:c4+eb4+ab4-1 10:c4+eb4+ab4-1 14:c4+eb4+ab4-1 | 2:d4+f4+bb4-1 6:d4+f4+bb4-1 10:d4+f4+bb4-1 14:d4+f4+bb4-1 | 2:c4+eb4+g4-1 6:c4+eb4+g4-1 10:c4+eb4+g4-1 14:c4+eb4+g4-1 | =3 | =1 | =2 | 2:bb3+eb4+g4-1 6:bb3+eb4+g4-1 10:bb3+eb4+g4-1 14:bb3+eb4+g4-1 | 2:bb3+d4+g4-1 6:bb3+d4+g4-1 10:bb3+d4+f4-1 14:bb3+d4+g4-1" }
+    } },
+  { id: "bus-window", name: "Bus window", style: "Lo-fi", mood: "Sad", bpm: 74, key: 2, kit: "lamplight", swing: .6, c: 3, mix: { drums: 1.5, bass: .56, keys: .39, lead: .48 }, chords: "c f bb eb ab f g g",
+    drums: { k: "X......x..x..... X......x.x......", s: "....X.......X... ....X..o....X...", h: "x.x.x.x.x.x.x.x. x.x.x.xxx.x.x.x.", r: "................ ..............o." },
+    parts: {
+      bass: { play: ["upright-bass", "butter"], notes: "0:0-7 8:7-4 12:3-4 | 0:0-7 8:7-4 12:5-4 | 0:0-7 8:7-4 12:4-4 | 0:0-7 8:7-4 12:4-4 | 0:0-7 8:7-4 12:-3-4 | 0:0-7 8:7-4 12:3-4 | 0:0-7 8:5-4 12:3-4 | 0:0-7 8:-5-4 12:-2-4" },
+      keys: { play: ["tape-piano", "vhs"], notes: "0:bb3+d4+eb4+g4-8 9:c4-1? 10:eb4-1? 11:g4-4? | 0:ab3+c4+eb4+g4-8 9:c4-1? 10:eb4-1? 11:ab4-4? | 0:ab3+c4+d4+f4-8 9:bb3-1? 10:d4-1? 11:f4-4? | 0:g3+bb3+d4+f4-8 9:bb3-1? 10:d4-1? 11:g4-4? | 0:g3+c4+eb4-8 9:c4-1? 10:eb4-1? 11:g4-4? | =2 | 0:f3+ab3+c4+d4-8 9:bb3-1? 10:d4-1? 11:f4-4? | 0:f3+bb3+d4-14" },
+      lead: { play: ["muted-trumpet", "siren-song"], notes: "4:g5-3! 7:f5-1 8:eb5-6 14:d5-2 | 0:c5-6! 8:ab5-3 11:g5-5 | 4:f5-3! 7:eb5-1 8:d5-6 14:f5-2 | 0:g5-10! | 4:eb5-3! 7:g5-1 8:c6-6 14:bb5-2 | 0:ab5-6! 8:g5-3 11:f5-5 | 0:d5-6! 8:f5-3 11:d5-5 | 0:g5-8!" }
+    } },
+  { id: "old-sweater", name: "Old sweater", style: "Lo-fi", mood: "Chill", bpm: 88, key: 6, major: 1, kit: "cratedust", swing: .5, c: 5, mix: { drums: 1.37, bass: 1.17, keys: .24, lead: .54 }, chords: "c a d g e a d g",
+    drums: { k: "X.x.......x..... X.x....x..x.....", s: "....X.......X..o", h: "x.x.x.x.x.x.x.x. x.xxx.x.x.x.x.x.", o: "................ ..............x." },
+    parts: {
+      bass: { play: ["finger-bass", "butter"], notes: "0:0-3 3:0-2 6:7-2 10:9-2 12:11-2 14:9-2 | 0:0-3 3:0-2 6:7-2 10:10-2 12:7-2 14:3-2 | 0:0-3 3:0-2 6:7-2 10:10-2 12:9-2 14:7-2 | 0:0-3 3:0-2 6:7-2 10:4-2 12:2-2 14:-3-2 | 0:0-3 3:0-2 6:7-2 10:10-2 12:7-2 14:5-2 | =2 | =3 | 0:0-3 3:0-2 6:7-2 10:5-2 12:4-2 14:2-2" },
+      keys: { play: ["muted-guitar", "pogo"], notes: "0:b3+e4+g4-2! 5:b3+e4+g4-2? 8:c4+e4+g4-2 13:b3+e4+g4-2? | 0:g3+c4+e4-2! 5:g3+c4+e4-2? 8:a3+c4+e4-2 13:g3+c4+e4-2? | 0:f3+a3+c4+e4-2! 5:f3+a3+c4+e4-2? 8:f3+a3+d4-2 13:f3+a3+c4-2? | 0:f3+a3+b3+e4-2! 5:f3+a3+b3+e4-2? 8:f3+b3+d4-2 13:f3+a3+b3-2? | 0:g3+b3+d4-2! 5:g3+b3+d4-2? 8:g3+b3+e4-2 13:g3+b3+d4-2? | =2 | =3 | =4" },
+      lead: { play: ["vibes", "moonstone"], notes: "2:e5! 3:g5 5:b5 8:a5-3 11:g5 13:e5 | 0:c5! 3:e5 6:g5-8 | 2:f5! 3:a5 5:c6 8:b5-3 11:a5 13:f5 | 0:e5! 3:d5 6:b4-8 | 2:g5! 3:b5 5:d6 8:b5-3 11:g5 13:e5 | 0:c6! 3:a5 6:e5-8 | 2:f5! 3:e5 5:d5 8:a4-3 11:c5 13:e5 | 0:d5! 3:b4 6:g4-8" }
+    } },
+  { id: "altitude", name: "Altitude", style: "Cloud", mood: "Spacey", bpm: 134, key: 4, major: 1, kit: "midnight", c: 0, mix: { drums: 1.34, bass: .4, lead: .57, keys: .32 }, chords: "f f a a e e g g",
+    drums: { k: "X......x........ ...x......x..... X......x........ ..x...x...x...x.", n: "........X.......", h: "x.x.x.x.x.x.x.x. x.x.x.x.3.x.x.x. x.x.x.x.x.x.x.x. x.x.6.x.x.x.x.t.", o: "............x... ................" },
+    parts: {
+      bass: { play: ["glider"], notes: "0:0-7 7:0-9 | 3:0-7 10:0-3 13:4~-3 | 0:0-7 7:0-9 | 3:0-7 10:0-3 13:-2~-3 | 0:0-7 7:0-9 | 3:0-7 10:0-3 13:3~-3 | 0:0-7 7:0-9 | 3:0-7 10:0-3 13:-2~-3" },
+      lead: { play: ["harp-fog", "first-frost"], notes: "0:e5-2! 2:g5-2 4:c6-6 12:a5-4 | 2:g5-2! 4:e5-10 | 0:e5-2! 2:g5-2 4:b5-6 12:c6-4 | 2:b5-2! 4:g5-10 | 0:d5-2! 2:g5-2 4:b5-6 12:d6-4 | 2:b5-2! 4:e5-10 | 0:d5-2! 2:g5-2 4:a5-6 12:b5-4 | 2:a5-2! 4:d5-10" },
+      keys: { play: ["melted"], notes: "a3+c4+e4+g4 | a3+c4+e4+g4? | g3+c4+e4 | g3+c4+e4? | g3+b3+d4 | g3+b3+d4? | g3+b3+d4+a4 | g3+b3+d4+a4?" }
+    } },
+  { id: "gold-hour", name: "Gold hour", style: "Afro", mood: "Dark", bpm: 113, key: 9, kit: "rooftop", swing: .15, c: 6, mix: { drums: .99, bass: .4, keys: .4, lead: .56 }, chords: "c c ab ab f f g bb",
+    drums: { k: "X...x...x...x...", z: "x.xxx.xxx.xxx.xx", r: "..x..x....x..x.. ..x..x....x.x...", p: ".......x........ .......x.....x.x", o: "................ ......x........." },
+    parts: {
+      bass: { play: ["log-roller"], notes: "3:12-1 4:12-1 6:7-2 9:0-3 14:12-1 | 0:12-1 3:10-1 5:7-1 6:0-6 14:3-2 | 3:12-1 4:12-1 6:7-2 9:0-3 14:12-1 | 0:12-1 3:9-1 5:7-1 6:0-6 14:4-2 | =1 | =2 | =1 | 0:12-1 3:9-1 5:7-1 6:0-6 13:-3-2" },
+      keys: { play: ["soft-organ", "chapel-club"], notes: "0:g4+bb4+eb5-2 6:g4+bb4+eb5-4? | 2:g4+bb4+d5-3 8:g4+c5+eb5-6? | 0:g4+c5+eb5-2 6:g4+c5+eb5-4? | 2:ab4+c5+eb5-3 8:g4+c5+eb5-6? | 0:ab4+c5+eb5-2 6:ab4+c5+eb5-4? | 2:ab4+c5+f5-3 8:ab4+c5+eb5-6? | 0:f4+bb4+d5-2 6:g4+bb4+d5-4? | 2:f4+bb4+d5-3 8:f4+ab4+d5-6?" },
+      lead: { play: ["balafon", "raindrop"], notes: "0:c5! 1:eb5 3:g5 6:eb5 8:c5 9:eb5 11:f5 14:eb5 | 0:g5! 3:f5 6:eb5 8:c5-4 | 0:c5! 1:eb5 3:ab5 6:g5 8:eb5 9:g5 11:ab5 14:g5 | 0:c6! 3:ab5 6:g5 8:eb5-4 | 0:f5! 1:ab5 3:c6 6:ab5 8:f5 9:ab5 11:c6 14:bb5 | 0:ab5! 3:g5 6:f5 8:c5-4 | 0:d5! 1:g5 3:bb5 6:g5 8:d5 9:f5 11:g5 14:f5 | 0:d5! 3:f5 6:bb5 8:f5-4" }
+    } },
+  { id: "tinted-glass", name: "Tinted glass", style: "Memphis", mood: "Spacey", bpm: 126, key: 2, kit: "titan", c: 3, mix: { drums: 1.09, bass: .39, lead: .56, keys: .29 }, chords: "f f c c eb eb g c",
+    drums: { k: "X..x......x..x.. X..x..x......... X..x......x..x.. X..x..x...x.x...", s: "....X.......X...", h: "xxxxxx3.xxxxxxxx xxxxxxxxxx3.xxt.", q: "x..x..x.x..x..x.", o: "................ ..........x....." },
+    parts: {
+      bass: { play: ["tube-heart"], notes: "0:0-3 3:0-6 10:0-3 13:3-3 | 0:0-3 3:0-3 6:0-8 14:7-2 | 0:0-3 3:0-6 10:0-3 13:3-3 | 0:0-3 3:0-3 6:0-8 14:2-2 | 0:0-3 3:0-6 10:0-3 13:4-3 | 0:0-3 3:0-3 6:0-8 14:2-2 | 0:0-3 3:0-6 10:0-3 13:3-3 | 0:0-3 3:0-3 6:0-4 10:-2-2 12:0-4" },
+      lead: { play: ["glass-sky", "ice-palace"], notes: "0:c6-6! 6:ab5-2 8:g5-4 12:f5-4 | 0:ab5-8! 10:c6-6 | 0:eb6-6! 6:d6-2 8:c6-4 12:g5-4 | 0:g5-12! | 0:bb5-6! 6:g5-2 8:f5-4 12:eb5-4 | 0:g5-8! 10:bb5-6 | 0:d6-6! 6:c6-2 8:bb5-4 12:g5-4 | 0:c6-12!" },
+      keys: { play: ["melted"], notes: "0:ab3+c4+f4-3! 4:ab3+c4+f4-3? 8:ab3+c4+g4-3 12:ab3+c4+f4-3? | =1 | 0:g3+c4+eb4-3! 4:g3+c4+eb4-3? 8:g3+c4+f4-3 12:g3+c4+eb4-3? | =3 | 0:g3+bb3+eb4-3! 4:g3+bb3+eb4-3? 8:g3+bb3+f4-3 12:g3+bb3+eb4-3? | =5 | 0:g3+bb3+d4-3! 4:g3+bb3+d4-3? 8:g3+bb3+f4-3 12:g3+bb3+d4-3? | =3" }
+    } },
+  { id: "assembly-line", name: "Assembly line", style: "Detroit", mood: "Hype", bpm: 104, key: 1, kit: "titan", c: 4, mix: { drums: 1.05, bass: .33, lead: .55, keys: .35 }, chords: "c g c g ab bb c g",
+    drums: { k: "X..xx..x.x..x..x X..xx..x.xx.xx..", c: "....X.......X...", s: "....X.......X..x", h: "x.xxx.xxx.xxx.xx x.xxx.xxx.x.3.xx", r: "................ ..x.......x....." },
+    parts: {
+      bass: { play: ["two-floors"], notes: "0:0-3 3:0-1 4:0-3 7:12-2 9:0-3 12:3-3 15:2-1 | 0:0-3 3:0-1 4:0-3 7:12-2 9:0-1 10:0-2 12:-2-1 13:0-3 | =1 | =2 | 0:0-3 3:0-1 4:0-3 7:12-2 9:0-3 12:4-3 15:2-1 | =5 | =1 | =2" },
+      lead: { play: ["brass", "eighty-four"], notes: "0:c5! 1:c5 2:eb5 4:c5-2! 7:g4 8:c5 9:eb5 10:f5-2 12:eb5 14:c5 | 0:d5! 1:d5 2:f5 4:d5-2! 7:bb4 8:d5-6 | 0:c5! 1:c5 2:eb5 4:c5-2! 7:g4 8:c5 9:eb5 10:g5-2 12:f5 14:eb5 | 0:g5! 1:g5 2:f5 4:d5-2! 7:bb4 8:g4-6 | 0:c5! 1:c5 2:eb5 4:ab5-2! 7:eb5 8:c5-6 | 0:d5! 1:d5 2:f5 4:bb5-2! 7:f5 8:d5-6 | 0:c6-2! 3:bb5 4:g5-2 7:f5 8:eb5 10:c5-4 | 0:d5-6! 8:g4-6" },
+      keys: { play: ["harpsichord", "haunted-toy"], notes: "0:c4 2:g4 4:eb4 6:g4 8:c4 10:g4 12:f4 14:g4 | 0:bb3 2:g4 4:d4 6:g4 8:bb3 10:g4 12:f4 14:g4 | =1 | =2 | 0:c4 2:ab4 4:eb4 6:ab4 8:c4 10:ab4 12:g4 14:ab4 | 0:d4 2:bb4 4:f4 6:bb4 8:d4 10:bb4 12:ab4 14:bb4 | =1 | =2" }
+    } },
+  { id: "curb-cut", name: "Curb cut", style: "Jerk", mood: "Chill", bpm: 138, key: 8, major: 1, kit: "round80", c: 2, mix: { drums: .92, bass: .35, lead: .43, keys: .26 }, chords: "d a g f d a e e",
+    drums: { k: "X..x..x..x..x... X..x..x...x..... X..x..x..x..x... X..x.x..x.x.x...", c: "....X.......X..X ....X.......X...", w: "................ ........X.......", h: "..x...x...x...x. ..x.x.x...x.x.x." },
+    parts: {
+      bass: { play: ["low-tide"], notes: "0:0-3 3:0-3 6:0-3 9:0-3 12:0-4 | 0:0-3 3:0-3 6:0-4 10:0-6 | 0:0-3 3:0-3 6:0-3 9:0-3 12:-3-4 | 0:0-3 3:0-3 6:0-4 10:0-6 | =1 | =2 | 0:0-3 3:0-3 6:0-3 9:0-3 12:3-4 | 0:0-3 3:0-3 6:0-4 10:-2-6" },
+      lead: { play: ["kalimba", "raindrop"], notes: "0:a4! 2:d5 3:f5 5:a5 8:g5-2 11:f5 13:d5 | 0:c5! 2:e5 3:g5 5:e5-6 | 0:b4! 2:d5 3:g5 5:b5 8:a5-2 11:g5 13:d5 | 0:c5! 2:f5 3:a5 5:f5-6 | 0:a4! 2:d5 3:f5 5:c6 8:a5-2 11:f5 13:d5 | 0:e5! 2:g5 3:c6 5:a5-6 | 0:g5! 2:b5 3:d6 5:b5 8:g5-2 11:e5 13:d5 | 0:e5! 3:d5 5:b4-6" },
+      keys: { play: ["funk-keys", "vhs"], notes: "0:f3+a3+c4+e4-2! 3:f3+a3+c4+e4-2 9:f3+a3+c4+e4-5? | 0:g3+c4+e4-2! 3:g3+c4+e4-2 10:g3+c4+e4-5? | 0:f3+a3+b3+d4-2! 3:f3+a3+b3+d4-2 9:f3+a3+b3+d4-5? | 0:a3+c4+e4-2! 3:a3+c4+e4-2 10:a3+c4+f4-5? | =1 | =2 | 0:g3+b3+d4-2! 3:g3+b3+d4-2 9:g3+b3+e4-5? | 0:g3+b3+d4-2! 3:g3+b3+d4-2 10:g3+b3+d4-5?" }
+    } },
+  { id: "marble-floor", name: "Marble floor", style: "Trap", mood: "Dark", bpm: 128, key: 4, kit: "midnight", c: 5, mix: { drums: 1.15, bass: .46, keys: .42, lead: .48 }, chords: "c ab f g c ab bb g",
+    drums: { k: "X.....x......x.. ....x.....x..... X.....x......x.. ....x.x...x..x.x", s: "........X.......", c: "........X.......", h: "x.x.x.x.x.x.x.x. x.x.x.x.x.t.x.x. x.x.x.x.x.x.x.x. x.3.x.x.x.x.6.4.", t: "................ ................ ................ .............x.x" },
+    parts: {
+      bass: { play: ["beast"], notes: "0:0-6 6:0-6 13:0-3 | 4:0-5 10:0-6 | 0:0-6 6:0-6 13:3-3 | 4:0-5 10:0-3 13:-2~-3 | =1 | =2 | 0:0-6 6:0-6 13:2-3 | 4:0-5 10:0-3 13:12~-3" },
+      keys: { play: ["cello", "paper-strings"], notes: "0:c3-2! 2:g3-2 4:eb3-2 6:g3-2 8:c3-2! 10:ab3-2 12:g3-2 14:eb3-2 | 0:c3-2! 2:ab3-2 4:eb3-2 6:ab3-2 8:c3-2! 10:bb3-2 12:ab3-2 14:eb3-2 | 0:c3-2! 2:ab3-2 4:f3-2 6:ab3-2 8:c3-2! 10:bb3-2 12:ab3-2 14:f3-2 | 0:d3-2! 2:g3-2 4:bb3-2 6:g3-2 8:d3-2! 10:f3-2 12:g3-2 14:bb3-2 | =1 | =2 | 0:d3-2! 2:bb3-2 4:f3-2 6:bb3-2 8:d3-2! 10:c4-2 12:bb3-2 14:f3-2 | =4" },
+      lead: { play: ["harp", "zero-g"], notes: "0:g5-3! 3:eb5-3 6:c6-10 | 6:ab5-2! 8:g5-2 10:eb5-6 | 0:ab5-3! 3:f5-3 6:c6-10 | 6:bb5-2! 8:g5-2 10:d5-6 | 0:g5-3! 3:eb5-3 6:eb6-10 | 6:c6-2! 8:ab5-2 10:eb5-6 | 0:f5-3! 3:bb5-3 6:d6-10 | 6:bb5-2! 8:g5-8" }
+    } },
+  { id: "smoke-alarm", name: "Smoke alarm", skip: "bass", style: "Rage", mood: "Hype", bpm: 148, key: 10, kit: "redroom", c: 7, mix: { drums: .95, bass: .33, keys: .28, lead: .32 }, chords: "c c c c eb eb f ab",
+    drums: { k: "X..x..x...x..x.. X..x..x..x..xx.. X..x..x...x..x.. X.X.X.X.X.x.xxxx", c: "....X.......X...", s: "................ ................ ................ ........X...X...", h: "x.x.x.x.x.x.x.x. x.xxx.xxx.x.t.x.", o: "..x............. ................" },
+    parts: {
+      bass: { play: ["blown-out"], notes: "0:0-3 3:0-3 6:0-4 10:0-3 13:12-3 | 0:0-3 3:0-3 6:0-3 9:0-3 12:3-1 13:0-3 | =1 | 0:0-3 3:0-3 6:0-3 9:-2-3 12:0-4 | 0:0-3 3:0-3 6:0-4 10:0-3 13:12-3 | 0:0-3 3:0-3 6:0-3 9:0-3 12:2-1 13:0-3 | =1 | 0:0-2 2:0-2 4:0-2 6:0-2 8:0-2 10:0-2 12:2-4" },
+      keys: { play: ["riot-stab"], notes: "0:c4+eb4+g4-4! 6:c4+eb4+g4-2 10:c4+eb4+bb4-4! | 0:c4+eb4+g4-4! 6:c4+eb4+g4-2 10:c4+eb4+f4-4! | =1 | =2 | 0:bb3+eb4+g4-4! 6:bb3+eb4+g4-2 10:bb3+eb4+bb4-4! | 0:bb3+eb4+g4-4! 6:bb3+eb4+g4-2 10:bb3+eb4+f4-4! | 0:c4+f4+ab4-4! 6:c4+f4+ab4-2 10:c4+f4+c5-4! | 0:c4+eb4+ab4-4! 6:c4+eb4+ab4-2 10:c4+eb4+g4-4!" },
+      lead: { play: ["laser-cut"], notes: "| 8:c6 9:bb5 10:g5 11:bb5 12:c6-3! | | 8:eb6 9:c6 10:bb5 11:c6 12:g5-3! | | 8:g6 9:eb6 10:bb5 11:eb6 12:f6-3! | | 8:ab5 9:c6 10:eb6 11:ab6 12:g6-3!" }
+    } },
+  { id: "desert-rain", name: "Desert rain", style: "Psychedelic", mood: "Sad", bpm: 142, key: 7, kit: "titan", c: 4, mix: { drums: 1.21, bass: .4, keys: .37, lead: .52 }, chords: "ab ab g g f f c c",
+    drums: { k: "X.........x..x.. ......x......... X.........x..x.. ......x...x.x...", s: "........X.......", c: "........X.......", h: "x..x..x.x..x..x. x..x..x.x.x.t.x.", t: "................ ................ ................ ..........x.x.x.", y: "x............... ................ ................ ................" },
+    parts: {
+      bass: { play: ["low-tide"], notes: "0:0-10 10:0-3 13:0-3 | 6:0-8 14:-1-2 | 0:0-10 10:0-3 13:0-3 | 6:0-8 14:-2-2 | =1 | 6:0-8 14:-3-2 | =1 | 6:0-6 12:-2~-4" },
+      keys: { play: ["clean-electric", "dew"], notes: "0:ab3-6 2:eb4 4:c5-4 8:bb4-3 11:g4-5 | 0:ab3-6 2:eb4 4:c5-4 8:eb5-3 11:c5-5 | 0:g3-6 2:d4 4:bb4-4 8:ab4-3 11:f4-5 | 0:g3-6 2:d4 4:bb4-4 8:d5-3 11:bb4-5 | 0:f3-6 2:c4 4:ab4-4 8:g4-3 11:eb4-5 | 0:f3-6 2:c4 4:ab4-4 8:c5-3 11:ab4-5 | 0:c4-6 2:g4 4:eb5-4 8:d5-3 11:bb4-5 | 0:c4-6 2:g4 4:eb5-4 8:g5-8" },
+      lead: { play: ["erhu", "siren-song"], notes: "0:eb5-4! 4:g5-4 8:c6-8 | 0:bb5-4! 4:c6-4 8:g5-8 | 0:d5-4! 4:f5-4 8:bb5-8 | 0:ab5-4! 4:bb5-4 8:d5-8 | 0:c5-4! 4:eb5-4 8:ab5-8 | 0:g5-4! 4:ab5-4 8:f5-8 | 0:eb5-6! 6:d5-2 8:c5-8 | 0:g5-14!" }
+    } },
+  // Second round for the thin styles
+  { id: "side-table", name: "Side table", style: "Trap", mood: "Dark", bpm: 140, key: 3, c: 0, mix: { keys: .26 }, chords: "c g ab f c g bb ab",
+    parts: { keys: { play: ["punch-piano", "vhs"], notes: "0:c3+c4+eb4+g4-3! 6:eb4+g4-1? 8:d4+g4-3 12:c4+eb4-3 | 0:g2+bb3+d4+g4-3! 6:d4+g4-1? 8:d4+f4-3 12:bb3+d4-3 | 0:ab2+c4+eb4+ab4-3! 6:eb4+ab4-1? 8:eb4+g4-3 12:c4+eb4-3 | 0:f2+c4+f4+ab4-3! 6:f4+ab4-1? 8:f4+g4-3 12:c4+f4-3 | =1 | =2 | 0:bb2+d4+f4+bb4-3! 6:f4+bb4-1? 8:f4+ab4-3 12:d4+f4-3 | 0:ab2+c4+eb4+c5-6! 8:c4+eb4+bb4-3 12:c4+eb4+ab4-3" } } },
+  { id: "velcro", name: "Velcro", style: "Trap", mood: "Hype", bpm: 146, key: 10, c: 7, mix: { lead: .35 }, chords: "c c f f ab ab g g",
+    parts: { lead: { play: ["choir-hits", "machine-angels"], notes: "0:c5+g5-2! 3:c5+g5-1 6:eb5+g5-2 10:c5+eb5-2 13:d5+g5-2 | 0:c5+g5-2! 3:c5+g5-1 6:eb5+bb5-6 | 0:c5+ab5-2! 3:c5+ab5-1 6:f5+ab5-2 10:c5+f5-2 13:eb5+g5-2 | 0:c5+ab5-2! 3:c5+ab5-1 6:f5+c6-6 | 0:c5+eb5-2! 3:c5+eb5-1 6:eb5+ab5-2 10:c5+eb5-2 13:d5+f5-2 | 0:c5+eb5-2! 3:c5+eb5-1 6:ab5+c6-6 | 0:bb4+d5-2! 3:bb4+d5-1 6:d5+g5-2 10:bb4+d5-2 13:d5+f5-2 | 0:bb4+d5-2! 3:bb4+d5-1 6:g5+bb5-6" } } },
+  { id: "overclock", name: "Overclock", style: "Rage", mood: "Bright", bpm: 156, key: 6, major: 1, c: 2, mix: { keys: .17 }, chords: "f a c g f a e e",
+    parts: { keys: { play: ["eighty-four"], notes: "0:f3+c4+f4+a4-6! 6:f3+c4+f4+a4-2 8:f3+c4+g4-8 | 0:a3+e4+a4-6! 6:a3+e4+a4-2 8:a3+e4+c5-8 | 0:g3+c4+e4+g4-6! 6:g3+c4+e4+g4-2 8:g3+c4+e4+a4-8 | 0:g3+d4+g4+b4-6! 6:g3+d4+g4+b4-2 8:g3+d4+a4-8 | =1 | =2 | 0:e3+b3+e4+g4-6! 6:e3+b3+e4+g4-2 8:e3+b3+d4+g4-8 | 0:e3+b3+e4+b4-14!" } } },
+  { id: "barricade", name: "Barricade", style: "Rage", mood: "Dark", bpm: 164, key: 3, c: 7, mix: { keys: .24 }, chords: "c c bb bb ab ab g g",
+    parts: { keys: { play: ["distorted-guitar", "overheat"], notes: "0:c3+g3-3! 3:c3+g3-1 4:c3+g3-4! 10:eb3+bb3-2 12:c3+g3-4! | 0:c3+g3-3! 3:c3+g3-1 4:c3+g3-10! | 0:bb2+f3-3! 3:bb2+f3-1 4:bb2+f3-4! 10:d3+g3-2 12:bb2+f3-4! | 0:bb2+f3-3! 3:bb2+f3-1 4:bb2+f3-10! | 0:ab2+eb3-3! 3:ab2+eb3-1 4:ab2+eb3-4! 10:c3+g3-2 12:ab2+eb3-4! | 0:ab2+eb3-3! 3:ab2+eb3-1 4:ab2+eb3-10! | 0:g2+d3-3! 3:g2+d3-1 4:g2+d3-4! 10:bb2+f3-2 12:g2+d3-4! | 0:g2+d3-8! 8:bb2+f3-4 12:d3+g3-4" } } },
+  { id: "lava-lamp", name: "Lava lamp", style: "Psychedelic", mood: "Chill", bpm: 124, key: 9, major: 1, c: 6, mix: { keys: .35 }, chords: "f f e e d d a g",
+    parts: { keys: { play: ["melted"], notes: "0:a3+c4+e4+g4-12 12:a3+c4+e4+b4-4? | 0:a3+c4+e4+g4-14 | 0:g3+b3+d4+g4-12 12:g3+b3+d4+a4-4? | 0:g3+b3+e4-14 | 0:f3+a3+c4+e4-12 12:f3+a3+c4+g4-4? | 0:f3+a3+d4-14 | 0:g3+c4+e4+a4-14 | 0:g3+b3+d4+a4-14" } } },
+  { id: "water-tower", name: "Water tower", style: "Psychedelic", mood: "Spacey", bpm: 130, key: 6, c: 3, mix: { lead: .46 }, chords: "c c f f c c bb g",
+    parts: { lead: { play: ["bandurria", "dew"], notes: "0:g5! 1:g5? 2:g5 4:c6-4 10:bb5 12:g5-3 | 2:f5! 3:g5 4:eb5-4 10:c5-5 | 0:ab5! 1:ab5? 2:ab5 4:c6-4 10:bb5 12:ab5-3 | 2:g5! 3:ab5 4:f5-4 10:c5-5 | 0:g5! 1:g5? 2:g5 4:eb6-4 10:d6 12:c6-3 | 2:bb5! 3:c6 4:g5-4 10:eb5-5 | 0:f5! 1:f5? 2:f5 4:bb5-4 10:d6 12:bb5-3 | 2:f5! 3:bb5 4:g5-4 10:d5-5" } } },
+  { id: "satellite-dish", name: "Satellite dish", style: "Cloud", mood: "Bright", bpm: 126, key: 1, major: 1, c: 0, mix: { keys: .32 }, chords: "c c e e f f g f",
+    parts: { keys: { play: ["zero-g"], notes: "0:e4+g4-2 3:c5-2 6:g4-2 8:b4-2 11:g4-2 14:e4-2 | 0:e4+g4-2 3:d5-2 6:g4-2 8:c5-6 | 0:e4+g4-2 3:b4-2 6:g4-2 8:d5-2 11:b4-2 14:g4-2 | 0:e4+g4-2 3:e5-2 6:b4-2 8:d5-6 | 0:f4+a4-2 3:c5-2 6:a4-2 8:e5-2 11:c5-2 14:a4-2 | 0:f4+a4-2 3:g5-2 6:e5-2 8:c5-6 | 0:g4+b4-2 3:d5-2 6:b4-2 8:g5-2 11:d5-2 14:b4-2 | 0:f4+a4-2 3:c5-2 6:g5-2 8:e5-6" } } },
+  { id: "thin-air", name: "Thin air", style: "Cloud", mood: "Sad", bpm: 138, key: 0, c: 5, kit: "candy",
+    mix: { drums: 1.48 }, drums: { k: "X...........x... ....x.....x..... X...........x..x ....x.....x..x..", n: "........X.......", h: "x.xxx.x.x.xxx.x. x.x.x.x.t.x.x.x. x.xxx.x.x.xxx.x. 3.x.x.x.x.x.x.6.", q: "................ ............x.x." } },
+  { id: "market-day", name: "Market day", style: "Afro", mood: "Bright", bpm: 106, key: 5, major: 1, c: 2, mix: { keys: .28 }, chords: "c f g f c f g g",
+    parts: { keys: { play: ["muted-guitar", "pogo"], notes: "0:e4+g4 3:c5 4:e4+g4 6:c5 8:d5 10:c5 11:g4 14:e4 | 0:f4+a4 3:c5 4:f4+a4 6:c5 8:d5 10:c5 11:a4 14:f4 | 0:g4+b4 3:d5 4:g4+b4 6:d5 8:e5 10:d5 11:b4 14:g4 | 0:f4+a4 3:c5 4:f4+a4 6:e5 8:d5 10:c5 11:a4 14:g4 | =1 | =2 | =3 | 0:g4+b4 3:d5 4:g4+b4 6:f5 8:d5 10:b4 11:g4-4" } } },
+  { id: "low-lamp", name: "Low lamp", style: "Afro", mood: "Chill", bpm: 98, key: 0, c: 4, mix: { bass: .44 }, chords: "ab g c c ab bb c c",
+    parts: { bass: { play: ["butter"], notes: "0:0-2 3:0-2 7:7-1 10:12-2 14:7-2 | 0:0-2 3:0-2 7:7-1 10:10-2 14:3-2 | 0:0-2 3:0-2 7:7-1 10:12-2 14:10-2 | 0:0-2 3:0-2 7:3-1 10:5-2 14:7-2 | =1 | 0:0-2 3:0-2 7:7-1 10:9-2 14:4-2 | =3 | 0:0-2 3:0-2 7:-2-1 10:0-5" } } },
+  { id: "dust-road", name: "Dust road", style: "Afro", mood: "Hype", bpm: 116, key: 0, c: 6, kit: "heat",
+    mix: { drums: 1.27 }, drums: { k: "X..x..x...x..x.. X..x..x...x.....", r: "x..x...x..x.x...", z: "x.xxx.xxx.xxx.xx", p: "......x......x.. ......x....x.xx.", q: "..x.......x....." } },
+  { id: "strobe", name: "Strobe", style: "Club", mood: "Hype", bpm: 130, key: 8, c: 1, mix: { lead: .37 }, chords: "c c c c eb eb bb bb",
+    parts: { lead: { play: ["circuit"], notes: "0:c5! 1:c5? 3:g5 4:c5 6:bb4 7:c5? 9:eb5 10:c5 12:g4 13:c5 15:f5 | 0:c5! 1:c5? 3:g5 4:c5 6:bb4 7:c5? 9:eb5 10:f5 12:g5 13:bb5 15:g5 | =1 | 0:c5! 1:c5? 3:g5 4:c5 6:c6 7:c5? 9:bb5 10:g5 12:f5 13:eb5 15:d5 | 0:eb5! 1:eb5? 3:bb5 4:eb5 6:d5 7:eb5? 9:g5 10:eb5 12:bb4 13:eb5 15:f5 | 0:eb5! 1:eb5? 3:bb5 4:eb5 6:d5 7:eb5? 9:g5 10:bb5 12:c6 13:bb5 15:g5 | 0:d5! 1:d5? 3:bb5 4:d5 6:c5 7:d5? 9:f5 10:d5 12:bb4 13:d5 15:f5 | 0:d5! 1:d5? 3:bb5 4:d5 6:f5 7:d5? 9:ab5 10:f5 12:d5 13:bb4 15:g4" } } },
+  { id: "coat-check", name: "Coat check", style: "Club", mood: "Dark", bpm: 126, key: 0, c: 3, mix: { bass: .4 }, chords: "c c bb bb c c f g",
+    parts: { bass: { play: ["log-roller"], notes: "2:0-1 3:0-2 6:0-2 10:3-1 11:0-2 14:0-2 | 2:0-1 3:0-2 6:0-2 10:5-1 11:3-2 14:-2-2 | 2:0-1 3:0-2 6:0-2 10:4-1 11:0-2 14:0-2 | 2:0-1 3:0-2 6:0-2 10:5-1 11:4-2 14:2-2 | =1 | =2 | 2:0-1 3:0-2 6:0-2 10:3-1 11:0-2 14:0-2 | 2:0-1 3:0-2 6:0-2 10:7-1 11:3-2 14:-2-2" } } },
+  { id: "brick-lane", name: "Brick lane", style: "Memphis", mood: "Hype", bpm: 150, key: 0, c: 0, kit: "titan",
+    mix: { drums: 1.03 }, drums: { k: "X.xx..x.X.....x. X.xx..x.X..x.xx.", c: "....X.......X...", h: "xxxxxxxxxxxxxxxx", q: "x.xx.x.xx.xx.x..", o: "................ ............x...", t: "................ ................ ................ ........x.x.xx.x" } },
+  { id: "drive-in", name: "Drive-in", style: "Memphis", mood: "Sad", bpm: 124, key: 10, c: 1, mix: { keys: .27 }, chords: "f c ab eb f c bb bb",
+    parts: { keys: { play: ["reed-keys", "vhs"], notes: "0:ab3+c4+f4-4! 6:g4-2? 8:ab4-4 12:f4-4? | 0:g3+c4+eb4-4! 6:f4-2? 8:g4-4 12:eb4-4? | 0:ab3+c4+eb4-4! 6:g4-2? 8:ab4-4 12:c5-4? | 0:g3+bb3+eb4-4! 6:f4-2? 8:g4-4 12:bb4-4? | =1 | =2 | 0:f3+bb3+d4-4! 6:eb4-2? 8:f4-4 12:ab4-4? | 0:f3+bb3+d4-14" } } },
+  { id: "time-clock", name: "Time clock", style: "Detroit", mood: "Dark", bpm: 94, key: 5, c: 5, mix: { keys: .25 }, chords: "c c g g ab ab bb g",
+    parts: { keys: { play: ["drill-strings", "paper-strings"], notes: "0:c4+eb4! 2:c4+eb4? 3:c4+eb4 6:c4+g4 8:c4+eb4! 11:bb3+d4 14:c4+eb4 | =1 | 0:bb3+d4! 2:bb3+d4? 3:bb3+d4 6:bb3+g4 8:bb3+d4! 11:g3+bb3 14:bb3+d4 | =3 | 0:c4+eb4! 2:c4+eb4? 3:c4+eb4 6:c4+ab4 8:c4+eb4! 11:bb3+d4 14:c4+eb4 | =5 | 0:d4+f4! 2:d4+f4? 3:d4+f4 6:d4+bb4 8:d4+f4! 11:c4+eb4 14:d4+f4 | 0:bb3+d4! 2:bb3+d4? 3:bb3+d4 6:d4+g4-8!" } } },
+  { id: "paper-route", name: "Paper route", style: "Jerk", mood: "Bright", bpm: 142, key: 4, major: 1, c: 3, mix: { keys: .29 }, chords: "f f c c g g a a",
+    parts: { keys: { play: ["glass-keys", "vhs"], notes: "0:a4+c5+f5-1! 3:a4+c5+f5-1 6:a4+c5+g5-3 11:a4+c5+f5-1 | 3:a4+c5+e5-1! 6:a4+c5+f5-5 | 0:g4+c5+e5-1! 3:g4+c5+e5-1 6:g4+c5+g5-3 11:g4+c5+e5-1 | 3:g4+c5+d5-1! 6:g4+c5+e5-5 | 0:g4+b4+d5-1! 3:g4+b4+d5-1 6:g4+b4+g5-3 11:g4+b4+d5-1 | 3:g4+b4+e5-1! 6:g4+b4+d5-5 | 0:a4+c5+e5-1! 3:a4+c5+e5-1 6:a4+c5+a5-3 11:a4+c5+e5-1 | 3:a4+c5+d5-1! 6:a4+c5+e5-5" } } },
+  { id: "half-pipe", name: "Half pipe", style: "Jerk", mood: "Dark", bpm: 150, key: 0, c: 7, kit: "backseat",
+    mix: { drums: .97 }, drums: { k: "X.....x.x....x.. X.....x.x..x.... X.....x.x....x.. X..x..x.x.x.x.x.", c: "....X.......X... ....X..x....X...", h: "..x...x...x...x. ..x...x...3...x.", r: "...x......x..... .........x...x.." } },
+  { id: "sea-wall", name: "Sea wall", style: "Latin", mood: "Chill", bpm: 90, key: 0, c: 4, mix: { bass: .48 }, chords: "f c g c f c ab g",
+    parts: { bass: { play: ["upright-bass", "butter"], notes: "3:7-3 6:12-4 14:7-2 | 3:7-3 6:12-4 14:10-2 | 3:7-3 6:12-4 14:5-2 | 3:7-3 6:12-4 14:3-2 | =1 | 3:7-3 6:12-4 14:8-2 | 3:7-3 6:12-4 14:11-2 | 3:7-3 6:12-4 12:10-2 14:7-2" } } },
+  { id: "hip-shake", name: "Hip shake", style: "Latin", mood: "Hype", bpm: 126, key: 0, c: 1, kit: "rooftop",
+    mix: { drums: .95 }, drums: { k: "X...x...x...x...", w: "...X..X...X..... ...X..X...X...X.", z: "xoxxxoxxxoxxxoxx", p: "x.....x..x...... ....x.x..x...xx.", r: "x..x..x...x.x..." } },
+  { id: "fizz", name: "Fizz", style: "Hyperpop", mood: "Bright", bpm: 164, key: 5, major: 1, c: 3, mix: { lead: .35 }, chords: "a f c g a f e e",
+    parts: { lead: { play: ["pogo"], notes: "0:a5 1:c6 2:e6-2! 4:c6 5:a5 6:e6-2! 8:c6 9:e6 10:g6-2! 12:e6-3 | 0:a5 1:c6 2:f6-2! 4:c6 5:a5 6:f6-2! 8:e6-6 | 0:g5 1:c6 2:e6-2! 4:c6 5:g5 6:e6-2! 8:c6 9:e6 10:g6-2! 12:e6-3 | 0:g5 1:b5 2:d6-2! 4:b5 5:g5 6:d6-2! 8:b5-6 | =1 | 0:a5 1:c6 2:f6-2! 4:c6 5:a5 6:g6-2! 8:f6-6 | 0:g5 1:b5 2:e6-2! 4:b5 5:g5 6:g6-2! 8:e6-6 | 0:d6-3! 3:b5-3 6:e5-8" } } },
+  { id: "short-stack", name: "Short stack", style: "Hyperpop", mood: "Hype", bpm: 176, key: 0, c: 6, kit: "nineclub",
+    mix: { drums: .88 }, drums: { k: "X..x..X...x..x.. X..x..X.x.x.xxxx", s: "....X.......X... ....X.......X.X.", h: "x.x.x.x.x.x.x.x.", z: "..x...x...x...x.", y: "x............... ................ ................ ................" } },
+  { id: "window-seat", name: "Window seat", style: "Lo-fi", mood: "Sad", bpm: 82, key: 9, c: 0, swing: .5, mix: { lead: .53 }, chords: "c ab f g c ab bb eb",
+    parts: { lead: { play: ["ocarina", "night-whistle"], notes: "2:g5-2! 4:c6-4 10:bb5-2 12:g5-4 | 2:ab5-2! 4:g5-4 10:eb5-6 | 2:f5-2! 4:ab5-4 10:g5-2 12:f5-4 | 0:g5-10! | 2:g5-2! 4:c6-4 10:d6-2 12:eb6-4 | 2:c6-2! 4:ab5-4 10:g5-6 | 2:f5-2! 4:bb5-4 10:ab5-2 12:f5-4 | 0:g5-10!" } } },
+  { id: "tea-kettle", name: "Tea kettle", style: "Lo-fi", mood: "Chill", bpm: 90, key: 0, c: 2, swing: .55, kit: "round80",
+    mix: { drums: 1.18 }, drums: { k: "X.....x...x..... X.........x..x..", s: "....X..o....X... ....X..o....X.o.", h: "x.xxx.x.x.xxx.x.", r: "................ ......x........." } },
+  { id: "silver-lining", name: "Silver lining", style: "Melodic", mood: "Spacey", bpm: 132, key: 10, major: 1, c: 0, mix: { lead: .9 }, chords: "f g a a f g c c",
+    parts: { lead: { play: ["reverse-piano", "deep-end"], notes: "0:c5-8! 8:a4-8 | 0:d5-8! 8:b4-8 | 0:e5-8! 8:c5-8 | 0:g5-8! 8:e5-8 | 0:a5-8! 8:f5-8 | 0:g5-8! 8:d5-8 | 0:e5-8! 8:g5-8 | 0:c5-16!" } } }
 ];

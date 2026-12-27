@@ -50,7 +50,8 @@ function painter(o) {
     const py = o.look === "ring" ? 1530 : 1610; R(g, x0, py, x1 - x0, 6, 3); g.fillStyle = "#ffffff38"; g.fill(); R(g, x0, py, Math.max(6, (x1 - x0) * t), 6, 3); g.fillStyle = "#fff"; g.fill(); g.beginPath(); g.arc(x0 + (x1 - x0) * t, py + 3, 11, 0, 7); g.fill();
   };
 }
-const loadPic = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(Error("That picture couldn't be opened")); i.src = src; });
+// In the iPhone app the page is a local file, and pictures next to it may be shown but not put into a video. The app hands over their bytes instead.
+const loadPic = async src => { if (Host.picture && !/^(data|blob):/.test(src)) src = await Host.picture(src); return new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(Error("That picture couldn't be opened")); i.src = src; }); };
 const canFilm = async () => { if (!window.VideoEncoder) return null; for (const codec of ["avc1.640028", "avc1.4d0028", "avc1.42e028"]) { const c = { codec, width: VID.W, height: VID.H, bitrate: 6e6, framerate: VID.FPS, avc: { format: "avc" } }; if ((await VideoEncoder.isConfigSupported(c).catch(() => null))?.supported) return c; } return null; };
 // Draws and compresses every picture, then hands them over for the sound. `alive` turns false when the person cancels.
 async function filmSong({ from, len, paint, name, cmds, onProgress, alive }) {
