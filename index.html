@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Takehouse</title>
-<meta name="claude:search" content="A phone recording studio that runs in the page. Drop in a beat, record vocals with pitch tuning and one-tap vocal presets, build drums and melodies, mix, master and export a WAV. Dark purple interface with a timeline, like a mobile DAW or vocal recording app.">
+<meta name="claude:search" content="A phone recording studio that runs in the page. Drop in a beat, record vocals with pitch tuning and one-tap vocal presets, build drums and melodies, mix, master and export a WAV. Black glass interface with neon colors and a timeline, like a mobile DAW or vocal recording app.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="robots" content="noindex">
@@ -19,6 +19,7 @@
 <div id="app"></div>
 <div id="toast" role="status"></div>
 <script src="presets.js"></script>
+<script src="glow.js"></script>
 <script src="host.js"></script>
 <script src="app.js"></script>
 <script>if(navigator.serviceWorker){const had=navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!song)location.reload()});navigator.serviceWorker.register("sw.js")}navigator.storage?.persist?.()</script>
