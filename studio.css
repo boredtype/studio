@@ -229,3 +229,9 @@ body{font-stretch:100%}
 .bar button{position:relative}.bar button:after{content:"";position:absolute;inset:-4px -3px}
 .sh h2,.sheet.in .sh h2,.sheet.over .sh h2{font-size:var(--f4);font-weight:var(--w2);font-stretch:104%;letter-spacing:-.015em}
 .keys>button.on{background:var(--song);color:#000;box-shadow:none;text-shadow:none}
+
+/* ---- empty space stays near black, so only the clips carry colour */
+.lane:before{background:#0c0c0f}.lane.sel:before{background:color-mix(in srgb,var(--c) 5%,#111115)}.lh{color:#d9d9df;font-weight:var(--w1)}
+.th .nm svg.i{width:14px;height:14px;margin-right:6px;vertical-align:-1.500px;color:var(--c)}
+.ins{overflow:hidden}.ins .pl{margin-top:auto;font-size:var(--f0);text-align:center;color:#c9c9d1}
+.mix>.strip.mst{position:sticky;right:0;z-index:2;box-shadow:-10px 0 18px #000c,-1px 0 #000}

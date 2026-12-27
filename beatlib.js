@@ -213,6 +213,8 @@ async function libAdd(q, spare) {
   const pid = "d" + Date.now().toString(36) + (libAdd.n = (libAdd.n || 0) + 1).toString(36); (song.pats ??= {})[pid] = q;
   try { return { pat: pid, src: await renderPat(pid) }; } catch (e) { if (!spare) throw e; song.pats[pid] = { ...q, snd: { id: spare } }; return { pat: pid, src: await renderPat(pid) }; }
 }
+// Tracks are named by what they do; the sound itself is written under the name.
+const ROLES = { lead: "Melody", keys: "Chords", pad: "Pad", bell: "Bells", top: "Texture", low: "Low keys", pluck: "Pluck", fx: "Build-ups" }, libRole = (part, q) => { const p = part.split(".")[0]; return p.startsWith("drums") ? "Drums" : p === "bass" ? (q?.snd?.id === "finger-bass" ? "Bass" : "808") : ROLES[p] || libName(q); };
 const libName = q => q.inst === 7 ? soundName(q.snd.id) : "Drums";
 // Adds one looping pattern track. from, to: bars.
 // play: a drum kit or a synth sound for it, as a pattern stores it.
@@ -230,9 +232,9 @@ async function layBeat(b) {
     const drums = part === "drums" || part === "fx", play = libSound(b, part), t = addTrack(drums ? "drums" : "keys"), made = {}; let q; t.beat = b.id; t.kind = libKind(b, part);
     for (const [p, from, to] of clips) {
       made[p] ??= await libAdd({ ...play, ...libPat(b, p, shift), ...(part === "fx" ? {} : { from: b.id + "." + part }), ...(drums ? {} : { roots }) }, b.parts[part]?.play[1]); q = song.pats[made[p].pat];
-      t.clips.push({ id: newClip(), ...made[p], start: song.grid + Math.round(from * barLen()), off: 0, len: Math.round((to - from) * barLen()), gain: 1, loop: true, name: p === "rise" ? "Rise" : p === "hit" ? "Hit" : /V$|\.v$/.test(p) ? "Verse" : b.name });
+      t.clips.push({ id: newClip(), ...made[p], start: song.grid + Math.round(from * barLen()), off: 0, len: Math.round((to - from) * barLen()), gain: 1, loop: true, name: p === "rise" ? "Rise" : p === "hit" ? "Hit" : libPlan(b).findLast(x => x.at <= from).name });
     }
-    t.name = part === "fx" ? "Build-ups" : libName(q); Object.assign(t.p, fxOf(q), libMix(b, part));
+    t.name = libRole(part, q); Object.assign(t.p, fxOf(q), libMix(b, part));
   }
 }
 // stay: from the library, where the next tap may bring another beat. It takes the place of the last one, and starts at the hook.
@@ -298,7 +300,7 @@ async function useLoop(kind, id) {
   if (first) { Object.assign(song, { bpm: b.bpm, alt: null }); if (b.chords) setKey(b.key, b.major ? 0 : 1, "beat"); }
   const shift = libShift(b, song.key, song.scale), bass = kind === "bass", roots = bass && songRoots() || (drums ? null : libRoots(b, shift)), made = await libAdd({ ...libSound(b, p), ...(drums ? libDrums(b) : libPart(b, p, shift, roots, bass && songNotes())), from: id, ...(drums ? {} : { roots }) }, b.parts?.[p]?.play[1]), got = song.pats[made.pat], bar = Math.round(barLen());
   if (!t) { const len = Math.max(bar * 16, Math.round((songEnd() - song.grid) / bar) * bar); t = addTrack(drums ? "drums" : "keys"); t.kind = kind; t.clips = [{ id: newClip(), start: song.grid, off: 0, len, gain: 1, loop: true }]; }
-  t.name = libName(got); t.p = { ...fxOf(got), ...libMix(b, p), pocket: t.p.pocket ?? .5 }; t.clips.forEach(c => Object.assign(c, made, { name: b.name }));
+  t.name = libRole(p, got); t.p = { ...fxOf(got), ...libMix(b, p), pocket: t.p.pocket ?? .5 }; t.clips.forEach(c => Object.assign(c, made, { name: b.name }));
   // A new melody brings its own chords, so an 808 loop that is already there moves to them.
   const low = tuned(kind) && loopTrack("bass"), q = loopPat(low), want = low && songRoots(); if (want && String(q.roots) !== String(want)) { const [i, k] = q.from.split("."), B = loopBy(i), next = await libAdd({ ...q, ...libPart(B, k, libShift(B, song.key, song.scale), want, songNotes()), roots: want }, B.parts[k].play[1]); low.clips.forEach(c => Object.assign(c, next)); }
   sel = t.id; commit(); fitZoom(); if (!st[1]) { seek(song.grid); play(); }
