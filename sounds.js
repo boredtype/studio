@@ -88,7 +88,7 @@ function shareSheet(m) {
 }
 
 // ---------- receiving
-const tileOf = (m, attr, cls = "") => `<button class="vb${cls}" ${attr} style="--v:${m.color}">${glyph(m.name)}<b>${esc(m.name)}</b><small>${m.by ? "by " + esc(m.by) : m.hint || "Your sound"}</small></button>`;
+const tileOf = (m, attr, cls = "") => `<button class="vb${cls}" ${attr} style="--v:${m.color}">${cover(m.name)}<b>${esc(m.name)}</b><small>${m.by ? "by " + esc(m.by) : m.hint || "Your sound"}</small></button>`;
 const sungTrack = () => { const has = t => t?.type === "vocal" && t.clips.some(c => !c.mute); return has(tr()) ? tr() : song?.tracks.find(has); };
 // Finds a voice to try a sound on: the open song, else the latest song with one, else the demo.
 async function toVoice() { if (!song || !sungTrack()) { const s = (await Host.list().catch(() => [])).find(s => s.tracks.some(t => t.type === "vocal" && t.clips.length)); setMe({ ready: 1 }); if (s) { if (song) await save(); await openSong(s.id); } else await demo(); } const t = sungTrack(); if (t && sel !== t.id) { sel = t.id; selClip = null; draw(); } return t; }

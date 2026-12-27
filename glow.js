@@ -77,3 +77,6 @@ function ring(c, v, col, o = {}) {
   g.beginPath(); g.arc(q, q, r, a0, a0 + sw); g.strokeStyle = "#ffffff17"; g.stroke(); if (b - a > .004) { g.beginPath(); g.arc(q, q, r, a0 + sw * a, a0 + sw * b); g.strokeStyle = col; g.stroke(); }
   g.fillStyle = "#fff"; g.beginPath(); g.arc(q + Math.cos(w) * r, q + Math.sin(w) * r, big ? 5.5 : 3.5, 0, TAU); g.fill();
 }
+// Presets and beats have a cover picture of their own, made for this app. Anything a person names themselves gets its plain shape.
+const PICS = new Set("raw midnight silk redline broken-halo zero-gravity up-close ghost-choir chrome demon main-stage burnt-tape ad-lib phone-call clean-rap clean-voice underwater radio knuckles late-texts black-ice dusty-booth low-whisper orbit rain-on-glass 3-am-voicemail velvet-smoke lost-signal night-bus empty-room weightless sorry-again overtime cold-block crooked-smile soft-launch slow-drive turnstile sunday-heat corner-store".split(" "));
+const cover = (n, other = n) => { const k = (n || "").toLowerCase().replace(/ /g, "-"); return PICS.has(k) ? `<i class="cov" style="background-image:url(pics/${k}.webp)"></i>` : glyph(other); };
