@@ -10,6 +10,7 @@ registerProcessor("takehouse", class extends AudioWorkletProcessor {
     const x = this.x, t = this.t;
     if (d.t === "c") for (const a of d.a) x.th_cmd(t, a[0], a[1] || 0, a[2] || 0, a[3] || 0, a[4] || 0, a[5] || 0, a[6] || 0, a[7] || 0);
     else if (d.t === "src") { const p = x.th_src_alloc(t, d.id, d.data.length / d.ch, d.ch); if (p) new Float32Array(x.memory.buffer, p, d.data.length).set(d.data); }
+    else if (d.t === "place") { const p = x.malloc(d.data.length * 4); new Float32Array(x.memory.buffer, p, d.data.length).set(d.data); x.th_place_put(d.k, p, d.data.length / 2); x.free(p); }
     else if (d.t === "free") x.th_src_free(t, d.id);
     else if (d.t === "pcm") { const p = x.th_pcm_alloc(d.id, d.data.length / d.ch, d.ch, d.rate); if (p) { new Int16Array(x.memory.buffer, p, d.data.length).set(d.data); if (d.rows) { const q = x.malloc(d.rows.length * 8); new Float64Array(x.memory.buffer, q, d.rows.length).set(d.rows); x.th_inst_zones(d.slot, q, d.rows.length / 13, d.gain, d.one); x.free(q); } else x.th_pcm_ready(d.id); } }
     else if (d.t === "drop") { x.th_pcm_drop(d.id); x.th_pcm_free(d.id); }
