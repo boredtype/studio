@@ -10,7 +10,7 @@
    "percussion"
   ],
   "tier": "core",
-  "bytes": 714460,
+  "bytes": 672120,
   "range": [
    36,
    81
@@ -33,7 +33,7 @@
    "pop"
   ],
   "tier": "core",
-  "bytes": 1254495,
+  "bytes": 1201580,
   "range": [
    21,
    108
@@ -55,7 +55,7 @@
    "rnb"
   ],
   "tier": "download",
-  "bytes": 1780757,
+  "bytes": 1768921,
   "range": [
    21,
    108
@@ -77,7 +77,7 @@
    "pop"
   ],
   "tier": "download",
-  "bytes": 814795,
+  "bytes": 811558,
   "range": [
    24,
    104
@@ -99,7 +99,7 @@
    "lofi"
   ],
   "tier": "core",
-  "bytes": 403855,
+  "bytes": 389733,
   "range": [
    24,
    103
@@ -121,7 +121,7 @@
    "boombap"
   ],
   "tier": "download",
-  "bytes": 1025653,
+  "bytes": 1024602,
   "range": [
    24,
    106
@@ -143,7 +143,7 @@
    "boombap"
   ],
   "tier": "download",
-  "bytes": 421400,
+  "bytes": 421477,
   "range": [
    24,
    103
@@ -165,7 +165,7 @@
    "horror"
   ],
   "tier": "download",
-  "bytes": 646900,
+  "bytes": 647338,
   "range": [
    24,
    93
@@ -188,7 +188,7 @@
    "pop"
   ],
   "tier": "download",
-  "bytes": 208422,
+  "bytes": 202942,
   "range": [
    28,
    104
@@ -297,7 +297,7 @@
    "pop"
   ],
   "tier": "download",
-  "bytes": 1282848,
+  "bytes": 1288750,
   "range": [
    33,
    100
@@ -318,7 +318,7 @@
    "dark"
   ],
   "tier": "core",
-  "bytes": 969216,
+  "bytes": 947005,
   "range": [
    28,
    94
@@ -340,7 +340,7 @@
    "cinematic"
   ],
   "tier": "download",
-  "bytes": 600065,
+  "bytes": 582707,
   "range": [
    33,
    98
@@ -361,7 +361,7 @@
    "bouncy"
   ],
   "tier": "download",
-  "bytes": 305071,
+  "bytes": 294967,
   "range": [
    33,
    98
@@ -382,7 +382,7 @@
    "horror"
   ],
   "tier": "download",
-  "bytes": 1086643,
+  "bytes": 1098050,
   "range": [
    33,
    98
@@ -403,7 +403,7 @@
    "solo"
   ],
   "tier": "download",
-  "bytes": 1360631,
+  "bytes": 1306603,
   "range": [
    52,
    100
@@ -425,10 +425,10 @@
    "dark"
   ],
   "tier": "download",
-  "bytes": 417930,
+  "bytes": 355679,
   "range": [
    57,
-   88
+   85
   ],
   "oneShot": false,
   "sources": [
@@ -446,7 +446,7 @@
    "magic"
   ],
   "tier": "download",
-  "bytes": 1664868,
+  "bytes": 1665056,
   "range": [
    24,
    103
@@ -467,7 +467,7 @@
    "emotional"
   ],
   "tier": "core",
-  "bytes": 902584,
+  "bytes": 807377,
   "range": [
    34,
    86
@@ -489,7 +489,7 @@
    "rnb"
   ],
   "tier": "download",
-  "bytes": 1032946,
+  "bytes": 964422,
   "range": [
    34,
    87
@@ -511,7 +511,7 @@
    "rage"
   ],
   "tier": "download",
-  "bytes": 629901,
+  "bytes": 646563,
   "range": [
    27,
    58
@@ -566,28 +566,6 @@
   ]
  },
  {
-  "id": "lone-voice",
-  "name": "Lone Voice",
-  "hint": "One deep singer, close up",
-  "cat": "Choirs",
-  "tags": [
-   "solo",
-   "deep",
-   "soul",
-   "cinematic"
-  ],
-  "tier": "download",
-  "bytes": 1448311,
-  "range": [
-   33,
-   63
-  ],
-  "oneShot": false,
-  "sources": [
-   "voice"
-  ]
- },
- {
   "id": "nylon",
   "name": "Nylon Guitar",
   "hint": "Warm Spanish strings",
@@ -599,7 +577,7 @@
    "acoustic"
   ],
   "tier": "core",
-  "bytes": 216243,
+  "bytes": 213812,
   "range": [
    36,
    88
@@ -621,7 +599,7 @@
    "trap"
   ],
   "tier": "core",
-  "bytes": 527725,
+  "bytes": 528644,
   "range": [
    36,
    90
@@ -665,7 +643,7 @@
    "dark"
   ],
   "tier": "download",
-  "bytes": 1277757,
+  "bytes": 1278208,
   "range": [
    36,
    90
@@ -687,7 +665,7 @@
    "pop"
   ],
   "tier": "download",
-  "bytes": 230239,
+  "bytes": 253026,
   "range": [
    36,
    90
@@ -709,7 +687,7 @@
    "metal"
   ],
   "tier": "download",
-  "bytes": 890901,
+  "bytes": 896128,
   "range": [
    35,
    90
@@ -731,7 +709,7 @@
    "dusty"
   ],
   "tier": "download",
-  "bytes": 152263,
+  "bytes": 156208,
   "range": [
    36,
    84
@@ -753,7 +731,7 @@
    "light"
   ],
   "tier": "download",
-  "bytes": 189367,
+  "bytes": 189393,
   "range": [
    55,
    89
@@ -775,7 +753,7 @@
    "western"
   ],
   "tier": "download",
-  "bytes": 499834,
+  "bytes": 498763,
   "range": [
    45,
    86
@@ -797,7 +775,7 @@
    "plucked"
   ],
   "tier": "download",
-  "bytes": 551577,
+  "bytes": 553506,
   "range": [
    41,
    90
@@ -819,7 +797,7 @@
    "low"
   ],
   "tier": "core",
-  "bytes": 138929,
+  "bytes": 138958,
   "range": [
    23,
    50
@@ -841,7 +819,7 @@
    "low"
   ],
   "tier": "download",
-  "bytes": 897522,
+  "bytes": 958069,
   "range": [
    23,
    60
@@ -863,7 +841,7 @@
    "low"
   ],
   "tier": "download",
-  "bytes": 357717,
+  "bytes": 356961,
   "range": [
    24,
    57
@@ -885,7 +863,7 @@
    "loud"
   ],
   "tier": "download",
-  "bytes": 858304,
+  "bytes": 862930,
   "range": [
    33,
    88
@@ -906,7 +884,7 @@
    "loud"
   ],
   "tier": "download",
-  "bytes": 2447339,
+  "bytes": 2359828,
   "range": [
    28,
    88
@@ -950,7 +928,7 @@
    "solo"
   ],
   "tier": "download",
-  "bytes": 755811,
+  "bytes": 750385,
   "range": [
    42,
    79
@@ -972,7 +950,7 @@
    "drill"
   ],
   "tier": "download",
-  "bytes": 691903,
+  "bytes": 690175,
   "range": [
    55,
    98
@@ -994,7 +972,7 @@
    "icy"
   ],
   "tier": "core",
-  "bytes": 161282,
+  "bytes": 160863,
   "range": [
    60,
    110
@@ -1037,7 +1015,7 @@
    "horror"
   ],
   "tier": "download",
-  "bytes": 648779,
+  "bytes": 621308,
   "range": [
    48,
    84
@@ -1059,7 +1037,7 @@
    "dreamy"
   ],
   "tier": "download",
-  "bytes": 943158,
+  "bytes": 940835,
   "range": [
    48,
    93
@@ -1081,7 +1059,7 @@
    "pop"
   ],
   "tier": "download",
-  "bytes": 261108,
+  "bytes": 254152,
   "range": [
    36,
    98
@@ -1103,7 +1081,7 @@
    "warm"
   ],
   "tier": "download",
-  "bytes": 324631,
+  "bytes": 333570,
   "range": [
    50,
    90
@@ -1147,7 +1125,7 @@
    "ambient"
   ],
   "tier": "download",
-  "bytes": 135671,
+  "bytes": 134732,
   "range": [
    50,
    81
@@ -1169,7 +1147,7 @@
    "rage"
   ],
   "tier": "download",
-  "bytes": 960398,
+  "bytes": 943342,
   "range": [
    31,
    98
@@ -1191,7 +1169,7 @@
    "soft"
   ],
   "tier": "download",
-  "bytes": 1036839,
+  "bytes": 1033859,
   "range": [
    31,
    98
@@ -1234,7 +1212,7 @@
    "creepy"
   ],
   "tier": "download",
-  "bytes": 614281,
+  "bytes": 609865,
   "range": [
    28,
    90
@@ -1256,7 +1234,7 @@
    "dreamy"
   ],
   "tier": "download",
-  "bytes": 1072155,
+  "bytes": 1072882,
   "range": [
    33,
    92
@@ -1278,7 +1256,7 @@
    "space"
   ],
   "tier": "download",
-  "bytes": 401351,
+  "bytes": 349782,
   "range": [
    55,
    98
@@ -1300,7 +1278,7 @@
    "pad"
   ],
   "tier": "download",
-  "bytes": 608747,
+  "bytes": 607542,
   "range": [
    50,
    93
