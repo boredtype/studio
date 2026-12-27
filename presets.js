@@ -69,7 +69,7 @@ const STYLES = {
 };
 // shape: low shelf dB, high shelf dB, saturation, multiband amount, extra width, air. lufs: how loud the finished song measures.
 const MASTERS = [
-  { name: "Off", hint: "Just your mix" }, { name: "Streaming", hint: "Open, Spotify level", lufs: -14, shape: [.5, .5, .08, .7, .08, .15] }, { name: "Loud", hint: "Rap and trap level", lufs: -9, shape: [1, .5, .3, 1, .12, .25] },
+  { name: "Off", hint: "Just your mix" }, { name: "Streaming", hint: "Open, for streaming apps", lufs: -14, shape: [.5, .5, .08, .7, .08, .15] }, { name: "Loud", hint: "Rap and trap level", lufs: -9, shape: [1, .5, .3, 1, .12, .25] },
   { name: "Warm", hint: "Thick, smooth highs", lufs: -11, shape: [2, -1.5, .45, .9, .05, .05] }, { name: "Crisp", hint: "Bright and sharp", lufs: -11, shape: [0, 1.2, .15, .9, .18, .45] }, { name: "Bass", hint: "Heavy low end", lufs: -9.5, shape: [3.5, .2, .3, 1.1, .1, .15] },
   { name: "Max", hint: "As loud as rap gets", lufs: -6.5, shape: [.5, .8, .4, 1, .1, .2] }
 ];
