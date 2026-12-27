@@ -22,6 +22,27 @@
   ]
  },
  {
+  "id": "drum-kit",
+  "name": "Drum Kit",
+  "hint": "A real drummer's kit",
+  "cat": "drums",
+  "tags": [
+   "real",
+   "kit"
+  ],
+  "tier": "core",
+  "bytes": 337760,
+  "range": [
+   36,
+   46
+  ],
+  "oneShot": true,
+  "sources": [
+   "rusty",
+   "swirly"
+  ]
+ },
+ {
   "id": "grand",
   "name": "Grand Piano",
   "hint": "Big, clear and real",
@@ -983,7 +1004,7 @@
    "low"
   ],
   "tier": "core",
-  "bytes": 335293,
+  "bytes": 359476,
   "range": [
    23,
    60
@@ -1049,7 +1070,7 @@
    "low"
   ],
   "tier": "download",
-  "bytes": 556502,
+  "bytes": 563255,
   "range": [
    24,
    57
