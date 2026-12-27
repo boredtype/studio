@@ -227,3 +227,5 @@ body{font-stretch:100%}
 @media(min-width:740px) and (min-height:700px){#app:has(>.sheet.tall .bt){padding-right:var(--sr)}#app>.sheet.tall:has(.bt){top:auto;left:0;right:0;width:100%;height:min(64%,680px);box-shadow:0 -1px #ffffff26,0 -18px 40px #000a;padding:0 var(--sr) var(--sb) var(--sl);animation:up .22s ease-out}}
 @media(min-width:740px) and (min-height:700px) and (max-height:900px){#app>.sheet.tall:has(.bt){height:calc(100% - 124px)}}
 .bar button{position:relative}.bar button:after{content:"";position:absolute;inset:-4px -3px}
+.sh h2,.sheet.in .sh h2,.sheet.over .sh h2{font-size:var(--f4);font-weight:var(--w2);font-stretch:104%;letter-spacing:-.015em}
+.keys>button.on{background:var(--song);color:#000;box-shadow:none;text-shadow:none}

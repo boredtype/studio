@@ -215,9 +215,10 @@ async function libAdd(q, spare) {
 }
 const libName = q => q.inst === 7 ? soundName(q.snd.id) : "Drums";
 // Adds one looping pattern track. from, to: bars.
-async function addPart(type, name, clip, inst, bars, notes, from, to, gain, color) {
-  const t = addTrack(type, name); Object.assign(t.p, INST_FX[inst], { gain }); if (color) t.color = color;
-  t.clips.push({ id: newClip(), ...await libAdd({ inst, bars, notes }), start: Math.round(from * barLen()), off: 0, len: Math.round((to - from) * barLen()), gain: 1, loop: true, name: clip }); return t;
+// play: a drum kit or a synth sound for it, as a pattern stores it.
+async function addPart(type, name, clip, play, bars, notes, from, to, gain, color) {
+  const t = addTrack(type, name); Object.assign(t.p, fxOf(play), { gain }); if (color) t.color = color;
+  t.clips.push({ id: newClip(), ...await libAdd({ ...play, bars, notes }), start: Math.round(from * barLen()), off: 0, len: Math.round((to - from) * barLen()), gain: 1, loop: true, name: clip }); return t;
 }
 // What each part is when loops are swapped. The other parts of a beat stay as they are.
 const libKind = (b, part) => part === "drums" || part === "bass" || part === "lead" ? part : part === ["keys", "low", "pad"].find(k => b.parts[k]) ? "chords" : undefined;
