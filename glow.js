@@ -2,6 +2,8 @@
 const still = matchMedia("(prefers-reduced-motion:reduce)").matches, TAU = Math.PI * 2, INK = "#121014", GREY = "#b4aebf";
 const smooth = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 const mix = (a, b, k) => "#" + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, "0")).join("");
+// Dark surfaces drawn on a canvas take the tint of the chosen look, like the ones in the stylesheet.
+const tones = new Map(), tone = c => { const l = document.documentElement.dataset.look; if (l === "0") return c; let v = tones.get(l + c); if (!v) tones.set(l + c, v = l === "1" ? mix(c, "#8a8aa0", .06) : mix(c, "#7a3fd6", .22)); return v; };
 // Sizes a canvas to its box and hands back a clean context in CSS pixels.
 let thin = false; const lite = on => { thin = on; };   // for phones that can't keep up: fewer pixels, no widest glow
 function fit(c) { const d = Math.min(thin ? 1.5 : 2.5, devicePixelRatio || 1), w = c.clientWidth, h = c.clientHeight, g = c.getContext("2d"), W = Math.round(w * d), H = Math.round(h * d); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); return [g, w, h]; }
