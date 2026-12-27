@@ -221,6 +221,29 @@
   ]
  },
  {
+  "id": "studio-upright",
+  "name": "Studio Upright",
+  "hint": "Punchy and woody, rock to country",
+  "cat": "Pianos",
+  "tags": [
+   "bright",
+   "rock",
+   "country",
+   "gospel",
+   "pop"
+  ],
+  "tier": "download",
+  "bytes": 3364605,
+  "range": [
+   21,
+   103
+  ],
+  "oneShot": false,
+  "sources": [
+   "open"
+  ]
+ },
+ {
   "id": "night-keys",
   "name": "Night Keys",
   "hint": "Smooth electric piano",
@@ -305,6 +328,29 @@
   "oneShot": false,
   "sources": [
    "vcsl"
+  ]
+ },
+ {
+  "id": "gospel-organ",
+  "name": "Gospel Organ",
+  "hint": "Soft keys whisper, hard keys shout",
+  "cat": "Electric pianos",
+  "tags": [
+   "gospel",
+   "soul",
+   "rock",
+   "church",
+   "rnb"
+  ],
+  "tier": "download",
+  "bytes": 2200096,
+  "range": [
+   33,
+   95
+  ],
+  "oneShot": false,
+  "sources": [
+   "own"
   ]
  },
  {
@@ -414,6 +460,29 @@
   ]
  },
  {
+  "id": "cello",
+  "name": "Solo Cello",
+  "hint": "One dark, heavy bow",
+  "cat": "Strings",
+  "tags": [
+   "dark",
+   "sad",
+   "drill",
+   "cinematic",
+   "solo"
+  ],
+  "tier": "download",
+  "bytes": 2233314,
+  "range": [
+   33,
+   86
+  ],
+  "oneShot": false,
+  "sources": [
+   "cello"
+  ]
+ },
+ {
   "id": "erhu",
   "name": "Silk Fiddle",
   "hint": "A crying two-string Chinese fiddle",
@@ -467,13 +536,14 @@
    "emotional"
   ],
   "tier": "core",
-  "bytes": 807377,
+  "bytes": 898065,
   "range": [
    34,
    86
   ],
   "oneShot": false,
   "sources": [
+   "boy",
    "voice"
   ]
  },
@@ -489,14 +559,15 @@
    "rnb"
   ],
   "tier": "download",
-  "bytes": 964422,
+  "bytes": 1199594,
   "range": [
    34,
    87
   ],
   "oneShot": false,
   "sources": [
-   "voice"
+   "boy",
+   "hum"
   ]
  },
  {
@@ -511,13 +582,14 @@
    "rage"
   ],
   "tier": "download",
-  "bytes": 646563,
+  "bytes": 730922,
   "range": [
    27,
    58
   ],
   "oneShot": false,
   "sources": [
+   "hum",
    "voice"
   ]
  },
@@ -533,13 +605,14 @@
    "dark"
   ],
   "tier": "download",
-  "bytes": 83893,
+  "bytes": 224132,
   "range": [
    34,
    87
   ],
   "oneShot": false,
   "sources": [
+   "boy",
    "voice"
   ]
  },
@@ -555,14 +628,14 @@
    "playful"
   ],
   "tier": "download",
-  "bytes": 49952,
+  "bytes": 85566,
   "range": [
    57,
    93
   ],
   "oneShot": false,
   "sources": [
-   "voice"
+   "boy"
   ]
  },
  {
@@ -577,14 +650,14 @@
    "acoustic"
   ],
   "tier": "core",
-  "bytes": 213812,
+  "bytes": 560098,
   "range": [
    36,
    88
   ],
   "oneShot": false,
   "sources": [
-   "nylon"
+   "open"
   ]
  },
  {
@@ -610,9 +683,100 @@
   ]
  },
  {
+  "id": "acoustic",
+  "name": "Acoustic Guitar",
+  "hint": "Steel strings, pick up lines and chords",
+  "cat": "Guitars",
+  "tags": [
+   "acoustic",
+   "country",
+   "folk",
+   "pop",
+   "rock"
+  ],
+  "tier": "download",
+  "bytes": 2124335,
+  "range": [
+   36,
+   88
+  ],
+  "oneShot": false,
+  "sources": [
+   "open"
+  ]
+ },
+ {
+  "id": "acoustic-strum",
+  "name": "Acoustic Strum",
+  "hint": "One key, one full strum, fits any chord",
+  "cat": "Guitars",
+  "tags": [
+   "acoustic",
+   "country",
+   "pop",
+   "rock",
+   "chords"
+  ],
+  "tier": "download",
+  "bytes": 2679154,
+  "range": [
+   36,
+   67
+  ],
+  "oneShot": false,
+  "sources": [
+   "open"
+  ]
+ },
+ {
+  "id": "power-chords",
+  "name": "Power Chords",
+  "hint": "One key, full rock chord. Soft keys chug",
+  "cat": "Guitars",
+  "tags": [
+   "rock",
+   "metal",
+   "punk",
+   "rage",
+   "heavy"
+  ],
+  "tier": "download",
+  "bytes": 1295822,
+  "range": [
+   33,
+   67
+  ],
+  "oneShot": false,
+  "sources": [
+   "direct"
+  ]
+ },
+ {
+  "id": "slide-guitar",
+  "name": "Slide Guitar",
+  "hint": "Glides up into every note",
+  "cat": "Guitars",
+  "tags": [
+   "country",
+   "blues",
+   "western",
+   "sad"
+  ],
+  "tier": "download",
+  "bytes": 1228727,
+  "range": [
+   40,
+   90
+  ],
+  "oneShot": false,
+  "sources": [
+   "clean"
+  ]
+ },
+ {
   "id": "archtop",
-  "name": "Steel Strings",
-  "hint": "Up close, every finger",
+  "name": "Archtop Guitar",
+  "hint": "Woody jazz box, up close",
   "cat": "Guitars",
   "tags": [
    "bright",
@@ -621,7 +785,7 @@
    "folk"
   ],
   "tier": "download",
-  "bytes": 949196,
+  "bytes": 1885033,
   "range": [
    36,
    90
@@ -643,7 +807,7 @@
    "dark"
   ],
   "tier": "download",
-  "bytes": 1278208,
+  "bytes": 2551775,
   "range": [
    36,
    90
@@ -687,7 +851,7 @@
    "metal"
   ],
   "tier": "download",
-  "bytes": 896128,
+  "bytes": 1804776,
   "range": [
    35,
    90
@@ -717,6 +881,28 @@
   "oneShot": false,
   "sources": [
    "ganjo"
+  ]
+ },
+ {
+  "id": "bandurria",
+  "name": "Bandurria",
+  "hint": "Bright doubled strings, like a mandolin",
+  "cat": "Guitars",
+  "tags": [
+   "country",
+   "folk",
+   "latin",
+   "bright"
+  ],
+  "tier": "download",
+  "bytes": 152862,
+  "range": [
+   52,
+   95
+  ],
+  "oneShot": false,
+  "sources": [
+   "plectrum"
   ]
  },
  {
@@ -753,7 +939,7 @@
    "western"
   ],
   "tier": "download",
-  "bytes": 498763,
+  "bytes": 494878,
   "range": [
    45,
    86
@@ -797,14 +983,36 @@
    "low"
   ],
   "tier": "core",
-  "bytes": 138958,
+  "bytes": 335293,
   "range": [
    23,
-   50
+   60
   ],
   "oneShot": false,
   "sources": [
-   "ebass"
+   "open"
+  ]
+ },
+ {
+  "id": "pick-bass",
+  "name": "Picked Bass",
+  "hint": "Clicky flat strings, rock and country",
+  "cat": "Basses",
+  "tags": [
+   "rock",
+   "country",
+   "vintage",
+   "bright"
+  ],
+  "tier": "download",
+  "bytes": 661428,
+  "range": [
+   23,
+   64
+  ],
+  "oneShot": false,
+  "sources": [
+   "pasta"
   ]
  },
  {
@@ -841,7 +1049,7 @@
    "low"
   ],
   "tier": "download",
-  "bytes": 356961,
+  "bytes": 556502,
   "range": [
    24,
    57
@@ -895,6 +1103,29 @@
   ]
  },
  {
+  "id": "trumpet",
+  "name": "Trumpet",
+  "hint": "Open, proud and singing",
+  "cat": "Brass and winds",
+  "tags": [
+   "latin",
+   "afro",
+   "jazz",
+   "epic",
+   "solo"
+  ],
+  "tier": "download",
+  "bytes": 1062402,
+  "range": [
+   50,
+   88
+  ],
+  "oneShot": false,
+  "sources": [
+   "vsco"
+  ]
+ },
+ {
   "id": "muted-trumpet",
   "name": "Midnight Trumpet",
   "hint": "Muted and lonely",
@@ -906,7 +1137,7 @@
    "solo"
   ],
   "tier": "download",
-  "bytes": 362928,
+  "bytes": 869612,
   "range": [
    50,
    88
@@ -958,6 +1189,75 @@
   "oneShot": false,
   "sources": [
    "vsco"
+  ]
+ },
+ {
+  "id": "harmonica",
+  "name": "Harmonica",
+  "hint": "Dusty road, front porch",
+  "cat": "Brass and winds",
+  "tags": [
+   "country",
+   "blues",
+   "folk",
+   "western",
+   "sad"
+  ],
+  "tier": "download",
+  "bytes": 755512,
+  "range": [
+   45,
+   98
+  ],
+  "oneShot": false,
+  "sources": [
+   "vcsl"
+  ]
+ },
+ {
+  "id": "ocarina",
+  "name": "Ocarina",
+  "hint": "Round clay whistle, mask-on melodies",
+  "cat": "Brass and winds",
+  "tags": [
+   "dark",
+   "trap",
+   "drill",
+   "airy",
+   "lonely"
+  ],
+  "tier": "download",
+  "bytes": 393180,
+  "range": [
+   65,
+   89
+  ],
+  "oneShot": false,
+  "sources": [
+   "vcsl"
+  ]
+ },
+ {
+  "id": "pan-flute",
+  "name": "Pan Flute",
+  "hint": "Breathy bamboo pipes",
+  "cat": "Brass and winds",
+  "tags": [
+   "airy",
+   "trap",
+   "drill",
+   "latin",
+   "dreamy"
+  ],
+  "tier": "download",
+  "bytes": 561160,
+  "range": [
+   55,
+   91
+  ],
+  "oneShot": false,
+  "sources": [
+   "pan"
   ]
  },
  {
@@ -1063,6 +1363,28 @@
   "range": [
    36,
    98
+  ],
+  "oneShot": false,
+  "sources": [
+   "vcsl"
+  ]
+ },
+ {
+  "id": "balafon",
+  "name": "Balafon",
+  "hint": "West African wood with a buzz",
+  "cat": "Bells and mallets",
+  "tags": [
+   "afro",
+   "amapiano",
+   "bouncy",
+   "woody"
+  ],
+  "tier": "download",
+  "bytes": 203618,
+  "range": [
+   55,
+   91
   ],
   "oneShot": false,
   "sources": [
