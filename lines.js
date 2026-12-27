@@ -43,7 +43,7 @@ const curved = (t, k) => { k = k === "~shine" ? "airHigh" : k === "~comp" ? "com
 const ride = (t, k, def) => { const c = curved(t, k); if (!c || k === "~comp") return def(); return curveAt(t.curves[c], Math.max(0, st[0]), CURVE_BY[c][4]); };
 
 // ---------- effects in the order the sound goes through them
-const FIXED = ["gate", "studio", "fit", "tune", "harm"];
+const FIXED = ["gate", "studio", "fit", "mic", "tune", "harm"];
 const rank = (t, id) => { const i = FIXED.indexOf(id); return i >= 0 ? i - 100 : ORDERED.includes(id) ? fxOrder(t).indexOf(id) : 100; };
 const inOrder = (t, L) => [...L].sort((a, b) => rank(t, a.id) - rank(t, b.id));
 const canMove = id => ORDERED.includes(id);
