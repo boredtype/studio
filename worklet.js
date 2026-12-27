@@ -3,7 +3,7 @@ const imports = m => { const o = {}; for (const i of WebAssembly.Module.imports(
 registerProcessor("takehouse", class extends AudioWorkletProcessor {
   constructor(o) {
     super(); const m = new WebAssembly.Module(o.processorOptions.wasm), x = this.x = new WebAssembly.Instance(m, imports(m)).exports;
-    x._initialize && x._initialize(); this.t = x.th_create(sampleRate); this.i = x.malloc(4096); this.l = x.malloc(4096); this.r = x.malloc(4096); this.s = x.malloc(1280); this.n = 0;
+    x._initialize && x._initialize(); x.th_sound_init(); this.t = x.th_create(sampleRate); this.i = x.malloc(4096); this.l = x.malloc(4096); this.r = x.malloc(4096); this.s = x.malloc(1280); this.n = 0;
     this.port.onmessage = e => this.msg(e.data); this.port.postMessage({ t: "ready" });
   }
   msg(d) {
@@ -11,6 +11,8 @@ registerProcessor("takehouse", class extends AudioWorkletProcessor {
     if (d.t === "c") for (const a of d.a) x.th_cmd(t, a[0], a[1] || 0, a[2] || 0, a[3] || 0, a[4] || 0, a[5] || 0, a[6] || 0, a[7] || 0);
     else if (d.t === "src") { const p = x.th_src_alloc(t, d.id, d.data.length / d.ch, d.ch); if (p) new Float32Array(x.memory.buffer, p, d.data.length).set(d.data); }
     else if (d.t === "free") x.th_src_free(t, d.id);
+    else if (d.t === "pcm") { const p = x.th_pcm_alloc(d.id, d.data.length / d.ch, d.ch, d.rate); if (p) { new Int16Array(x.memory.buffer, p, d.data.length).set(d.data); if (d.rows) { const q = x.malloc(d.rows.length * 8); new Float64Array(x.memory.buffer, q, d.rows.length).set(d.rows); x.th_inst_zones(d.slot, q, d.rows.length / 13, d.gain, d.one); x.free(q); } else x.th_pcm_ready(d.id); } }
+    else if (d.t === "drop") { x.th_pcm_drop(d.id); x.th_pcm_free(d.id); }
     else if (d.t === "prep") { x.th_rec_prepare(t, d.n); this.at = 0; this.live = true; this.port.postMessage({ t: "prepped" }); }
     else if (d.t === "take") { this.tape(); this.live = false; this.port.postMessage({ t: "take", k: d.k }); }
   }

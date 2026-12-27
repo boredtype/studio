@@ -1,0 +1,1334 @@
+[
+ {
+  "id": "live-percussion",
+  "name": "Live Percussion",
+  "hint": "Real hands, metal and wood",
+  "cat": "drums",
+  "tags": [
+   "real",
+   "organic",
+   "percussion"
+  ],
+  "tier": "core",
+  "bytes": 714460,
+  "range": [
+   36,
+   81
+  ],
+  "oneShot": true,
+  "sources": [
+   "vcsl",
+   "vsco"
+  ]
+ },
+ {
+  "id": "grand",
+  "name": "Grand Piano",
+  "hint": "Big, clear and real",
+  "cat": "Pianos",
+  "tags": [
+   "clean",
+   "bright",
+   "emotional",
+   "pop"
+  ],
+  "tier": "core",
+  "bytes": 1254495,
+  "range": [
+   21,
+   108
+  ],
+  "oneShot": false,
+  "sources": [
+   "salamander"
+  ]
+ },
+ {
+  "id": "warm-grand",
+  "name": "Warm Grand",
+  "hint": "Darker, rounder, more wood",
+  "cat": "Pianos",
+  "tags": [
+   "warm",
+   "dark",
+   "ballad",
+   "rnb"
+  ],
+  "tier": "download",
+  "bytes": 1780757,
+  "range": [
+   21,
+   108
+  ],
+  "oneShot": false,
+  "sources": [
+   "vcsl"
+  ]
+ },
+ {
+  "id": "upright",
+  "name": "Living Room Upright",
+  "hint": "A small wooden piano at home",
+  "cat": "Pianos",
+  "tags": [
+   "natural",
+   "close",
+   "homely",
+   "pop"
+  ],
+  "tier": "download",
+  "bytes": 814795,
+  "range": [
+   24,
+   104
+  ],
+  "oneShot": false,
+  "sources": [
+   "kw"
+  ]
+ },
+ {
+  "id": "felt",
+  "name": "Felt Piano",
+  "hint": "Soft, muffled, heartbroken",
+  "cat": "Pianos",
+  "tags": [
+   "dark",
+   "soft",
+   "sad",
+   "lofi"
+  ],
+  "tier": "core",
+  "bytes": 403855,
+  "range": [
+   24,
+   103
+  ],
+  "oneShot": false,
+  "sources": [
+   "osiris"
+  ]
+ },
+ {
+  "id": "honky",
+  "name": "Broken Saloon",
+  "hint": "Badly out of tune, full of dust",
+  "cat": "Pianos",
+  "tags": [
+   "vintage",
+   "detuned",
+   "dusty",
+   "boombap"
+  ],
+  "tier": "download",
+  "bytes": 1025653,
+  "range": [
+   24,
+   106
+  ],
+  "oneShot": false,
+  "sources": [
+   "fb"
+  ]
+ },
+ {
+  "id": "tape-piano",
+  "name": "Tape Piano",
+  "hint": "Crushed, wobbly, off an old sampler",
+  "cat": "Pianos",
+  "tags": [
+   "lofi",
+   "dusty",
+   "sad",
+   "boombap"
+  ],
+  "tier": "download",
+  "bytes": 421400,
+  "range": [
+   24,
+   103
+  ],
+  "oneShot": false,
+  "sources": [
+   "vcsl"
+  ]
+ },
+ {
+  "id": "abyss-piano",
+  "name": "Abyss Piano",
+  "hint": "Huge, slow and pitch black",
+  "cat": "Pianos",
+  "tags": [
+   "dark",
+   "cinematic",
+   "low",
+   "horror"
+  ],
+  "tier": "download",
+  "bytes": 646900,
+  "range": [
+   24,
+   93
+  ],
+  "oneShot": false,
+  "sources": [
+   "vcsl"
+  ]
+ },
+ {
+  "id": "punch-piano",
+  "name": "Punch Piano",
+  "hint": "Short, hard stabs that cut",
+  "cat": "Pianos",
+  "tags": [
+   "bright",
+   "hard",
+   "rage",
+   "house",
+   "pop"
+  ],
+  "tier": "download",
+  "bytes": 208422,
+  "range": [
+   28,
+   104
+  ],
+  "oneShot": false,
+  "sources": [
+   "vcsl"
+  ]
+ },
+ {
+  "id": "haunted-piano",
+  "name": "Haunted Piano",
+  "hint": "A piano that growls back",
+  "cat": "Pianos",
+  "tags": [
+   "horror",
+   "evil",
+   "dark",
+   "rage"
+  ],
+  "tier": "download",
+  "bytes": 1041502,
+  "range": [
+   24,
+   100
+  ],
+  "oneShot": false,
+  "sources": [
+   "scary"
+  ]
+ },
+ {
+  "id": "night-keys",
+  "name": "Night Keys",
+  "hint": "Smooth electric piano",
+  "cat": "Electric pianos",
+  "tags": [
+   "warm",
+   "smooth",
+   "rnb",
+   "soul"
+  ],
+  "tier": "core",
+  "bytes": 650273,
+  "range": [
+   24,
+   100
+  ],
+  "oneShot": false,
+  "sources": [
+   "own"
+  ]
+ },
+ {
+  "id": "glass-keys",
+  "name": "Glass Keys",
+  "hint": "Eighties ballad keys",
+  "cat": "Electric pianos",
+  "tags": [
+   "bright",
+   "glassy",
+   "pop",
+   "rnb"
+  ],
+  "tier": "download",
+  "bytes": 1552846,
+  "range": [
+   24,
+   103
+  ],
+  "oneShot": false,
+  "sources": [
+   "vcsl"
+  ]
+ },
+ {
+  "id": "reed-keys",
+  "name": "Reed Keys",
+  "hint": "Barking, gritty, seventies",
+  "cat": "Electric pianos",
+  "tags": [
+   "gritty",
+   "vintage",
+   "soul"
+  ],
+  "tier": "download",
+  "bytes": 1470483,
+  "range": [
+   28,
+   100
+  ],
+  "oneShot": false,
+  "sources": [
+   "own"
+  ]
+ },
+ {
+  "id": "funk-keys",
+  "name": "Funk Keys",
+  "hint": "Snappy, wiry stabs",
+  "cat": "Electric pianos",
+  "tags": [
+   "funk",
+   "bright",
+   "bouncy",
+   "pop"
+  ],
+  "tier": "download",
+  "bytes": 1282848,
+  "range": [
+   33,
+   100
+  ],
+  "oneShot": false,
+  "sources": [
+   "vcsl"
+  ]
+ },
+ {
+  "id": "strings",
+  "name": "String Section",
+  "hint": "Full orchestra, low to high",
+  "cat": "Strings",
+  "tags": [
+   "cinematic",
+   "emotional",
+   "dark"
+  ],
+  "tier": "core",
+  "bytes": 969216,
+  "range": [
+   28,
+   94
+  ],
+  "oneShot": false,
+  "sources": [
+   "vsco"
+  ]
+ },
+ {
+  "id": "drill-strings",
+  "name": "Short Strings",
+  "hint": "Tight, sharp stabs",
+  "cat": "Strings",
+  "tags": [
+   "dark",
+   "drill",
+   "tense",
+   "cinematic"
+  ],
+  "tier": "download",
+  "bytes": 600065,
+  "range": [
+   33,
+   98
+  ],
+  "oneShot": false,
+  "sources": [
+   "vsco"
+  ]
+ },
+ {
+  "id": "pizz",
+  "name": "Plucked Strings",
+  "hint": "Little finger plucks",
+  "cat": "Strings",
+  "tags": [
+   "playful",
+   "dark",
+   "bouncy"
+  ],
+  "tier": "download",
+  "bytes": 305071,
+  "range": [
+   33,
+   98
+  ],
+  "oneShot": false,
+  "sources": [
+   "vsco"
+  ]
+ },
+ {
+  "id": "tremolo",
+  "name": "Nervous Strings",
+  "hint": "Shivering and tense",
+  "cat": "Strings",
+  "tags": [
+   "dark",
+   "tense",
+   "horror"
+  ],
+  "tier": "download",
+  "bytes": 1086643,
+  "range": [
+   33,
+   98
+  ],
+  "oneShot": false,
+  "sources": [
+   "vsco"
+  ]
+ },
+ {
+  "id": "solo-violin",
+  "name": "Lonely Violin",
+  "hint": "One player, singing",
+  "cat": "Strings",
+  "tags": [
+   "sad",
+   "emotional",
+   "solo"
+  ],
+  "tier": "download",
+  "bytes": 1360631,
+  "range": [
+   52,
+   100
+  ],
+  "oneShot": false,
+  "sources": [
+   "vsco"
+  ]
+ },
+ {
+  "id": "erhu",
+  "name": "Silk Fiddle",
+  "hint": "A crying two-string Chinese fiddle",
+  "cat": "Strings",
+  "tags": [
+   "asian",
+   "sad",
+   "solo",
+   "dark"
+  ],
+  "tier": "download",
+  "bytes": 417930,
+  "range": [
+   57,
+   88
+  ],
+  "oneShot": false,
+  "sources": [
+   "erhu"
+  ]
+ },
+ {
+  "id": "harp",
+  "name": "Harp",
+  "hint": "Falling water",
+  "cat": "Strings",
+  "tags": [
+   "bright",
+   "dreamy",
+   "magic"
+  ],
+  "tier": "download",
+  "bytes": 1664868,
+  "range": [
+   24,
+   103
+  ],
+  "oneShot": false,
+  "sources": [
+   "vcsl"
+  ]
+ },
+ {
+  "id": "choir",
+  "name": "Choir Ah",
+  "hint": "Men and women, wide open",
+  "cat": "Choirs",
+  "tags": [
+   "dark",
+   "epic",
+   "emotional"
+  ],
+  "tier": "core",
+  "bytes": 902584,
+  "range": [
+   34,
+   86
+  ],
+  "oneShot": false,
+  "sources": [
+   "voice"
+  ]
+ },
+ {
+  "id": "choir-oo",
+  "name": "Ghost Choir",
+  "hint": "Soft oohs behind a voice",
+  "cat": "Choirs",
+  "tags": [
+   "soft",
+   "dark",
+   "airy",
+   "rnb"
+  ],
+  "tier": "download",
+  "bytes": 1032946,
+  "range": [
+   34,
+   87
+  ],
+  "oneShot": false,
+  "sources": [
+   "voice"
+  ]
+ },
+ {
+  "id": "monks",
+  "name": "Monks",
+  "hint": "Low, holy and evil",
+  "cat": "Choirs",
+  "tags": [
+   "dark",
+   "evil",
+   "low",
+   "rage"
+  ],
+  "tier": "download",
+  "bytes": 629901,
+  "range": [
+   27,
+   58
+  ],
+  "oneShot": false,
+  "sources": [
+   "voice"
+  ]
+ },
+ {
+  "id": "choir-hits",
+  "name": "Choir Hits",
+  "hint": "Short, dramatic shouts",
+  "cat": "Choirs",
+  "tags": [
+   "epic",
+   "trap",
+   "hard",
+   "dark"
+  ],
+  "tier": "download",
+  "bytes": 83893,
+  "range": [
+   34,
+   87
+  ],
+  "oneShot": false,
+  "sources": [
+   "voice"
+  ]
+ },
+ {
+  "id": "vocal-chops",
+  "name": "Angel Chops",
+  "hint": "Chopped, high voices",
+  "cat": "Choirs",
+  "tags": [
+   "melodic",
+   "trap",
+   "airy",
+   "playful"
+  ],
+  "tier": "download",
+  "bytes": 49952,
+  "range": [
+   57,
+   93
+  ],
+  "oneShot": false,
+  "sources": [
+   "voice"
+  ]
+ },
+ {
+  "id": "lone-voice",
+  "name": "Lone Voice",
+  "hint": "One deep singer, close up",
+  "cat": "Choirs",
+  "tags": [
+   "solo",
+   "deep",
+   "soul",
+   "cinematic"
+  ],
+  "tier": "download",
+  "bytes": 1448311,
+  "range": [
+   33,
+   63
+  ],
+  "oneShot": false,
+  "sources": [
+   "voice"
+  ]
+ },
+ {
+  "id": "nylon",
+  "name": "Nylon Guitar",
+  "hint": "Warm Spanish strings",
+  "cat": "Guitars",
+  "tags": [
+   "warm",
+   "latin",
+   "sad",
+   "acoustic"
+  ],
+  "tier": "core",
+  "bytes": 216243,
+  "range": [
+   36,
+   88
+  ],
+  "oneShot": false,
+  "sources": [
+   "nylon"
+  ]
+ },
+ {
+  "id": "clean-electric",
+  "name": "Clean Electric",
+  "hint": "Sad trap guitar",
+  "cat": "Guitars",
+  "tags": [
+   "clean",
+   "sad",
+   "emo",
+   "trap"
+  ],
+  "tier": "core",
+  "bytes": 527725,
+  "range": [
+   36,
+   90
+  ],
+  "oneShot": false,
+  "sources": [
+   "emily"
+  ]
+ },
+ {
+  "id": "archtop",
+  "name": "Steel Strings",
+  "hint": "Up close, every finger",
+  "cat": "Guitars",
+  "tags": [
+   "bright",
+   "acoustic",
+   "close",
+   "folk"
+  ],
+  "tier": "download",
+  "bytes": 949196,
+  "range": [
+   36,
+   90
+  ],
+  "oneShot": false,
+  "sources": [
+   "shiny"
+  ]
+ },
+ {
+  "id": "twang",
+  "name": "Hollow Twang",
+  "hint": "Big hollow electric, surf and western",
+  "cat": "Guitars",
+  "tags": [
+   "twang",
+   "western",
+   "vintage",
+   "dark"
+  ],
+  "tier": "download",
+  "bytes": 1277757,
+  "range": [
+   36,
+   90
+  ],
+  "oneShot": false,
+  "sources": [
+   "bgg"
+  ]
+ },
+ {
+  "id": "muted-guitar",
+  "name": "Muted Guitar",
+  "hint": "Palm on the strings, tight and dry",
+  "cat": "Guitars",
+  "tags": [
+   "short",
+   "bouncy",
+   "trap",
+   "pop"
+  ],
+  "tier": "download",
+  "bytes": 230239,
+  "range": [
+   36,
+   90
+  ],
+  "oneShot": false,
+  "sources": [
+   "bgg"
+  ]
+ },
+ {
+  "id": "distorted-guitar",
+  "name": "Distorted Guitar",
+  "hint": "Loud amp, long burn",
+  "cat": "Guitars",
+  "tags": [
+   "rage",
+   "rock",
+   "heavy",
+   "metal"
+  ],
+  "tier": "download",
+  "bytes": 890901,
+  "range": [
+   35,
+   90
+  ],
+  "oneShot": false,
+  "sources": [
+   "dist"
+  ]
+ },
+ {
+  "id": "banjo",
+  "name": "Dusty Banjo",
+  "hint": "Dry, quick and rattly",
+  "cat": "Guitars",
+  "tags": [
+   "country",
+   "trap",
+   "western",
+   "dusty"
+  ],
+  "tier": "download",
+  "bytes": 152263,
+  "range": [
+   36,
+   84
+  ],
+  "oneShot": false,
+  "sources": [
+   "ganjo"
+  ]
+ },
+ {
+  "id": "ukulele",
+  "name": "Ukulele",
+  "hint": "Small, sunny nylon strings",
+  "cat": "Guitars",
+  "tags": [
+   "happy",
+   "sunny",
+   "pop",
+   "light"
+  ],
+  "tier": "download",
+  "bytes": 189367,
+  "range": [
+   55,
+   89
+  ],
+  "oneShot": false,
+  "sources": [
+   "uke"
+  ]
+ },
+ {
+  "id": "mountain-strings",
+  "name": "Mountain Strings",
+  "hint": "Droning little folk strings",
+  "cat": "Guitars",
+  "tags": [
+   "folk",
+   "bright",
+   "drone",
+   "western"
+  ],
+  "tier": "download",
+  "bytes": 499834,
+  "range": [
+   45,
+   86
+  ],
+  "oneShot": false,
+  "sources": [
+   "vcsl"
+  ]
+ },
+ {
+  "id": "koto",
+  "name": "Silk Strings",
+  "hint": "Eastern plucks",
+  "cat": "Guitars",
+  "tags": [
+   "asian",
+   "dark",
+   "mystic",
+   "plucked"
+  ],
+  "tier": "download",
+  "bytes": 551577,
+  "range": [
+   41,
+   90
+  ],
+  "oneShot": false,
+  "sources": [
+   "vcsl"
+  ]
+ },
+ {
+  "id": "finger-bass",
+  "name": "Finger Bass",
+  "hint": "Round and warm",
+  "cat": "Basses",
+  "tags": [
+   "warm",
+   "funk",
+   "soul",
+   "low"
+  ],
+  "tier": "core",
+  "bytes": 138929,
+  "range": [
+   23,
+   50
+  ],
+  "oneShot": false,
+  "sources": [
+   "ebass"
+  ]
+ },
+ {
+  "id": "growl-bass",
+  "name": "Growl Bass",
+  "hint": "Picked, with teeth",
+  "cat": "Basses",
+  "tags": [
+   "gritty",
+   "rock",
+   "dark",
+   "low"
+  ],
+  "tier": "download",
+  "bytes": 897522,
+  "range": [
+   23,
+   60
+  ],
+  "oneShot": false,
+  "sources": [
+   "growly"
+  ]
+ },
+ {
+  "id": "upright-bass",
+  "name": "Upright Bass",
+  "hint": "Smoky jazz plucks",
+  "cat": "Basses",
+  "tags": [
+   "jazz",
+   "boombap",
+   "warm",
+   "low"
+  ],
+  "tier": "download",
+  "bytes": 357717,
+  "range": [
+   24,
+   57
+  ],
+  "oneShot": false,
+  "sources": [
+   "vsco"
+  ]
+ },
+ {
+  "id": "brass-stabs",
+  "name": "Brass Stabs",
+  "hint": "Short, loud, royal",
+  "cat": "Brass and winds",
+  "tags": [
+   "epic",
+   "trap",
+   "hard",
+   "loud"
+  ],
+  "tier": "download",
+  "bytes": 858304,
+  "range": [
+   33,
+   88
+  ],
+  "oneShot": false,
+  "sources": [
+   "vsco"
+  ]
+ },
+ {
+  "id": "brass",
+  "name": "Brass Section",
+  "hint": "Long, golden power",
+  "cat": "Brass and winds",
+  "tags": [
+   "epic",
+   "cinematic",
+   "loud"
+  ],
+  "tier": "download",
+  "bytes": 2447339,
+  "range": [
+   28,
+   88
+  ],
+  "oneShot": false,
+  "sources": [
+   "vsco"
+  ]
+ },
+ {
+  "id": "muted-trumpet",
+  "name": "Midnight Trumpet",
+  "hint": "Muted and lonely",
+  "cat": "Brass and winds",
+  "tags": [
+   "jazz",
+   "sad",
+   "dark",
+   "solo"
+  ],
+  "tier": "download",
+  "bytes": 362928,
+  "range": [
+   50,
+   88
+  ],
+  "oneShot": false,
+  "sources": [
+   "vsco"
+  ]
+ },
+ {
+  "id": "sax",
+  "name": "Tenor Sax",
+  "hint": "Smooth with a rasp",
+  "cat": "Brass and winds",
+  "tags": [
+   "soul",
+   "rnb",
+   "jazz",
+   "solo"
+  ],
+  "tier": "download",
+  "bytes": 755811,
+  "range": [
+   42,
+   79
+  ],
+  "oneShot": false,
+  "sources": [
+   "vcsl"
+  ]
+ },
+ {
+  "id": "flute",
+  "name": "Flute",
+  "hint": "The drill and trap flute",
+  "cat": "Brass and winds",
+  "tags": [
+   "dark",
+   "airy",
+   "trap",
+   "drill"
+  ],
+  "tier": "download",
+  "bytes": 691903,
+  "range": [
+   55,
+   98
+  ],
+  "oneShot": false,
+  "sources": [
+   "vsco"
+  ]
+ },
+ {
+  "id": "bells",
+  "name": "Ice Bells",
+  "hint": "Tiny, cold and bright",
+  "cat": "Bells and mallets",
+  "tags": [
+   "bright",
+   "cold",
+   "trap",
+   "icy"
+  ],
+  "tier": "core",
+  "bytes": 161282,
+  "range": [
+   60,
+   110
+  ],
+  "oneShot": false,
+  "sources": [
+   "vcsl"
+  ]
+ },
+ {
+  "id": "music-box",
+  "name": "Music Box",
+  "hint": "A creepy lullaby",
+  "cat": "Bells and mallets",
+  "tags": [
+   "dark",
+   "creepy",
+   "sweet",
+   "lofi"
+  ],
+  "tier": "download",
+  "bytes": 240441,
+  "range": [
+   55,
+   100
+  ],
+  "oneShot": false,
+  "sources": [
+   "own"
+  ]
+ },
+ {
+  "id": "church-bells",
+  "name": "Church Bells",
+  "hint": "Heavy tubular bells",
+  "cat": "Bells and mallets",
+  "tags": [
+   "dark",
+   "epic",
+   "horror"
+  ],
+  "tier": "download",
+  "bytes": 648779,
+  "range": [
+   48,
+   84
+  ],
+  "oneShot": false,
+  "sources": [
+   "vcsl"
+  ]
+ },
+ {
+  "id": "vibes",
+  "name": "Vibraphone",
+  "hint": "Silky jazz mallets",
+  "cat": "Bells and mallets",
+  "tags": [
+   "smooth",
+   "jazz",
+   "soul",
+   "dreamy"
+  ],
+  "tier": "download",
+  "bytes": 943158,
+  "range": [
+   48,
+   93
+  ],
+  "oneShot": false,
+  "sources": [
+   "vcsl"
+  ]
+ },
+ {
+  "id": "marimba",
+  "name": "Marimba",
+  "hint": "Woody and round",
+  "cat": "Bells and mallets",
+  "tags": [
+   "bouncy",
+   "warm",
+   "afro",
+   "pop"
+  ],
+  "tier": "download",
+  "bytes": 261108,
+  "range": [
+   36,
+   98
+  ],
+  "oneShot": false,
+  "sources": [
+   "vcsl"
+  ]
+ },
+ {
+  "id": "kalimba",
+  "name": "Kalimba",
+  "hint": "Thumb piano, small and sweet",
+  "cat": "Bells and mallets",
+  "tags": [
+   "afro",
+   "sweet",
+   "lofi",
+   "warm"
+  ],
+  "tier": "download",
+  "bytes": 324631,
+  "range": [
+   50,
+   90
+  ],
+  "oneShot": false,
+  "sources": [
+   "vcsl"
+  ]
+ },
+ {
+  "id": "steel-drum",
+  "name": "Steel Drum",
+  "hint": "Island metal, warm and round",
+  "cat": "Bells and mallets",
+  "tags": [
+   "island",
+   "dancehall",
+   "happy",
+   "afro"
+  ],
+  "tier": "download",
+  "bytes": 472506,
+  "range": [
+   53,
+   90
+  ],
+  "oneShot": false,
+  "sources": [
+   "steel"
+  ]
+ },
+ {
+  "id": "hand-pan",
+  "name": "Hand Pan",
+  "hint": "Soft fingers on a steel bowl",
+  "cat": "Bells and mallets",
+  "tags": [
+   "calm",
+   "deep",
+   "dreamy",
+   "ambient"
+  ],
+  "tier": "download",
+  "bytes": 135671,
+  "range": [
+   50,
+   81
+  ],
+  "oneShot": false,
+  "sources": [
+   "hang"
+  ]
+ },
+ {
+  "id": "church-organ",
+  "name": "Cathedral Organ",
+  "hint": "The whole church shakes",
+  "cat": "Organs",
+  "tags": [
+   "dark",
+   "epic",
+   "horror",
+   "rage"
+  ],
+  "tier": "download",
+  "bytes": 960398,
+  "range": [
+   31,
+   98
+  ],
+  "oneShot": false,
+  "sources": [
+   "vcsl"
+  ]
+ },
+ {
+  "id": "soft-organ",
+  "name": "Soft Organ",
+  "hint": "Quiet Sunday chords",
+  "cat": "Organs",
+  "tags": [
+   "warm",
+   "gospel",
+   "soul",
+   "soft"
+  ],
+  "tier": "download",
+  "bytes": 1036839,
+  "range": [
+   31,
+   98
+  ],
+  "oneShot": false,
+  "sources": [
+   "vcsl"
+  ]
+ },
+ {
+  "id": "accordion",
+  "name": "Accordion",
+  "hint": "Street corner, wheezing and proud",
+  "cat": "Organs",
+  "tags": [
+   "latin",
+   "french",
+   "corrido",
+   "folk"
+  ],
+  "tier": "download",
+  "bytes": 312785,
+  "range": [
+   41,
+   84
+  ],
+  "oneShot": false,
+  "sources": [
+   "accordion"
+  ]
+ },
+ {
+  "id": "harpsichord",
+  "name": "Harpsichord",
+  "hint": "Vampire castle keys",
+  "cat": "Pianos",
+  "tags": [
+   "dark",
+   "baroque",
+   "creepy"
+  ],
+  "tier": "download",
+  "bytes": 614281,
+  "range": [
+   28,
+   90
+  ],
+  "oneShot": false,
+  "sources": [
+   "vcsl"
+  ]
+ },
+ {
+  "id": "harp-fog",
+  "name": "Shimmer Fog",
+  "hint": "A small harp blown into bright mist",
+  "cat": "Textures",
+  "tags": [
+   "bright",
+   "ambient",
+   "pad",
+   "dreamy"
+  ],
+  "tier": "download",
+  "bytes": 1072155,
+  "range": [
+   33,
+   92
+  ],
+  "oneShot": false,
+  "sources": [
+   "vcsl"
+  ]
+ },
+ {
+  "id": "glass-sky",
+  "name": "Glass Sky",
+  "hint": "Wine glasses, weightless",
+  "cat": "Textures",
+  "tags": [
+   "bright",
+   "ambient",
+   "pad",
+   "space"
+  ],
+  "tier": "download",
+  "bytes": 401351,
+  "range": [
+   55,
+   98
+  ],
+  "oneShot": false,
+  "sources": [
+   "vcsl"
+  ]
+ },
+ {
+  "id": "bowed-metal",
+  "name": "Bowed Metal",
+  "hint": "Eerie, shimmering",
+  "cat": "Textures",
+  "tags": [
+   "dark",
+   "horror",
+   "ambient",
+   "pad"
+  ],
+  "tier": "download",
+  "bytes": 608747,
+  "range": [
+   50,
+   93
+  ],
+  "oneShot": false,
+  "sources": [
+   "vcsl"
+  ]
+ },
+ {
+  "id": "reverse-piano",
+  "name": "Reverse Piano",
+  "hint": "Sucked in backwards",
+  "cat": "Textures",
+  "tags": [
+   "dark",
+   "trap",
+   "transition"
+  ],
+  "tier": "download",
+  "bytes": 201136,
+  "range": [
+   36,
+   93
+  ],
+  "oneShot": false,
+  "sources": [
+   "kw"
+  ]
+ }
+]
