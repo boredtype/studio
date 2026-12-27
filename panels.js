@@ -14,7 +14,7 @@ const canFindKey = () => song.tracks.some(t => t.type !== "vocal" && t.clips.len
 function keyPanel(sc, all) {
   const on = SCALES[sc][1].map(n => (n + song.key) % 12), W = [0, 2, 4, 5, 7, 9, 11], find = canFindKey() ? `<button class="kpf" data-kfind aria-label="Listen to the beat and find the key">${ic.star}<span>Find key</span></button>` : "";
   return `<div class="kp${all ? " all" : ""}"><div class="kph"><button class="kpn" ${all ? `aria-disabled="true" tabindex="-1"` : "data-kopen"} aria-label="Key, ${keyName(song.key, sc)}${all ? "" : ". More scales"}"><small>Key</small><b>${keyRoot(song.key, sc)}</b><em>${SCALES[sc][0]}</em></button>${all ? "" : `<div class="seg">${[1, 0].map(i => `<button data-ks="${i}" class="${i === sc ? "on" : ""}" aria-pressed="${i === sc}">${SCALES[i][0]}</button>`).join("")}</div>`}${find}</div>
-    <div class="kb kbk" role="group" aria-label="Pick the key">${PK.map(([n, , w]) => { const i = W.indexOf(w ? n : n - 1); return `<button data-kk="${n}" class="${w ? "w" : "k"}${on.includes(n) ? " in" : ""}${n === song.key ? " root" : ""}" aria-pressed="${n === song.key}" aria-label="${keyRoot(n, sc)}" style="left:calc(${w ? i / 7 * 100 : (i + 1) / 7 * 100 - 6.2}% + 1.5px);width:calc(${w ? 100 / 7 : 12.4}% - 3px)">${keyRoot(n, sc)}</button>`; }).join("")}</div>${all ? `<div class="kps">${SCALES.map((s, i) => `<button data-ks="${i}" class="${i === sc ? "on" : ""}" aria-pressed="${i === sc}">${s[0]}</button>`).join("")}</div>` : ""}</div>`;
+    <div class="kb kbk" role="group" aria-label="Pick the key">${PK.map(([n, , w]) => { const i = W.indexOf(w ? n : n - 1); return `<button data-kk="${n}" class="${w ? "w" : "k"}${on.includes(n) ? " in" : ""}${n === song.key ? " root" : ""}" aria-pressed="${n === song.key}" aria-label="${keyRoot(n, sc)}" style="left:calc(${w ? i / 7 * 100 : (i + 1) / 7 * 100 - 6.2}% + 1.5px);width:calc(${w ? 100 / 7 : 12.4}% - 3px)">${keyRoot(n, sc)}</button>`; }).join("")}</div>${all ? `<div class="kps">${SCALES.map((s, i) => `<button data-ks="${i}" class="${i === sc ? "on" : ""}" aria-pressed="${i === sc}">${s[0]}</button>`).join("")}</div>` : song.alt?.length ? `<div class="kpa"><span>Not sure. Sounds wrong? Try</span>${song.alt.map(([k, s]) => `<button data-ka="${k}.${s}">${keyName(k, s)}</button>`).join("")}</div>` : ""}</div>`;
 }
 // Listens to the beat, or to everything that isn't a vocal when there is no beat file. What is sung on top settles a close call.
 async function findKey() {
@@ -23,9 +23,10 @@ async function findKey() {
 }
 // Returns whether the tap was one of the panel's.
 function keyTap(e, sc, again, from) {
-  const q = e.target.closest("[data-kk],[data-ks],[data-kfind],[data-kopen]"); if (!q) return false; const d = q.dataset;
+  const q = e.target.closest("[data-kk],[data-ks],[data-ka],[data-kfind],[data-kopen]"); if (!q) return false; const d = q.dataset;
   if ("kopen" in d) { openSheet("key", from); return true; }
   if ("kfind" in d) { if (busy) return true; busy = true; q.disabled = true; $("span", q).textContent = "Listening"; findKey().catch(fail).finally(() => { busy = false; again(); }); return true; }
+  if (d.ka) { useAlt(d.ka); again(); return true; }
   snap(); setKey(d.kk ? +d.kk : song.key, d.ks ? +d.ks : sc, "me"); song.alt = null; commit(); again(); return true;
 }
 
