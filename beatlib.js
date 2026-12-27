@@ -11,7 +11,7 @@
 // Arr:   section, bars, then the parts that play ("*" = every part, without the .v versions).
 const LOOP_STYLES = ["Trap", "Rage", "Digicore", "Psychedelic", "Melodic", "Drill", "Plugg", "Cloud", "R&B", "Memphis", "Detroit", "Jerk", "Club", "Afro", "Latin", "Hyperpop", "Old school", "Lo-fi", "Country", "Rock"], LOOP_MOODS = ["Dark", "Sad", "Spacey", "Hype", "Chill", "Bright"];
 const READY = [
-  { id: "night-bus", name: "Night bus", style: "Trap", mood: "Dark", bpm: 142, key: 6, kit: "midnight", c: 0, mix: { drums: 1.12, bass: .4, lead: .38, keys: .42, pad: .19 }, chords: "c c ab g c c f g",
+  { id: "night-bus", name: "Night bus", style: "Trap", mood: "Dark", bpm: 142, key: 6, kit: "midnight", c: 0, mix: { drums: 1.12, bass: .4, lead: .39, keys: .42, pad: .19 }, chords: "c c ab g c c f g",
     drums: { k: "X......x..x..... x......x..x...x. X......x..x..... x.....x...x..x.. =1 =2 X......x..x..... x..x..x...x.....", c: "........X.......", s: "................ ..............o. ................ .............o..", h: "x.x.x.x.x.x.x.x. x.x.x.x.x.x.2.x. x.x.x.x.x.x.x.x. x.x.t.x.x.x.x.34 =1 =2 x.x.x.2.x.x.t.x. x.x.x.x.x.2.3.4.", o: "................ ................ ..............x. ................" },
     drumsV: { k: "X......x..x..... x......x..x...x.", c: "........X.......", h: "x.x.x.x.x.x.x.x. x.x.x.x.x.x.2.x. =1 x.x.x.x.x.x.t.x." },
     parts: {
@@ -22,7 +22,7 @@ const READY = [
       pad: { play: ["choir", "machine-angels"], notes: "c4+eb4+g4? | c4+g4? | c4+eb4+ab4? | bb3+d4+g4? | =1 | =2 | c4+f4+ab4? | =4" }
     }, arr: "Intro 4 lead.v pad; Hook 8 *; Verse 16 drumsV bass lead.v pad; Hook 8 *; Verse 8 drumsV bass keys; Break 4 lead pad; Hook 8 *; Outro 4 lead.v pad" },
 
-  { id: "empty-room", name: "Empty room", skip: "chords", style: "Melodic", mood: "Sad", bpm: 150, key: 9, kit: "backseat", c: 1, mix: { drums: 1.15, bass: .44, lead: .44, bell: .33, pad: .19 }, chords: "ab bb c c ab bb eb g",
+  { id: "empty-room", name: "Empty room", skip: "chords", style: "Melodic", mood: "Sad", bpm: 150, key: 9, kit: "backseat", c: 1, mix: { drums: 1.15, bass: .44, lead: .44, bell: .32, pad: .2 }, chords: "ab bb c c ab bb eb g",
     drums: { k: "X.........x..... x.....x...x..... X.........x..x.. x.....x...x..... =1 =2 =3 x.........x..x..", c: "........X.......", r: "................ .............o..", h: "x.x.x.x.x.x.x.x. x.x.x.2.x.x.x.x. x.x.x.x.x.x.x.2. x.x.t.x.x.x.x.x. =1 =2 =3 x.x.x.x.x.t.3.4.", o: "................ ................ ................ ..............x." },
     drumsV: { k: "X.........x..... x.....x...x.....", c: "........X.......", h: "x...x...x...x... x...x...x...x.2." },
     parts: {
@@ -33,7 +33,7 @@ const READY = [
       pad: { play: ["strings", "paper-strings"], notes: "c4+eb4+g4? | bb3+d4+f4? | bb3+eb4+g4? | c4+eb4+g4? | =1 | =2 | =3 | bb3+d4+g4?" }
     }, arr: "Intro 4 lead; Hook 8 *; Verse 16 drumsV bass lead.v; Hook 8 *; Verse 8 drumsV bass lead.v pad; Break 4 lead pad; Hook 8 *; Outro 4 lead" },
 
-  { id: "weightless", name: "Weightless", style: "Cloud", mood: "Spacey", bpm: 130, key: 4, kit: "snowfall", c: 2, mix: { drums: 1.35, bass: .48, lead: .57, pad: .19, top: .18, keys: .37 }, chords: "c c ab ab f f eb bb",
+  { id: "weightless", name: "Weightless", style: "Cloud", mood: "Spacey", bpm: 130, key: 4, kit: "snowfall", c: 2, mix: { drums: 1.35, bass: .48, lead: .58, pad: .19, top: .19, keys: .4 }, chords: "c c ab ab f f eb bb",
     drums: { k: "X.........x..... ................ X......x........ ..........x..... X.........x..... ................ X......x........ ..........x..x..", s: "........x.......", h: "..x...x...x...x. ..x...x...x..2x. ..x...x...x...x. ..x...x...t...x.", o: "................ ................ ................ ....x..........." },
     drumsV: { k: "X.........x..... ................ X......x........ ................", s: "........x.......", h: "..x...x...x...x." },
     parts: {
@@ -45,7 +45,7 @@ const READY = [
       keys: { play: ["felt", "vhs"], notes: "0:c4 2:g4 4:bb4 6:d5-10? | | 0:ab3 2:eb4 4:g4 6:c5-10? | | 0:f3 2:c4 4:ab4 6:eb5-10? | | 0:eb4 2:g4 4:bb4 6:d5-10? | 0:bb3 2:f4 4:c5-12?" }
     }, arr: "Intro 8 lead.v pad; Hook 8 *; Verse 16 drumsV bass lead.v pad; Hook 8 *; Verse 8 drumsV bass keys; Hook 8 *; Outro 4 keys pad" },
 
-  { id: "sorry-again", name: "Sorry again", style: "Melodic", mood: "Sad", bpm: 138, key: 11, kit: "round80", c: 5, mix: { drums: 1.12, bass: .45, lead: .46, keys: .29, pad: .2, bell: .28 }, chords: "f c ab bb f c ab g",
+  { id: "sorry-again", name: "Sorry again", style: "Melodic", mood: "Sad", bpm: 138, key: 11, kit: "round80", c: 5, mix: { drums: 1.12, bass: .45, lead: .46, keys: .3, pad: .2, bell: .28 }, chords: "f c ab bb f c ab g",
     drums: { k: "X.....x...x..... x.........x..... X.....x...x..x.. x.........x..... =1 =2 =3 x.......x.x.....", c: "........X.......", r: "................ ...o............", h: "x.x.x.x.x.x.x.x. x.x.x.x.x.xxx.x. x.x.x.x.x.x.t.x. x.x.2.x.x.x.x.x. =1 =2 =3 x.x.x.x.x.x.3.4.", o: "................ ................ ................ ......x........." },
     drumsV: { k: "X.....x...x..... x.........x.....", c: "........X.......", h: "x...x...x...x... x...x...x.x.x..." },
     parts: {
@@ -57,7 +57,7 @@ const READY = [
       bell: { play: ["moonstone"], notes: " | 10:g6 12:eb6 14:c6 | | 10:f6 12:d6 14:bb5 | | 10:eb6 12:g6 | | 8:d6-8" }
     }, arr: "Intro 4 lead keys; Hook 8 *; Verse 16 drumsV bass lead.v keys; Hook 8 *; Verse 8 drumsV bass keys; Break 4 lead pad; Hook 8 *; Outro 4 lead keys" },
 
-  { id: "overtime", name: "Overtime", style: "Rage", mood: "Hype", bpm: 160, key: 2, kit: "redroom", c: 7, mix: { drums: .97, bass: .32, lead: .39, pad: .15, top: .2 }, chords: "c c ab bb c c ab bb",
+  { id: "overtime", name: "Overtime", style: "Rage", mood: "Hype", bpm: 160, key: 2, kit: "redroom", c: 7, mix: { drums: .97, bass: .32, lead: .39, pad: .15, top: .21 }, chords: "c c ab bb c c ab bb",
     drums: { k: "X..x..x.x..x..x. x..x..x.x..x.... X..x..x.x..x..x. x..x..x.x.x.x.x. =1 =2 =3 x..x..x.x.......", c: "....X.......X...", h: "x.x.x.x.x.x.x.x. x.x.x.x.x.x.x.x. x.x.x.x.x.x.x.x. x.x.x.x.x.x.2.2. =1 =2 =3 x.x.x.x.2.2.3.4.", o: "..x............. ................" },
     drumsV: { k: "X..x..x.x..x.... x..x..x.x..x..x.", c: "....X.......X...", h: "x.x.x.x.x.x.x.x." },
     parts: {
@@ -80,7 +80,7 @@ const READY = [
       top: { play: ["choir", "machine-angels"], notes: "0:g5-8 8:eb5-8 | c5-16 | 0:eb5-8 8:ab5-8 | g5-16 | 0:g5-8 8:eb5-8 | c5-16 | 0:c5-8 8:f5-8 | d5-16" }
     }, arr: "Intro 4 lead low; Hook 8 *; Verse 16 drumsV bass lead.v pad; Hook 8 *; Verse 16 drumsV bass low; Break 4 pad top; Hook 8 *; Outro 4 lead.v low" },
 
-  { id: "crooked-smile", name: "Crooked smile", skip: "chords", style: "Trap", mood: "Dark", bpm: 134, key: 5, kit: "titan", c: 3, mix: { drums: 1.14, bass: .43, lead: .41, bell: .54, pad: .2 }, chords: "c c c ab c c f g",
+  { id: "crooked-smile", name: "Crooked smile", skip: "chords", style: "Trap", mood: "Dark", bpm: 134, key: 5, kit: "titan", c: 3, mix: { drums: 1.14, bass: .43, lead: .41, bell: .55, pad: .19 }, chords: "c c c ab c c f g",
     drums: { k: "X..x......x..... x..x....x.x..... X..x......x..... x..x......x.x... =1 =2 =3 x..x..x...x.....", c: "........X.......", s: "............o... ................", h: "x.xxx.x.x.xxx.x. x.xxx.x.x.x.t.x. x.xxx.x.x.xxx.x. x.x.2.x.x.x.x.3. =1 =2 =3 x.xxx.x.x.2.2.4.", o: "......x......... ................" },
     drumsV: { k: "X..x......x..... x..x......x.....", c: "........X.......", h: "x.xxx.x.x.xxx.x. x.xxx.x.x.x.t.x." },
     parts: {
@@ -91,7 +91,7 @@ const READY = [
       pad: { play: ["choir", "machine-angels"], notes: "c4+g4? | c4+g4? | c4+eb4+g4? | c4+eb4+ab4? | =1 | =1 | c4+f4+ab4? | bb3+d4+g4?" }
     }, arr: "Intro 4 lead; Hook 8 *; Verse 16 drumsV bass lead.v; Hook 8 *; Verse 8 drumsV bass lead.v pad; Break 4 bell pad; Hook 8 *; Outro 4 lead.v" },
 
-  { id: "soft-launch", name: "Soft launch", skip: "bass", style: "Plugg", mood: "Bright", bpm: 148, key: 1, major: 1, kit: "candy", c: 6, mix: { drums: 1.22, bass: .43, keys: .21, lead: .59, pluck: .26 }, chords: "f e d g f e a a",
+  { id: "soft-launch", name: "Soft launch", skip: "bass", style: "Plugg", mood: "Bright", bpm: 148, key: 1, major: 1, kit: "candy", c: 6, mix: { drums: 1.22, bass: .43, keys: .21, lead: .59, pluck: .25 }, chords: "f e d g f e a a",
     drums: { k: "X.....x...x..... x..x......x..... X.....x...x..x.. x.........x..... =1 =2 =3 x..x..x...x.....", c: "........X.......", r: "..o.......o..... ................ ..o.......o..... ......o.........", h: "x.x.x.x.x.x.x.x. x.x.x.x.x.x.x.2. x.x.x.x.x.x.x.x. x.x.x.x.x.x.t.x. =1 =2 =3 x.x.2.x.x.t.x.3.", o: "................ ..............x." },
     drumsV: { k: "X.....x...x..... x.........x.....", c: "........X.......", h: "x.x.x.x.x.x.x.x. x.x.x.x.x.x.x.2." },
     parts: {
@@ -102,7 +102,7 @@ const READY = [
       pluck: { play: ["dew"], notes: "10:c5 12:e5 14:g5 | 0:g5-4? | 10:a4 12:c5 14:e5 | 0:d5-4? | 10:c5 12:e5 14:g5 | 0:b5-4? | 10:g5 12:e5 14:c5 | 0:b4-4? 8:c5 10:e5 12:g5-4" }
     }, arr: "Intro 4 keys lead; Hook 8 *; Verse 16 drumsV bass keys lead.v; Hook 8 *; Verse 8 drumsV bass keys; Break 4 keys lead; Hook 8 *; Outro 4 keys" },
 
-  { id: "slow-drive", name: "Slow drive", style: "R&B", mood: "Chill", bpm: 124, key: 3, kit: "round80", c: 5, mix: { drums: 1.16, bass: .42, keys: .23, lead: .57, pad: .3 }, chords: "ab g c bb ab g c c",
+  { id: "slow-drive", name: "Slow drive", style: "R&B", mood: "Chill", bpm: 124, key: 3, kit: "round80", c: 5, mix: { drums: 1.16, bass: .42, keys: .23, lead: .56, pad: .29 }, chords: "ab g c bb ab g c c",
     drums: { k: "X.....x......... x.........x..x.. X.....x...x..... x..........x.... =1 =2 =3 x......x..x.....", s: "........x.......", r: "................ ..............o.", h: "x.x.x.x.x.x.x.x. x.x.x.x.x.x.x.xx x.x.x.x.x.x.x.x. x.x.x.x.x.x.t.x. =1 =2 =3 x.x.x.x.x.t.t.t.", o: "................ ......x........." },
     drumsV: { k: "X.....x......... x.........x.....", s: "........x.......", h: "x.x.x.x.x.x.x.x. x.x.x.x.x.x.x.xx" },
     parts: {
@@ -113,7 +113,7 @@ const READY = [
       pad: { play: ["velvet"], notes: "g4+c5? | f4+bb4? | g4+bb4? | f4+c5? | =1 | =2 | =3 | g4+c5?" }
     }, arr: "Intro 4 keys lead; Hook 8 *; Verse 16 drumsV bass keys lead.v; Hook 8 *; Verse 8 drumsV bass keys; Break 4 keys pad; Hook 8 *; Outro 4 keys" },
 
-  { id: "turnstile", name: "Turnstile", style: "Club", mood: "Hype", bpm: 140, key: 8, kit: "nineclub", c: 7, mix: { drums: 1.1, bass: .39, keys: .22, lead: .33, pad: .2 }, chords: "ab bb c c ab bb c eb",
+  { id: "turnstile", name: "Turnstile", style: "Club", mood: "Hype", bpm: 140, key: 8, kit: "nineclub", c: 7, mix: { drums: 1.1, bass: .39, keys: .21, lead: .34, pad: .2 }, chords: "ab bb c c ab bb c eb",
     drums: { k: "X...x...x..x..x. x...x...x..x..x. X...x...x..x..x. x...x...x..x..x. =1 =2 =3 x...x...x.x.x.x.", c: "....x.......x...", r: "..o..o....o..o.. ..o..o....o.....", h: "..x...x...x...x. ..x...x...x...x. ..x...x...x...x. ..x...x...x.2.x.", p: "x.xxx.xxx.xxx.xx" },
     drumsV: { k: "X...x...x..x..x.", c: "....x.......x...", h: "..x...x...x...x." },
     parts: {
@@ -124,7 +124,7 @@ const READY = [
       pad: { play: ["strings", "paper-strings"], notes: "c4+eb4+g4? | bb3+d4+f4? | bb3+eb4+g4? | c4+eb4+g4? | =1 | =2 | =3 | bb3+eb4+g4?" }
     }, arr: "Intro 4 keys.v pad; Hook 8 *; Verse 16 drumsV bass keys.v; Hook 8 *; Verse 8 drumsV bass pad; Break 4 lead pad; Hook 12 *; Outro 4 keys.v" },
 
-  { id: "sunday-heat", name: "Sunday heat", style: "Afro", mood: "Chill", bpm: 104, key: 7, kit: "heat", c: 4, swing: .24, mix: { drums: 1.32, bass: .48, keys: .32, lead: .53, pad: .18 }, chords: "c ab eb bb c ab f g",
+  { id: "sunday-heat", name: "Sunday heat", style: "Afro", mood: "Chill", bpm: 104, key: 7, kit: "heat", c: 4, swing: .24, mix: { drums: 1.32, bass: .48, keys: .33, lead: .53, pad: .18 }, chords: "c ab eb bb c ab f g",
     drums: { k: "X......x..x..... x..x...x..x.....", r: "...x..x.....x... ...x..x....x..x.", s: "................ ...............o", h: "..x...x...x...x. ..x...x...x..xx.", p: "x.xxx.xxx.xxx.xx", t: "................ ..........o..o.. ................ ............o.o." },
     drumsV: { k: "X......x..x..... x..x...x..x.....", r: "...x..x.....x... ...x..x....x..x.", p: "x.xxx.xxx.xxx.xx" },
     parts: {
@@ -135,7 +135,7 @@ const READY = [
       pad: { play: ["choir", "machine-angels"], notes: "eb4+g4+c5? | eb4+ab4+c5? | eb4+g4+bb4? | d4+f4+bb4? | =1 | =2 | c4+f4+ab4? | d4+g4+bb4?" }
     }, arr: "Intro 4 keys; Hook 8 *; Verse 16 drumsV bass keys; Hook 8 *; Verse 8 drumsV bass keys lead.v; Break 4 keys pad; Hook 8 *; Outro 4 keys" },
 
-  { id: "corner-store", name: "Corner store", style: "Old school", mood: "Chill", bpm: 90, key: 5, major: 1, kit: "cratedust", swing: .6, c: 3, mix: { drums: 1.42, bass: 1.24, keys: .25, lead: .45 }, chords: "d g c a d g c c",
+  { id: "corner-store", name: "Corner store", style: "Old school", mood: "Chill", bpm: 90, key: 5, major: 1, kit: "cratedust", swing: .6, c: 3, mix: { drums: 1.42, bass: 1.24, keys: .25, lead: .44 }, chords: "d g c a d g c c",
     drums: { k: "X......x..x..... x..x...x..x..... X......x..x..... x..x......x..x.. =1 =2 =3 x......x..x.....", s: "....X.......X... ....X..o....X... ....X.......X... ....X..o.o..X... =1 =2 =3 ....X..o....X.xo", h: "x.x.x.x.x.x.x.x.", o: "................ ..............x." },
     drumsV: { k: "X......x..x..... x..x...x..x.....", s: "....X.......X... ....X..o....X...", h: "x.x.x.x.x.x.x.x." },
     parts: {

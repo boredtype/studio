@@ -74,3 +74,4 @@ function lineRow(t, f) {
   if (on.length) return `<div class="lnr">${on.map(k => `<button data-line="${k}">${ic.auto}<span>${lineDef(k).name} follows a line</span><b>Edit</b></button>`).join("")}</div>`;
   return pro[f.id] || !f.pro ? `<div class="lnr"><button ${K.length === 1 ? `data-line="${K[0]}"` : `data-a="curves" data-only="${f.id}"`}>${ic.auto}<span>Automation</span></button></div>` : "";
 }
+const usesBus = (t, id) => { const B = BUSES[id]; return B && val(t, B.send) > 0 ? `Uses the shared ${B.name.toLowerCase()}` : ""; };
