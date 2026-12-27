@@ -52,13 +52,24 @@ function painter(o) {
 }
 // In the iPhone app the page is a local file, and pictures next to it may be shown but not put into a video. The app hands over their bytes instead.
 const loadPic = async src => { if (Host.picture && !/^(data|blob):/.test(src)) src = await Host.picture(src); return new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(Error("That picture couldn't be opened")); i.src = src; }); };
-const canFilm = async () => { if (!window.VideoEncoder) return null; for (const codec of ["avc1.640028", "avc1.4d0028", "avc1.42e028"]) { const c = { codec, width: VID.W, height: VID.H, bitrate: 6e6, framerate: VID.FPS, avc: { format: "avc" } }; if ((await VideoEncoder.isConfigSupported(c).catch(() => null))?.supported) return c; } return null; };
+// Some phones say yes to a kind of video and then never hand over a picture, so each kind has to really make six before it is used.
+const films = async c => {
+  let out = 0, enc; const pic = document.createElement("canvas"); pic.width = c.width; pic.height = c.height; pic.getContext("2d", { alpha: false }).fillRect(0, 0, c.width, c.height);
+  try {
+    enc = new VideoEncoder({ output: () => out++, error: () => {} }); enc.configure({ ...c, latencyMode: "quality" });
+    for (let i = 0; i < 6; i++) { const f = new VideoFrame(pic, { timestamp: Math.round(i * 1e6 / c.framerate), duration: Math.round(1e6 / c.framerate) }); enc.encode(f, { keyFrame: !i }); f.close(); }
+    await Promise.race([enc.flush(), new Promise(r => setTimeout(r, 3000))]);
+  } catch { out = 0; }
+  try { enc?.close(); } catch {} return out === 6;
+};
+let filmAs = null;
+const canFilm = async () => { if (filmAs || !window.VideoEncoder) return filmAs; for (const codec of ["avc1.640028", "avc1.4d0028", "avc1.42e028"]) { const c = { codec, width: VID.W, height: VID.H, bitrate: 6e6, framerate: VID.FPS, avc: { format: "avc" } }; if ((await VideoEncoder.isConfigSupported(c).catch(() => null))?.supported && await films(c)) return filmAs = c; } return null; };
 // Draws and compresses every picture, then hands them over for the sound. `alive` turns false when the person cancels.
 async function filmSong({ from, len, paint, name, cmds, onProgress, alive }) {
   const cfg = await canFilm(); if (!cfg) throw Error("This phone's software is too old to make videos. Update it and try again."); const { W, H, FPS } = VID, L = await Host.filmSound(from, len, cmds, FPS, v => onProgress(v * .25)), n = Math.ceil(len / SR * FPS), c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d", { alpha: false }), list = []; let desc, bad;
   const enc = new VideoEncoder({ output(k, m) { const d = new Uint8Array(k.byteLength); k.copyTo(d); list.push({ d, key: k.type === "key", at: k.timestamp }); const q = m?.decoderConfig?.description; if (q) desc = new Uint8Array(ArrayBuffer.isView(q) ? q.buffer.slice(q.byteOffset, q.byteOffset + q.byteLength) : q.slice(0)); }, error(e) { bad = e; } });
   try { enc.configure({ ...cfg, bitrate: len > SR * 90 ? 4e6 : 7e6, latencyMode: "quality" });
-    for (let i = 0; i < n; i++) { if (bad) throw bad; if (!alive()) return false; paint(g, L.subarray(i * 33, i * 33 + 33), i / FPS, i / Math.max(1, n - 1)); const f = new VideoFrame(c, { timestamp: Math.round(i * 1e6 / FPS), duration: Math.round(1e6 / FPS) }); enc.encode(f, { keyFrame: i % (FPS * 2) === 0 }); f.close(); while (enc.encodeQueueSize > 6 && !bad) await new Promise(r => setTimeout(r, 1)); if (i % 6 === 0) { onProgress(.25 + .7 * i / n); await new Promise(r => setTimeout(r)); } }
+    for (let i = 0; i < n; i++) { if (bad) throw bad; if (!alive()) return false; paint(g, L.subarray(i * 33, i * 33 + 33), i / FPS, i / Math.max(1, n - 1)); const f = new VideoFrame(c, { timestamp: Math.round(i * 1e6 / FPS), duration: Math.round(1e6 / FPS) }); enc.encode(f, { keyFrame: i % (FPS * 2) === 0 }); f.close(); for (const since = performance.now(); enc.encodeQueueSize > 6 && !bad && alive();) { if (performance.now() - since > 15000) throw Error("The video got stuck. Try again."); await new Promise(r => setTimeout(r, 1)); } if (i % 6 === 0) { onProgress(.25 + .7 * i / n); await new Promise(r => setTimeout(r)); } }
     await enc.flush(); } finally { if (enc.state !== "closed") enc.close(); }
   if (bad || !desc || list.length !== n || list.some((s, i) => i && s.at <= list[i - 1].at)) throw Error("The video wasn't made. Try again."); if (!alive()) return false;
   const r = await Host.film(name, a => makeMp4({ w: W, h: H, fps: FPS, desc, list }, a)); onProgress(1); return r ?? true;

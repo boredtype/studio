@@ -16,10 +16,10 @@ function keyPanel(sc, all) {
   return `<div class="kp${all ? " all" : ""}"><div class="kph"><button class="kpn" ${all ? `aria-disabled="true" tabindex="-1"` : "data-kopen"} aria-label="Key, ${keyName(song.key, sc)}${all ? "" : ". More scales"}"><small>Key</small><b>${keyRoot(song.key, sc)}</b><em>${SCALES[sc][0]}</em></button>${all ? "" : `<div class="seg">${[1, 0].map(i => `<button data-ks="${i}" class="${i === sc ? "on" : ""}" aria-pressed="${i === sc}">${SCALES[i][0]}</button>`).join("")}</div>`}${find}</div>
     <div class="kb kbk" role="group" aria-label="Pick the key">${PK.map(([n, , w]) => { const i = W.indexOf(w ? n : n - 1); return `<button data-kk="${n}" class="${w ? "w" : "k"}${on.includes(n) ? " in" : ""}${n === song.key ? " root" : ""}" aria-pressed="${n === song.key}" aria-label="${keyRoot(n, sc)}" style="left:calc(${w ? i / 7 * 100 : (i + 1) / 7 * 100 - 6.2}% + 1.5px);width:calc(${w ? 100 / 7 : 12.4}% - 3px)">${keyRoot(n, sc)}</button>`; }).join("")}</div>${all ? `<div class="kps">${SCALES.map((s, i) => `<button data-ks="${i}" class="${i === sc ? "on" : ""}" aria-pressed="${i === sc}">${s[0]}</button>`).join("")}</div>` : ""}</div>`;
 }
-// Listens to the beat, or to everything that isn't a vocal when there is no beat file.
+// Listens to the beat, or to everything that isn't a vocal when there is no beat file. What is sung on top settles a close call.
 async function findKey() {
   const src = L => [...new Set(L.flatMap(t => t.clips.map(c => c.src)).filter(i => i != null))], a = src(song.tracks.filter(t => t.type === "beat" || t.type === "keys")).slice(0, 8), r = await Host.analyze(a.length ? a : src(song.tracks.filter(t => t.type !== "vocal")));
-  edit(() => { setKey(r.key, r.scale, "beat"); song.cents = Math.round(r.cents || 0); song.alt = r.conf < .7 ? r.alt || null : null; }); toast(`Sounds like ${keyName(r.key, r.scale)}`);
+  edit(() => { setKey(r.key, r.scale, "beat"); heardIn(r); song.alt = r.conf < .7 ? r.alt || null : null; }); await keyFromVoice().catch(() => null); toast(`Sounds like ${keyName(song.key, song.scale)}`);
 }
 // Returns whether the tap was one of the panel's.
 function keyTap(e, sc, again, from) {
