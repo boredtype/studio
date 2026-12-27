@@ -139,7 +139,7 @@ async function fitMaster() {
 }
 const songEnd = () => Math.max(0, ...song.tracks.flatMap(t => t.clips.map(c => c.start + c.len)));
 // The first time an effect is switched on it opens as one of its styles, so it is heard right away.
-const OPENS = { comp: 3, drive: 0, mb: 0, mod: 0 };
+const OPENS = { comp: 0, drive: 0, mb: 0, mod: 0 };
 const setP = (t, o) => {
   if (o.deessOn && !val(t, "deessOn") && !("deess" in t.p) && !("deess" in o)) o = { deess: .8, ...o };   // opens where it is clearly heard on a harsh mic
   for (const id in OPENS) { const on = id + "On", p = STYLES[id][OPENS[id]][1]; if (o[on] && !val(t, on) && !Object.keys(p).some(k => k in t.p || k in o)) o = { ...(id === "comp" ? squeeze.wear(t, p) : p), ...o }; }
@@ -629,24 +629,23 @@ const EQUAL = ["eq", "deq", "fit"], TILE = { tune: "tuneSpeed", comp: "~comp", d
 
 // The styles people see: a few that clearly differ. Each has its own name, what it does in a word, and when to use it. The engine and the ready-made sounds may use more.
 for (const [id, list] of Object.entries({
-  tune: [["Natural", "Barely there", "Natural, nobody will notice"], ["Smooth", "Silk", "Smooth, for singing"], ["Modern", "Radio", "Tight, the modern sound"], ["Hard", "Robot", "Hard, snaps to every note"]],
-  comp: [["Velvet", "Velvet", "Smooth, for singing"], ["Punch", "Knock", "Aggressive, for rap"], ["Close", "In your face", "The loudest, for busy beats"], ["Satin", "Satin", "Smooth and loud, for hooks"]],
+  tune: [["Natural", "Barely there", "Natural, nobody will notice"], ["Smooth", "Silk", "Smooth and natural, for singing"], ["Modern", "Radio", "Tight, the modern sound"], ["Hard", "Robot", "Hard, snaps to every note"]],
+  comp: [["Velvet", "Velvet", "Smooth, for singing"], ["Punch", "Knock", "Punchy, for rap"], ["Close", "In your face", "The loudest, for busy beats"], ["Satin", "Satin", "Smooth and loud, for hooks"]],
   eq: [["Polish", "Polish", "Clean, a safe start"], ["Airy", "Daylight", "Bright and open"], ["Warm", "Ember", "Warm and full"], ["Cut through", "Blade", "Sharp, for a busy beat"]],
   drive: [["Tape", "Tape", "Warm, barely dirty"], ["Tube", "Ember", "Gritty edges"], ["Amp", "Stack amp", "Like a guitar amp"], ["Crush", "Crush", "Broken and digital"]],
   mod: [["Chorus", "Twin", "Wide and dreamy"], ["Slow swirl", "Slow swirl", "Slow, liquid movement"], ["Jet", "Jet", "Sweeps like a plane"], ["Side to side", "Pendulum", "Drifts left and right"]],
-  gate: [["Light", "Bedroom", "Light, for a quiet room"], ["Fan", "Fan", "Normal, for a fan or AC"], ["Loud room", "Street", "Strong, for a loud place"]],
-  air: [], harm: [["High", "Halo", "One voice above you"], ["Third below", "Shadow", "One voice below you"], ["Trio", "Trio", "Above and below"], ["Octave low", "Giant", "A deep voice under you"], ["Unison", "Twin", "Like you sang it twice"]],
+  gate: [], air: [], harm: [["High", "Halo", "One voice above you"], ["Third below", "Shadow", "One voice below you"], ["Trio", "Trio", "Above and below"], ["Octave low", "Giant", "A deep voice under you"], ["Unison", "Twin", "Like you sang it twice"]],
   scn: [["Underwater", "Underwater", "Deep and muffled"], ["Next room", "Next room", "Through a wall"], ["Radio", "Old radio", "Small and scratchy"], ["Phone", "Voicemail", "On a call"]],
   deq: [["Smooth out", "Sandpaper", "Smooths a bit of everything"], ["Less boxy", "Unbox", "Less boxy, for small rooms"], ["Not harsh", "Shades", "Less harsh, when it hurts"], ["Lift words", "Spotlight", "Clearer, brings words forward"]],
   mb: [["Even", "Level", "Even and balanced"], ["Thick", "Thick", "Fuller, more body"], ["Radio ready", "Airplay", "Loud and bright"]]
-})) if (!STYLES[id][0][2]) STYLES[id] = list.map(([from, name, when]) => { const p = STYLES[id].find(q => q[0] === from)?.[1]; return p && [name, p, when]; }).filter(Boolean); delete STYLES.air;
+})) if (!STYLES[id][0][2]) STYLES[id] = list.map(([from, name, when]) => { const p = STYLES[id].find(q => q[0] === from)?.[1]; return p && [name, p, when]; }).filter(Boolean); delete STYLES.air; delete STYLES.gate;   // one knob says it all
 // Close cousins of another style: they stay in saved songs and presets, and show only while in use.
-const LESS = new Set(["After dark", "Static", "Satin"]);
+const LESS = new Set(["After dark", "Static", "Satin", "In your face", "Barely there"]);
 // Which style an effect is wearing: the one whose settings are closest, so a sound made of in-between settings still has a name.
 const styleNear = (f, t) => { const S = STYLES[f.id] || [], i = styleAt(f, t); if (i >= 0 || !S.length) return i; let b = 0, d = 1e9; S.forEach(([, p], j) => { let e = 0, n = 0; for (const k in p) if (k !== f.on && k !== TILE[f.id]) { const q = val(t, k), w = Math.abs(p[k]) + Math.abs(q) || 1; e += (/Mode|Type|On$/.test(k) ? p[k] === q ? 0 : 4 : Math.abs(p[k] - q) / w); n++; } e /= n || 1; if (e < d) { d = e; b = j; } }); return b; };
 const styleAt = (f, t) => (STYLES[f.id] || []).findIndex(([, p]) => styleOn(t, p)), ORDER = ["tune", "comp", "eq", "dly", "rev", "studio", "gate", "harm", "drive", "wide", "mod", "fit", "dees", "scn", "deq", "mb", "pocket"];
 const FRONT = { vocal: ["tune", "comp", "eq", "dly", "rev", "studio", "gate", "harm"], other: ["pocket", "eq", "comp", "drive", "rev", "wide"] };
-const GROUPS = ["Clean it up", "Shape it", "Make it big"], fxFor = t => FX.filter(f => (t.type === "vocal" ? !f.beat : !f.vocal)).sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+const GROUPS = ["Clean it up", "Shape it", "Make it big"], fxFor = t => FX.filter(f => (t.type === "vocal" ? !f.beat && (f.id !== "mb" || val(t, "mbOn")) : !f.vocal)).sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 const BAND = {}, F4 = (id, names, make) => ({ names, get cur() { return BAND[id] ?? 0; }, make: () => make((BAND[id] ?? 0) + 1) });
 // knobs show at once, pro ones behind More. bands: one set of knobs per frequency band.
 const FX = [
