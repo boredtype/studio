@@ -10,7 +10,7 @@ const SMART = {
 const echoBeats = bpm => bpm < 95 ? .5 : bpm > 180 ? 2 : 1;
 const smartSound = (kind, bpm) => fourOnly({ ...SMART[kind], ...(kind === "lead" ? { dlyBeats: echoBeats(bpm) } : {}) });
 // Harmonies are something added to a voice, not another sound for it: they are kept, and don't count as a change.
-const EXTRA = /^harm/, sameSound = (a, b) => PARAMS.every(k => PERSONAL.test(k) || EXTRA.test(k) || (a[k] ?? DEFAULTS[k]) === (b[k] ?? DEFAULTS[k]));
+const EXTRA = /^harm|^dub/, sameSound = (a, b) => PARAMS.every(k => PERSONAL.test(k) || EXTRA.test(k) || (a[k] ?? DEFAULTS[k]) === (b[k] ?? DEFAULTS[k]));
 // A short mark of a whole sound. A track keeps the mark of what the app put on it, so retuning a preset later never makes that look like somebody's own work.
 const soundMark = p => { let h = 5381; for (const k of PARAMS) { const v = p[k] ?? DEFAULTS[k]; if (!PERSONAL.test(k) && !EXTRA.test(k) && v !== DEFAULTS[k]) for (const c of k + v) h = h * 33 + c.charCodeAt(0) >>> 0; } return h.toString(36); };
 // "Same space for all vocals" moves a voice's own reverb and echo to the shared ones. That is a place to be, not another sound: `ownSpace` looks past it, `sameSpace` puts a new sound back in it.

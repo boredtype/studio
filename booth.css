@@ -209,6 +209,8 @@ details{border-bottom:1px solid var(--line)}summary{display:flex;align-items:cen
 .b-pic{width:72px;height:32px;flex:none;fill:var(--c)}
 .b-gl{touch-action:pan-y}.b-chs{container:chs / size}.b-chs .opt{align-items:center;justify-content:center;text-align:center}.b-chs .opt:before{display:none}.b-chs .opt small{text-align:center}.b-ch.on small{font-weight:var(--w2)}
 @container chs (max-height:260px){.b-chs small{display:none!important}}
+.b-hum{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:0 12px}.b-hum b{font-size:var(--f6);font-weight:var(--w2);font-variant-numeric:tabular-nums}.b-hum canvas{width:100%;height:90px}.b-hum p{margin:0;max-width:300px;font-size:var(--f2);line-height:1.4;color:#ffffffa8}
+.b-ln .b-up.grow,.b-ln .b-up.grow~.b-up{white-space:nowrap;flex:1 1 auto;padding:0 8px;gap:7px}
 
 :root{
 --f0:12px;--f1:13px;--f2:15px;--f3:17px;--f4:20px;--f5:24px;--f6:34px;--rp:99px;
@@ -805,3 +807,5 @@ input[type=text],input[type=number],textarea,select{font-size:var(--f3)!importan
 .tips>div{background:#24242b}.wel .big.ghost{background:none;color:#cbcad1;font-weight:var(--w2);margin-top:18px}
 .top .name{position:relative;overflow:visible}.top .name:after{content:"";position:absolute;inset:-12px 0 0}.th .nm{height:36px;margin-top:-10px;padding-top:10px}
 body:has(.sheet.full) #toast.up{opacity:0}
+/* copies of a vocal */
+.cpy{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 14px}.cpy button{height:72px;padding:0;border-radius:var(--r2);background:#ffffff14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:var(--f1);font-weight:var(--w2)}.cpy svg{width:22px;height:22px;color:#a98cff}

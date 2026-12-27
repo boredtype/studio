@@ -10,16 +10,20 @@ function songMap(s, rows, tall) {
 const songFacts = s => [songLen(s) ? clock(songLen(s)) : "Empty", keyName(s.key, s.scale), Math.round(s.bpm) + " BPM"].join("  ·  ");
 
 // ---------- the key panel: the key in big letters, a piano to pick it on, major or minor beside it. The tuning screen and the song's key share it.
-const canFindKey = () => song.tracks.some(t => t.type !== "vocal" && t.clips.length);
+const canFindKey = () => song.tracks.some(t => t.clips.length);
 function keyPanel(sc, all) {
-  const on = SCALES[sc][1].map(n => (n + song.key) % 12), W = [0, 2, 4, 5, 7, 9, 11], find = canFindKey() ? `<button class="kpf" data-kfind aria-label="Listen to the beat and find the key">${ic.star}<span>Find key</span></button>` : "";
+  const on = SCALES[sc][1].map(n => (n + song.key) % 12), W = [0, 2, 4, 5, 7, 9, 11], find = canFindKey() ? `<button class="kpf" data-kfind aria-label="Listen to the song and find its key">${ic.star}<span>Smart Key</span></button>` : "";
   return `<div class="kp${all ? " all" : ""}"><div class="kph"><button class="kpn" ${all ? `aria-disabled="true" tabindex="-1"` : "data-kopen"} aria-label="Key, ${keyName(song.key, sc)}${all ? "" : ". More scales"}"><small>Key</small><b>${keyRoot(song.key, sc)}</b><em>${SCALES[sc][0]}</em></button>${all ? "" : `<div class="seg">${[1, 0].map(i => `<button data-ks="${i}" class="${i === sc ? "on" : ""}" aria-pressed="${i === sc}">${SCALES[i][0]}</button>`).join("")}</div>`}${find}</div>
     <div class="kb kbk" role="group" aria-label="Pick the key">${PK.map(([n, , w]) => { const i = W.indexOf(w ? n : n - 1); return `<button data-kk="${n}" class="${w ? "w" : "k"}${on.includes(n) ? " in" : ""}${n === song.key ? " root" : ""}" aria-pressed="${n === song.key}" aria-label="${noteName(n, sc)}" style="left:calc(${w ? i / 7 * 100 : (i + 1) / 7 * 100 - 6.2}% + 1.5px);width:calc(${w ? 100 / 7 : 12.4}% - 3px)">${noteName(n, sc)}</button>`; }).join("")}</div>${all ? `<div class="kps">${SCALES.map((s, i) => `<button data-ks="${i}" class="${i === sc ? "on" : ""}" aria-pressed="${i === sc}">${s[0]}</button>`).join("")}</div>` : song.alt?.length ? `<div class="kpa"><span>Not sure. Sounds wrong? Try</span>${song.alt.map(([k, s]) => `<button data-ka="${k}.${s}">${keyName(k, s)}</button>`).join("")}</div>` : ""}</div>`;
 }
-// Listens to the beat, or to everything that isn't a vocal when there is no beat file. What is sung on top settles a close call.
+// Smart Key. Finds the song's key and scale, and nothing else: how the tuning sounds stays as the person set it.
+// The beat decides, or the keys and drums when there is no beat file. The singing can settle a close call, and decides alone when there is nothing else.
 async function findKey() {
-  const src = L => [...new Set(L.flatMap(t => t.clips.map(c => c.src)).filter(i => i != null))], a = src(song.tracks.filter(t => t.type === "beat" || t.type === "keys")).slice(0, 8), r = await Host.analyze(a.length ? a : src(song.tracks.filter(t => t.type !== "vocal")));
-  edit(() => { setKey(r.key, r.scale, "beat"); heardIn(r); song.alt = r.conf < .7 ? r.alt || null : null; orNote(song.fits && keyTogether([], song.fits)); }); await keyFromVoice().catch(() => null); toast(`Sounds like ${keyName(song.key, song.scale)}${twinKey() ? ` or ${twinKey()}. The notes of both are allowed` : ""}`);
+  const src = L => [...new Set(L.flatMap(t => t.clips.map(c => c.src)).filter(i => i != null))], a = src(song.tracks.filter(t => t.type === "beat" || t.type === "keys")).slice(0, 8), all = a.length ? a : src(song.tracks.filter(t => t.type !== "vocal")), r = all.length ? await Host.analyze(all) : null, music = r && r.fits?.some(Boolean), was = keyName(); let heard = true;
+  snap(); if (music) { setKey(r.key, r.scale, "beat"); heardIn(r); song.alt = r.conf < .7 ? r.alt || null : null; orNote(keyTogether([], song.fits)); await keyFromVoice().catch(() => null); }
+  else { const by = song.keyBy; song.keyBy = "voice"; await keyFromVoice().catch(() => null); if (!song.alt?.length && keyName() === was) { song.keyBy = by; heard = false; } }
+  commit(); if (!heard) return toast("Sing a bit more first, or add a beat. Then I can hear the key");
+  toast(`${keyName()}${twinKey() ? ` or ${twinKey()}, the notes of both are allowed` : song.alt?.length ? `. Not sure, so try ${song.alt.map(q => keyName(...q)).join(" or ")} too` : ""}`, 5000);
 }
 // Returns whether the tap was one of the panel's.
 function keyTap(e, sc, again, from) {
@@ -43,7 +47,7 @@ const fixTiles = t => `<p class="note fxn2">One change each, on top of your soun
 // ---------- the numbers on top: bar and beat, then the time
 function clockNow(s, bt) {
   if (s === undefined) { const pos = Math.max(0, st[0]); s = pos / SR; bt = Math.max(0, (pos - song.grid) / spb()); } const a = $(".clk .bb"), tm = $(".clk .time"); if (!a) return;
-  const v = `${Math.floor(bt / 4 + 1e-6) + 1}|${Math.floor(bt + 1e-6) % 4 + 1}`, w = `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`; if (a.dataset.v !== v) { a.dataset.v = v; a.textContent = v.replace("|", "."); a.parentNode.setAttribute("aria-label", "Bar " + v.replace("|", ", beat ") + ". Song settings"); } if (tm.textContent !== w) tm.textContent = w;
+  const v = `${Math.floor(bt / 4 + 1e-6) + 1}|${Math.floor(bt + 1e-6) % 4 + 1}`, lu = st[1] && st[192] > -60 && st[192] < 5, w = lu ? `${st[192].toFixed(1).replace("-", "−")} LUFS` : `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`; if (a.dataset.v !== v) { a.dataset.v = v; a.textContent = v.replace("|", "."); a.parentNode.setAttribute("aria-label", "Bar " + v.replace("|", ", beat ") + ". Song settings"); } if (tm.textContent !== w) tm.textContent = w;
 }
 const volText = v => v < .001 ? "Off" : (v > 1.006 ? "+" : "") + (20 * Math.log10(v)).toFixed(1).replace("-", "−").replace("−0.0", "0.0");
 
