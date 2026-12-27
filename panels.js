@@ -38,3 +38,28 @@ function tapFix(t, f) {
   (t.fixes ??= {})[f.name] = Object.fromEntries(Object.keys(f.p).map(k => [k, t.p[k] ?? null])); Object.assign(t.p, f.p);
 }
 const fixTiles = t => `<p class="note fxn2">One change each, on top of your sound. Stack as many as you like.</p><div class="fixs">${fixList().map((f, i) => `<button data-fix="${i}" aria-pressed="${fixOn(t, f)}"><span><b>${esc(f.name)}</b><small>${esc(f.hint)}</small></span><i>${ic.chk}</i></button>`).join("")}</div>`;
+
+// ---------- the numbers on top: bar and beat, then the time
+function clockNow(s, bt) {
+  if (s === undefined) { const pos = Math.max(0, st[0]); s = pos / SR; bt = Math.max(0, (pos - song.grid) / spb()); } const a = $(".nums .bb"), tm = $(".nums .time"); if (!a) return;
+  const v = `${Math.floor(bt / 4 + 1e-6) + 1}|${Math.floor(bt + 1e-6) % 4 + 1}`, w = `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`; if (a.dataset.v !== v) { a.dataset.v = v; a.innerHTML = v.replace("|", "<i></i>"); a.parentNode.setAttribute("aria-label", "Bar " + v.replace("|", ", beat ") + ". Song settings"); } if (tm.textContent !== w) tm.textContent = w;
+}
+const volText = v => v < .001 ? "Off" : (v > 1.006 ? "+" : "") + (20 * Math.log10(v)).toFixed(1).replace("-", "−").replace("−0.0", "0.0");
+
+// ---------- track meters: left and right, a line that holds the peak, and a red light that stays on after the track goes over 0 dB
+const hots = new Set(), tops = new Map(), holds = new Map();
+function meterTo(l, u, id, a, b, y) {
+  const w = u.nextSibling, now = performance.now(), v = Math.max(a, b), h = holds.get(id) || { v: 0, at: 0 }; u.style.setProperty("--l", y(a)); w.style.setProperty("--l", y(b)); if (!st[1]) { holds.clear(); return u.parentNode.style.setProperty("--k", -1); }
+  if (v >= h.v || now - h.at > 1200) { h.v = v; h.at = now; holds.set(id, h); u.parentNode.style.setProperty("--k", y(v)); } if (v > (tops.get(id) || 0)) tops.set(id, v);
+  if (v >= 1 && !hots.has(id)) { hots.add(id); u.parentNode.classList.add("hot"); }
+}
+
+// ---------- sections: yellow flags over the song. Songs without any borrow them from clips named after a section.
+const PARTS = ["Intro", "Verse", "Pre", "Hook", "Bridge", "Outro"], isPart = /^(intro|verse|pre|hook|chorus|bridge|drop|break|outro)\b/i;
+function marksOf(s) { if (s.marks) return s.marks; const at = new Map(); for (const t of s.tracks) for (const c of t.clips) if (isPart.test(c.name || "") && !at.has(c.start)) at.set(c.start, c.name); const L = [...at].sort((a, b) => a[0] - b[0]).map(([a, n]) => ({ at: a, n })); return L.filter((m, i) => !i || m.n !== L[i - 1].n || m.at - L[i - 1].at > barLen()); }
+const marksHTML = px => `<div class="mks">${marksOf(song).map(m => `<button class="mk" data-a="marks" data-at="${m.at}" style="left:${pad + m.at * px}px" aria-label="${esc(m.n)}, section">${esc(m.n)}</button>`).join("") || `<button class="mk none" data-a="marks" style="left:${pad}px">${ic.flag}Add sections</button>`}</div>`;
+SHEETS.marks = (el, at) => {
+  const L = marksOf(song), bar = barLen(), here = Math.max(0, Math.round((st[0] - song.grid) / bar) * bar + song.grid), barNo = f => Math.round((f - song.grid) / bar) + 1, own = fn => edit(() => { const M = clone(marksOf(song)); song.marks = (fn(M) || M).sort((a, b) => a.at - b.at); });
+  return { title: "Sections", html: `<p class="note">Tap one to put it at bar ${barNo(here)}, where the playhead is.</p><div class="mkp">${PARTS.map(n => `<button data-n="${n}">${n}</button>`).join("")}</div>${L.length ? `<div class="stl mkl">${L.map((m, i) => `<div class="${m.at === at ? "on" : ""}"><button data-go="${i}"><b>${esc(m.n)}</b><small>Bar ${barNo(m.at)}</small></button><button class="ib" data-rm="${i}" aria-label="Remove ${esc(m.n)}">${ic.x}</button></div>`).join("")}</div>` : ""}`,
+    on(b) { b.onclick = e => { const q = e.target.closest("button"); if (!q) return; const d = q.dataset; if (d.n) own(M => [...M.filter(m => m.at !== here), { at: here, n: d.n }]); else if (d.rm) own(M => M.filter((_, i) => i !== +d.rm)); else if (d.go) { closeSheet(); return seek(L[+d.go].at); } else return; openSheet("marks"); }; } };
+};
