@@ -13,6 +13,10 @@ const smartSound = (kind, bpm) => fourOnly({ ...SMART[kind], ...(kind === "lead"
 const EXTRA = /^harm/, sameSound = (a, b) => PARAMS.every(k => PERSONAL.test(k) || EXTRA.test(k) || (a[k] ?? DEFAULTS[k]) === (b[k] ?? DEFAULTS[k]));
 // A short mark of a whole sound. A track keeps the mark of what the app put on it, so retuning a preset later never makes that look like somebody's own work.
 const soundMark = p => { let h = 5381; for (const k of PARAMS) { const v = p[k] ?? DEFAULTS[k]; if (!PERSONAL.test(k) && !EXTRA.test(k) && v !== DEFAULTS[k]) for (const c of k + v) h = h * 33 + c.charCodeAt(0) >>> 0; } return h.toString(36); };
+// "Same space for all vocals" moves a voice's own reverb and echo to the shared ones. That is a place to be, not another sound: `ownSpace` looks past it, `sameSpace` puts a new sound back in it.
+const SPACE = [["revOn", "revMix", "sendRev"], ["dlyOn", "dlyMix", "sendDly"]];
+const ownSpace = p => { const q = { ...p }; for (const [on, , send] of SPACE) { if (q[send] > 0) q[on] = 1; delete q[send]; } return q; };
+const sameSpace = (p, old) => { for (const [on, mix, send] of SPACE) if (old[send] > 0) { if (old[on]) p[send] = old[send]; else { p[send] = p[on] ? p[mix] ?? DEFAULTS[mix] : 0; p[on] = 0; } } return p; };
 const FIRST = "ob3shd";   // Late texts as it was on the first day of smart mix, when new tracks carried no mark yet
 const isBack = t => !!t.layer || /ad.?lib|back|double|dub|harm|wide|stack/i.test(t.name) || (n => VIBE_TABS.some(([k, L]) => k === "Ad-libs" && L.includes(n)) && !VIBE_TABS.some(([k, L]) => k !== "Ad-libs" && L.includes(n)))(VIBES[t.vibe]?.name);
 
@@ -23,13 +27,14 @@ async function smartMix(s, say = () => {}) {
   const cover = t => t.clips.reduce((n, q) => n + (q.mute ? 0 : q.len), 0), lead = [...sung].sort((a, b) => isBack(a) - isBack(b) || cover(b) - cover(a))[0];
 
   // Only a sound the app put there by itself is replaced. A sound somebody picked or changed stays.
-  const was = new Map(sung.map(t => [t.id, clone(t.p)])), blend = t => (t.blend ?? 1) === 1, own = t => blend(t) && (t.fresh ? [t.fresh, FIRST, soundMark(VIBES[homeVibe()].p)].includes(soundMark(t.p)) || t.vibe != null && sameSound(t.p, VIBES[t.vibe].p) : t.smart ? t.smart === soundMark(t.p) || ["lead", "back"].some(k => [.5, 1, 2].some(b => sameSound(t.p, { ...smartSound(k, c.bpm), ...(k === "lead" ? { dlyBeats: b } : {}) }))) : false);
-  const base = t => sung.find(q => q.id === t.lead && q !== t), layerOf = t => { const b = base(t); return b && t.layer && t.vibe == null && blend(t) && own({ ...b, p: was.get(b.id) }) ? [0, 1, 2, 3].find(i => sameSound(t.p, layerSound(clone(was.get(b.id)), t.layer, i))) ?? -1 : -1; };
+  const was = new Map(sung.map(t => [t.id, ownSpace(clone(t.p))])), blend = t => (t.blend ?? 1) === 1, own = (t, p = ownSpace(t.p)) => blend(t) && (t.fresh ? [t.fresh, FIRST, soundMark(VIBES[homeVibe()].p)].includes(soundMark(p)) || t.vibe != null && sameSound(p, VIBES[t.vibe].p) : t.smart ? t.smart === soundMark(p) || ["lead", "back"].some(k => [.5, 1, 2].some(b => sameSound(p, { ...smartSound(k, c.bpm), ...(k === "lead" ? { dlyBeats: b } : {}) }))) : false);
+  const base = t => sung.find(q => q.id === t.lead && q !== t), layerOf = t => { const b = base(t); return b && t.layer && t.vibe == null && blend(t) && own(b, was.get(b.id)) ? [0, 1, 2, 3].find(i => sameSound(ownSpace(t.p), layerSound(clone(was.get(b.id)), t.layer, i))) ?? -1 : -1; };
   const plan = sung.map(t => { const n = layerOf(t); return [t, n >= 0 ? "layer" : own(t) ? t === lead ? "lead" : "back" : null, n]; }), mine = plan.filter(([, k]) => k), kept = plan.filter(([, k]) => !k).map(([t]) => t);
   if (sung.length) say("Listening to your voice");
   for (const [t, kind, n] of mine.sort((a, b) => (a[1] === "layer") - (b[1] === "layer"))) {
-    const keep = Object.fromEntries(Object.entries(t.p).filter(([k]) => PERSONAL.test(k) || EXTRA.test(k))); t.p = kind === "layer" ? { ...layerSound(clone(base(t).p), t.layer, n), ...keep } : { ...keep, ...smartSound(kind, c.bpm) };
+    const old = t.p, keep = Object.fromEntries(Object.entries(t.p).filter(([k]) => PERSONAL.test(k) || EXTRA.test(k))); t.p = kind === "layer" ? { ...layerSound(ownSpace(clone(base(t).p)), t.layer, n), ...keep } : { ...keep, ...smartSound(kind, c.bpm) };
     if (kind !== "layer") { t.vibe = null; t.smart = soundMark(t.p); delete t.fresh; delete t.mine; }
+    sameSpace(t.p, old);
     if (!t.p.fitOn) await fitVoice(t).catch(() => {}); if (gone()) return null;
   }
   if (mine.length) {
