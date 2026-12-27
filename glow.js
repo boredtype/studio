@@ -65,17 +65,15 @@ function sym(g, x, y, r, name, c, o = {}) {
   for (let k = 0; k < n; k++) { const u = k / (n - 1) * 2 - 1; for (let i = 0; i <= M; i++) { const s = i / M; let [p, q] = b(u, s, t); if (m < 1) { const [v, w] = a(u, s, t); p = v + (p - v) * m; q = w + (q - w) * m; } if (sh) { const z = 1 + sh * (Math.sin(s * TAU * 7 + t * 6 + k * 1.3) * .5 + Math.sin(s * TAU * 13 - t * 9 + k * 2.1) * .35 + Math.sin(s * TAU * 3 + t * 4 + k) * .5); p *= z; q *= z; } i ? g.lineTo(x + p * K, y + q * K) : g.moveTo(x + p * K, y + q * K); } }
   neon(g, c, o.lw || 1.6, (o.a ?? 1) * (.8 + .2 * lv));
 }
-// The same symbols as still pictures, for tiles and lists.
-const svgs = {}, symSVG = name => svgs[name] ??= (() => { const f = shape(name), d = [-1, -.6, -.2, .2, .6, 1].map(u => "M" + Array.from({ length: 45 }, (_, i) => f(u, i / 44, 1).map(v => (v * 20).toFixed(1)).join(" ")).join("L")).join(""); return `<svg class="gl" viewBox="-23 -23 46 46" aria-hidden="true"><path d="${d}"/><path d="${d}"/></svg>`; })();
-// Every song, beat and sound keeps one symbol, picked by its name.
-const POOL = ["silk", "lock", "twist", "peaks", "rope", "hop", "loop", "trail", "haze", "hall", "room", "pit", "star", "burn", "choir", "petal", "saw", "coil", "fan", "iris", "free", "waist", "trail@90", "rope@90", "fan@-90", "coil@90", "lens@45", "silk@60"];
-const OWN = { "Late texts": "silk", "Silk": "petal", "Raw": "free", "Midnight": "pit", "Clean rap": "lock", "Night bus": "twist", "Orbit": "loop", "Ad-lib": "trail" };
-const symOf = n => { if (OWN[n]) return OWN[n]; let h = 7; for (const k of n) h = h * 31 + k.charCodeAt(0) >>> 0; return POOL[((h ^ h >>> 9) >>> 0) % POOL.length]; }, glyph = n => symSVG(symOf(n));
+// The same symbols as still pictures, in a few plain lines, for effect buttons.
+const svgs = {}, symSVG = name => svgs[name] ??= (() => { const f = shape(name), d = [-1, 0, 1].map(u => "M" + Array.from({ length: 45 }, (_, i) => f(u, i / 44, 1).map(v => (v * 20).toFixed(1)).join(" ")).join("L")).join(""); return `<svg class="gl" viewBox="-23 -23 46 46" aria-hidden="true"><path d="${d}"/></svg>`; })();
+// Every song, beat and sound keeps one plain solid shape, picked by its name.
+const MARKS = ["M-16 0a16 16 0 1 0 32 0a16 16 0 1 0-32 0", "M6-16A16 16 0 1 0 16 6A13 13 0 0 1 6-16", "M0-18L18 0L0 18L-18 0Z", "M-15-15H15V15A30 30 0 0 1-15-15", "M-16-2A16 16 0 0 1 16-2ZM-16 3H16A16 16 0 0 1-16 3", "M-16-16H-2V16H-16ZM3-16H9A7 7 0 0 1 16-9V9A7 7 0 0 1 9 16H3Z", "M-17 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0M1 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0", "M0-17L17 14H-17Z", "M0-18C3-5 5-3 18 0C5 3 3 5 0 18C-3 5-5 3-18 0C-5-3-3-5 0-18", "M-16 4a5 12 0 0 1 9 0v12h-9ZM-4-8a4 8 0 0 1 8 0v24h-8ZM7-1a4 8 0 0 1 9 0v17h-9Z"];
+const markOf = n => { let h = 7; for (const k of n) h = h * 31 + k.charCodeAt(0) >>> 0; return MARKS[((h ^ h >>> 9) >>> 0) % MARKS.length]; }, glyph = n => `<svg class="gl mk" viewBox="-23 -23 46 46" aria-hidden="true"><path d="${markOf(n)}"/></svg>`;
 
-// The ring around a round control: strands that spread the further you turn it.
+// The ring around a round control: one clean arc.
 function ring(c, v, col, o = {}) {
-  const [g, s] = fit(c), q = s / 2, big = s > 90, a0 = Math.PI * .75, sw = Math.PI * 1.5, n = big ? 5 : 3, r0 = q * .79, spread = s * .033, z = o.from || 0, a = Math.min(z, v), b = Math.max(z, v), lv = o.lv || 0, t = o.t || 0;
-  g.lineCap = "round"; g.beginPath(); g.arc(q, q, r0, a0, a0 + sw); g.strokeStyle = "#ffffff17"; g.lineWidth = big ? 3 : 2; g.stroke();
-  if (b - a > .004) { const m = Math.max(4, Math.round((b - a) * 60)); g.beginPath(); for (let k = 0; k < n; k++) { const u = k / (n - 1) * 2 - 1; for (let i = 0; i <= m; i++) { const p = a + (b - a) * i / m, w = a0 + sw * p, r = r0 + u * spread * (.12 + .88 * Math.abs(p - z)) * (1 + .5 * lv * Math.sin(p * 26 - t * 5 + k * 1.3)); i ? g.lineTo(q + Math.cos(w) * r, q + Math.sin(w) * r) : g.moveTo(q + Math.cos(w) * r, q + Math.sin(w) * r); } } neon(g, col, big ? 1.8 : 1.3); }
-  const w = a0 + sw * v, x = q + Math.cos(w) * r0, y = q + Math.sin(w) * r0; halo(g, x, y, big ? 16 : 9, col, .9); g.fillStyle = "#fff"; g.beginPath(); g.arc(x, y, big ? 4.5 : 3, 0, TAU); g.fill();
+  const [g, s] = fit(c), q = s / 2, big = s > 90, a0 = Math.PI * .75, sw = Math.PI * 1.5, r = q * .8, z = o.from || 0, a = Math.min(z, v), b = Math.max(z, v), w = a0 + sw * v; g.lineCap = "round"; g.lineWidth = big ? 7 : 4;
+  g.beginPath(); g.arc(q, q, r, a0, a0 + sw); g.strokeStyle = "#ffffff17"; g.stroke(); if (b - a > .004) { g.beginPath(); g.arc(q, q, r, a0 + sw * a, a0 + sw * b); g.strokeStyle = col; g.stroke(); }
+  g.fillStyle = "#fff"; g.beginPath(); g.arc(q + Math.cos(w) * r, q + Math.sin(w) * r, big ? 5.5 : 3.5, 0, TAU); g.fill();
 }

@@ -63,7 +63,7 @@ function qr(text) {
 async function soundCard(m) {
   await Promise.all([document.fonts?.load("700 100px Instrument"), document.fonts?.load("600 40px Onest")]).catch(() => {}); const c = document.createElement("canvas"), W = c.width = 1080, H = c.height = 1920, g = c.getContext("2d"), col = m.color;
   g.fillStyle = "#050406"; g.fillRect(0, 0, W, H); halo(g, W / 2, 560, 760, col, .3); halo(g, W / 2, 1900, 700, col, .14);
-  sym(g, W / 2, 500, 290, symOf(m.name), col, { n: 9, lw: 4, t: 1 }); g.textAlign = "center"; g.fillStyle = "#fff"; g.fontStretch = "condensed";
+  g.save(); g.translate(W / 2, 520); g.scale(15, 15); g.fillStyle = col; g.fill(new Path2D(markOf(m.name))); g.restore(); g.textAlign = "center"; g.fillStyle = "#fff"; g.fontStretch = "condensed";
   let z = 168; do { g.font = `700 ${z}px Instrument,Onest,sans-serif`; z -= 6; } while (z > 60 && g.measureText(m.name).width > W - 130); g.fillText(m.name, W / 2, 1010); g.fillStyle = "#cfc9d7"; g.font = "600 46px Onest,sans-serif"; g.fillText(m.by ? `A vocal sound by ${m.by}` : "A vocal sound", W / 2, 1090, W - 120);
   const M = qr(soundLink(m)), box = 540, x0 = (W - box) / 2, y0 = 1170, s = Math.floor((box - 44) / M.length), o = (box - s * M.length) / 2; g.fillStyle = "#fff"; g.beginPath(); g.roundRect(x0, y0, box, box, 44); g.fill(); g.fillStyle = "#000"; M.forEach((r, y) => r.forEach((v, x) => v && g.fillRect(Math.round(x0 + o) + x * s, Math.round(y0 + o) + y * s, s, s)));
   g.fillStyle = "#fff"; g.font = "650 44px Onest,sans-serif"; g.fillText("Scan it to hear it on your own voice", W / 2, 1792); g.fillStyle = "#b4adbc"; g.font = "600 36px Onest,sans-serif"; g.fillText(BRAND, W / 2, 1852);
