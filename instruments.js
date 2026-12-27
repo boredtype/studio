@@ -162,7 +162,7 @@ const needInst = id => (slotQ = slotQ.catch(() => {}).then(async () => {
   const rows = d.zones.flatMap(z => [z.s, z.n, z.root, z.tune || 0, z.lo, z.hi, z.vlo ?? 0, z.vhi ?? 127, z.rr || 0, ...(z.loop || [0, 0]), z.gain || 0, 0]); slots.set(id, { slot, size: await Host.inst(slot, id, v, rows, d.gain || 0, d.oneShot) }); return slot;
 }));
 // Drum hits are made by the engine, except the recorded ones from LIVE0 on, which are cut from one instrument.
-const cutDone = new Set(), RECDRUMS = [["live-percussion", LIVE0, KIT0], ["drum-kit", KIT0, 512]];
+const cutDone = new Set(), RECDRUMS = [["live-percussion", LIVE0, KIT0], ["drum-kit", KIT0, 460]];   // from 460 on: the person's own, ui/ownkit.js
 async function needHits(ids) { await Host.drums(ids.filter(h => h < LIVE0)); for (const [lib, a, b] of RECDRUMS) { const L = ids.filter(h => h >= a && h < b && !cutDone.has(h)); if (L.length) { await Host.cuts(await needInst(lib), L.map(h => [h, h - a])); L.forEach(h => cutDone.add(h)); } } }
 const RECBASE = { aLev: 0, smpLev: 1, fltType: 1, fltCut: 20000, e1D: 1, e1S: 1, vel: 1, phase: 0 };
 // A recorded instrument as a sound like any other: quick controls, and the whole synth behind it.
@@ -183,6 +183,6 @@ function soundOf(snd) {
 const KITPAD = { tune: 0, dec: 1, lev: 1, pan: 0, choke: 0, tone: 1, drive: 0, rev: 0, start: 0 }, PADF = ["h", "tune", "dec", "lev", "pan", "choke", "tone", "drive", "rev", "start"];
 // The engine rows a pattern needs. Its drums are made, or its recording loaded, first.
 async function soundRows(q) {
-  if (q.inst === 9) { const kit = DRUMKITS.find(k => k.id === q.kit) || DRUMKITS[0], L = kit.pads.map((d, i) => ({ ...KITPAD, ...d, ...q.pads?.[i] })); await needHits([...new Set(L.map(d => d.h))]); return L.flatMap((d, i) => PADF.map((k, f) => [1000 + i * 12 + f, +d[k] || 0])); }
+  if (q.inst === 9) { const kit = DRUMKITS.find(k => k.id === q.kit) || DRUMKITS[0], L = kit.pads.map((d, i) => ({ ...KITPAD, ...d, ...q.pads?.[i] })); for (const d of L) if (d.own != null) { const h = await shotHit(d.own); if (h != null) d.h = h; } await needHits([...new Set(L.map(d => d.h))]); return L.flatMap((d, i) => PADF.map((k, f) => [1000 + i * 12 + f, +d[k] || 0])); }
   if (q.inst !== 7) return []; const id = q.snd?.id; if (!SOUNDS.some(s => s.id === id)) await loadLib(); const slot = soundBy(id)?.rec ? await needInst(id) : 0, { p } = soundOf(q.snd); return SYN.map((k, i) => [i, k === "smpInst" ? slot : +p[k] || 0]);
 }

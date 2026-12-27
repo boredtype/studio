@@ -19,8 +19,8 @@ function moveFx(t, id, to) { const a = fxOrder(t).filter(k => k !== id); a.splic
 
 // The shared effects as they start out. Only what differs from this is kept in the song.
 const BUS = {
-  // At full mix, a send of .2 is as loud as a track's own reverb at .2, so the two sliders mean the same. A smooth plate with no lows, a little behind the words.
-  rev: { ...R.plate, revOn: 1, revMix: 1, revDecay: 1.9, revTone: .6, revLowcut: 280, revHicut: 9500, revDuck: .3 },
+  // At full mix, a send of .2 is as loud as a track's own reverb at .2, so the two sliders mean the same. A smooth plate with no lows, a little behind the words. Written out in full, because saved songs lean on it.
+  rev: { revType: 1, revSize: .3, revPre: 24, revDiff: .95, revMod: .3, revBass: .75, revEr: 0, revOn: 1, revMix: 1, revDecay: 1.9, revTone: .6, revLowcut: 280, revHicut: 9500, revDuck: .3 },
   // Quarter notes from side to side, darker each time, and a touch of the shared reverb around them.
   dly: { dlyOn: 1, dlyMix: 1, dlyBeats: 1, dlyFb: .35, dlyTone: .4, dlyPing: 1, dlyDuck: .5, dlySmear: .1, sendRev: .2 }
 }, BUS_KEYS = /^(gain|pan|mute|eq|dly|rev|sendRev$)/;
