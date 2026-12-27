@@ -38,7 +38,7 @@ async function smartMix(s, say = () => {}) {
     if (!t.p.fitOn) await fitVoice(t).catch(() => {}); if (gone()) return null;
   }
   if (mine.length) {
-    said.push(`Tuned your voice to ${keyName()}`);
+    said.push(`Tuned your voice to ${keyName()}${twinKey() ? `. ${twinKey()} fits about as well, so its notes are allowed too` : ""}`);
     const mud = mine.some(([t]) => (t.p.fitMud || 0) <= -.5); said.push(mud ? "Cut the mud, evened out your voice and softened the S sounds" : "Evened out your voice and softened the S sounds");
     if (beat.length && mine.some(([, k]) => k === "lead")) said.push("Added an echo in time with your beat");
   }

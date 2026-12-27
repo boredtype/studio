@@ -19,7 +19,7 @@ function keyPanel(sc, all) {
 // Listens to the beat, or to everything that isn't a vocal when there is no beat file. What is sung on top settles a close call.
 async function findKey() {
   const src = L => [...new Set(L.flatMap(t => t.clips.map(c => c.src)).filter(i => i != null))], a = src(song.tracks.filter(t => t.type === "beat" || t.type === "keys")).slice(0, 8), r = await Host.analyze(a.length ? a : src(song.tracks.filter(t => t.type !== "vocal")));
-  edit(() => { setKey(r.key, r.scale, "beat"); heardIn(r); song.alt = r.conf < .7 ? r.alt || null : null; }); await keyFromVoice().catch(() => null); toast(`Sounds like ${keyName(song.key, song.scale)}`);
+  edit(() => { setKey(r.key, r.scale, "beat"); heardIn(r); song.alt = r.conf < .7 ? r.alt || null : null; orNote(song.fits && keyTogether([], song.fits)); }); await keyFromVoice().catch(() => null); toast(`Sounds like ${keyName(song.key, song.scale)}${twinKey() ? ` or ${twinKey()}. The notes of both are allowed` : ""}`);
 }
 // Returns whether the tap was one of the panel's.
 function keyTap(e, sc, again, from) {
