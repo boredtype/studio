@@ -3,7 +3,7 @@
 --graphite:#121116;--key:#1c1b20;--keyup:inset 0 0 0 1px #ffffff0a;--pit:#121116;--pitin:inset 0 0 0 1px #ffffff0a;--white:linear-gradient(#fff,#ddd8e4)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 /* A browser tab shows 100dvh. A home screen app must ask for 100vh, or iPhone leaves a strip empty at the bottom. The page behind is the same black as the app, so a strip iOS refuses to give back doesn't show. */
-html,body{height:100%;height:100dvh;margin:0;overflow:hidden;overscroll-behavior:none;background:#000}
+html,body{height:100%;height:100dvh;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--back,#000)}
 html.home,html.home body{height:100vh;overflow:visible}html.home #app{height:100vh}html.short,html.short body{overflow:hidden}html.short #app{height:var(--vh);--sb:6px}
 body{color:var(--ink);font:15px/1.4 Archivo,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}

@@ -1,0 +1,17 @@
+/* Studio gray: the same screens on the dark gray of a mixing desk. The look Voxade opens with, on top of studio.css. Displays (waves, meters, tuning) stay dark so the color in them reads. */
+#app.gray{--sheet:#2a2a2e;--panel:#303135;--g1:#323337;--g2:#3a3b3f;--g3:#444449;--dim:#adaeb6;--hair:#ffffff1f;--hair2:#00000059;--line:#ffffff1f;--screen:#1a1b1e;--rise:linear-gradient(#414247,#36373b);--lift:inset 0 1px #ffffff21,0 0 0 1px #00000052,0 1px 2px #0006;background:#252528}
+.gray :is(.home,.wel){background:linear-gradient(#323236,#252528 60%)}.gray .top{background:linear-gradient(#3a3b3f,#323337);box-shadow:inset 0 1px #ffffff1f}.gray .bar{background:none}.gray:not(:has(.home)) .top{border-bottom:1px solid #0000004d}
+.gray .tlw{background:#1e1f21}.gray :is(.corner,.ruler){background:#2a2b2f}.gray.empty0 :is(.corner,.ruler){background:#2a2b2f}.gray .corner:before{background:#2a2b2f}.gray .ruler{color:#d9dae0}
+.gray .lane:before{background:#232326}.gray .lane.sel:before{background:color-mix(in srgb,var(--c) 7%,#292a2d)}
+.gray .th{background:linear-gradient(#37383c,#303034)}.gray .sel .th{background:linear-gradient(#4b4c51,#3f4045)}
+.gray .ms1,.gray .strip .ms button:not(.on),.gray .strip .stb{background:linear-gradient(#2a2a2e,#232326);box-shadow:inset 0 0 0 1px #0000004d,0 1px #ffffff1a;color:#eeeef2}
+.gray .clip{background:linear-gradient(color-mix(in srgb,var(--c) 40%,#1b1c1e),color-mix(in srgb,var(--c) 26%,#1b1c1e))}
+.gray .tools{background:linear-gradient(#35363a,#2f3033)}.gray .dock,.gray .low .dock,.gray.low .dock{background:#2a2a2e}.gray .pill:not(.go){color:#f1f1f5}.gray :is(.rec,.low .dock .rec){background:#1e1f21}
+.gray .sheet{background:#2a2a2e}.gray .sheet.full .sh{background:linear-gradient(#3a3b3f,#323337)}.gray .sheet.full .ft{background:#303135}.gray .sheet .seg,.gray .b-seg,.gray .lnk{background:#1b1c1e}.gray .sheet .seg button{color:#dadbe1}
+.gray .mix{background:#1b1c1e}.gray :is(.strip,.strip:last-child){background:linear-gradient(color-mix(in srgb,var(--c) 13%,#3d3e43),#303135 62%)}.gray .strip.cur{background:linear-gradient(color-mix(in srgb,var(--c) 22%,#4c4d53),#3d3e43 70%)}.gray .strip.mst{background:linear-gradient(#4c4d53,#37383c)}
+.gray .ins{background:#1b1c1e}.gray .ins button{background:linear-gradient(#3d3e43,#35353a);color:#fff}.gray .ins .pl{background:none}.gray .strip .db{color:#f1f1f5}.gray .fsc i{color:#b9bac2}.gray .mxr .sb{background:#252528}
+.gray .dlc i{background:radial-gradient(circle at 50% 0,#54555b,#3c3c42 58%,#303034)}.gray .dlc:before{background:conic-gradient(from 225deg,#141517 270deg,#0000 0)}
+.gray .dials{background:linear-gradient(#36373b,#2f3033)}.gray .bar .lcd,.gray .kp{background:#1a1b1e}.gray .home .last,.gray .song{background:linear-gradient(#3d3e43,#323337)}.gray .grp{background:#323337;border-radius:var(--r3);overflow:hidden}
+.gray .pnl .prs .on,.gray .sheet .prs button.on{background:color-mix(in srgb,var(--c) 24%,#2a2a2e)}.gray :is(.vb.on,.lb.on,.sty button.on){background:linear-gradient(color-mix(in srgb,var(--c) 26%,#3d3e43),color-mix(in srgb,var(--c) 14%,#323337))}
+.gray .mvb{background:var(--rise);box-shadow:var(--lift)}
+#app.gray>.sheet:not(.over,.mxr){background-color:#2a2a2e}
