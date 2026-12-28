@@ -316,7 +316,7 @@ async function useLoop(kind, id) {
 // One track for each kind of loop. The next one of its kind goes into the same clips.
 function loopLay(kind, t, made, name, p, role) {
   const bar = Math.round(barLen()); if (!t) { const len = Math.max(bar * 16, Math.round((songEnd() - song.grid) / bar) * bar); t = addTrack(kind === "drums" ? "drums" : "keys"); t.kind = kind; t.clips = [{ id: newClip(), start: song.grid, off: 0, len, gain: 1, loop: true }]; }
-  t.name = role; t.p = { ...p, pocket: t.p.pocket ?? .5 }; t.clips.forEach(c => Object.assign(c, made, { name: name.slice(0, 40) })); sel = t.id;
+  t.name = role; t.p = { ...p, pocket: t.p.pocket ?? 0 }; t.clips.forEach(c => Object.assign(c, made, { name: name.slice(0, 40) })); sel = t.id;
 }
 function loopOut(t) { song.tracks = song.tracks.filter(q => q !== t); if (!tr()) sel = song.tracks[0]?.id ?? 0; commit(); }
 // People's own files, on top of the tab they were added to.

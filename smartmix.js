@@ -27,10 +27,10 @@ async function smartMix(s, say = () => {}) {
   const cover = t => t.clips.reduce((n, q) => n + (q.mute ? 0 : q.len), 0), lead = [...sung].sort((a, b) => isBack(a) - isBack(b) || cover(b) - cover(a))[0];
 
   // Only a sound the app put there by itself is replaced. A sound somebody picked or changed stays.
-  const was = new Map(sung.map(t => [t.id, ownSpace(clone(t.p))])), blend = t => (t.blend ?? 1) === 1, own = (t, p = ownSpace(t.p)) => blend(t) && (t.fresh ? [t.fresh, FIRST, soundMark(VIBES[homeVibe()].p)].includes(soundMark(p)) || t.vibe != null && sameSound(p, VIBES[t.vibe].p) : t.smart ? t.smart === soundMark(p) || ["lead", "back"].some(k => [.5, 1, 2].some(b => sameSound(p, { ...smartSound(k, c.bpm), ...(k === "lead" ? { dlyBeats: b } : {}) }))) : false);
-  const base = t => sung.find(q => q.id === t.lead && q !== t), layerOf = t => { const b = base(t); return b && t.layer && t.vibe == null && blend(t) && own(b, was.get(b.id)) ? [0, 1, 2, 3].find(i => sameSound(ownSpace(t.p), layerSound(clone(was.get(b.id)), t.layer, i))) ?? -1 : -1; };
+  const was = new Map(sung.map(t => [t.id, ownSpace(clone(t.p))])), blend = t => (t.blend ?? 1) === 1, own = (t, p = ownSpace(t.p)) => blend(t) && (t.fresh ? t.fresh === soundMark(t.p) || [t.fresh, FIRST, soundMark(VIBES[homeVibe()].p)].includes(soundMark(p)) || t.vibe != null && sameSound(p, VIBES[t.vibe].p) : t.smart ? t.smart === soundMark(p) || ["lead", "back"].some(k => [.5, 1, 2].some(b => sameSound(p, { ...smartSound(k, c.bpm), ...(k === "lead" ? { dlyBeats: b } : {}) }))) : false);
+  const base = t => sung.find(q => q.id === t.lead && q !== t), layerOf = t => { const b = base(t); return b && t.layer && t.vibe == null && blend(t) && own(b, was.get(b.id)) ? [0, 1, 2, 3].find(i => sameSound(ownSpace(t.p), layerSound(clone(was.get(b.id)), t.layer, i)) || sameSound(t.p, layerSound(clone(b.p), t.layer, i))) ?? -1 : -1; };
   const plan = sung.map(t => { const n = layerOf(t); return [t, n >= 0 ? "layer" : own(t) ? t === lead ? "lead" : "back" : null, n]; }), mine = plan.filter(([, k]) => k), kept = plan.filter(([, k]) => !k).map(([t]) => t);
-  if (sung.length) say("Listening to your voice");
+  if (sung.length) { for (const t of beat) t.p.pocket ??= .5; say("Listening to your voice"); }   // the beat steps back while the voice is in, unless somebody already decided about that
   for (const [t, kind, n] of mine.sort((a, b) => (a[1] === "layer") - (b[1] === "layer"))) {
     const old = t.p, keep = Object.fromEntries(Object.entries(t.p).filter(([k]) => PERSONAL.test(k) || EXTRA.test(k))); t.p = kind === "layer" ? { ...layerSound(ownSpace(clone(base(t).p)), t.layer, n), ...keep } : { ...keep, ...smartSound(kind, c.bpm) };
     if (kind !== "layer") { t.vibe = null; t.smart = soundMark(t.p); delete t.fresh; delete t.mine; delete t.was; }
@@ -40,7 +40,7 @@ async function smartMix(s, say = () => {}) {
   if (mine.length) {
     said.push(`Tuned your voice to ${keyName()}${twinKey() ? `. ${twinKey()} fits about as well, so its notes are allowed too` : ""}`);
     const mud = mine.some(([t]) => (t.p.fitMud || 0) <= -.5); said.push(mud ? "Cut the mud, evened out your voice and softened the S sounds" : "Evened out your voice and softened the S sounds");
-    if (beat.length && mine.some(([, k]) => k === "lead")) said.push("Added an echo in time with your beat");
+    if (beat.length && mine.some(([, k]) => k === "lead")) said.push("Added an echo in time with your beat, and the beat steps back while you sing");
   }
 
   // Levels: the lead just on top of the beat, everything sung behind it further back and to the sides.

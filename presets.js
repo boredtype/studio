@@ -194,6 +194,7 @@ const GROOVES = {
 // lead, so the words stay with the lead; it is squeezed harder, so it never jumps out; and it stands to the side.
 function layerSound(p, kind, n = 0) {
   const v = k => p[k] ?? DEFAULTS[k], side = n % 2 ? 1 : -1, tame = { compOn: 1, compMode: 4, compThr: Math.min(-32, v("compMode") >= 4 ? v("compThr") - 4 : -32), compMakeup: 2, compGrab: .9, compColor: v("compColor"), deessOn: 1, deess: Math.max(.737, v("deess")), harmOn: 0, mute: 0, solo: 0 };
+  if (!Object.keys(p).some(k => /On$/.test(k) && p[k])) return { ...p, mute: 0, solo: 0, ...(kind === "double" ? { gain: v("gain") * .45, pan: .55 * side } : kind === "harm" ? { gain: v("gain") * .4, pan: .4 * side } : { gain: v("gain") * .55, pan: .3 * side }) };   // a clean lead gets clean layers: only their place and level
   if (kind === "double") return { ...p, ...tame, gain: v("gain") * .45, pan: .55 * side, eqOn: 1, eqHpf: Math.max(170, v("eqHpf") + 60), eqLow: v("eqLow") - 2, eqPres: v("eqPres") - 2.5, eqAir: v("eqAir") - 2, airOn: 0, wideOn: 0, dlyOn: 0, tuneSpeed: Math.min(20, v("tuneSpeed")), revMix: v("revMix") * 1.15 };
   if (kind === "harm") return { ...p, ...tame, gain: v("gain") * .4, pan: .4 * side, eqOn: 1, eqHpf: Math.max(200, v("eqHpf") + 90), eqLow: v("eqLow") - 3, eqPres: v("eqPres") - 3, eqAir: v("eqAir") - 1, airOn: 0, tuneSpeed: Math.min(12, v("tuneSpeed")), wideOn: 1, wide: Math.max(.3, v("wide")), dlyMix: v("dlyMix") * .6, revOn: 1, revMix: Math.min(.5, Math.max(.2, v("revMix") * 1.5)) };
   // Ad-libs: thinner, further away and thrown around.
