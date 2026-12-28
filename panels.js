@@ -49,7 +49,6 @@ function clockNow(s, bt) {
   if (s === undefined) { const pos = Math.max(0, st[0]); s = pos / SR; bt = Math.max(0, (pos - song.grid) / spb()); } const a = $(".clk .bb"), tm = $(".clk .time"); if (!a) return;
   const v = `${Math.floor(bt / 4 + 1e-6) + 1}|${Math.floor(bt + 1e-6) % 4 + 1}`, lu = st[1] && st[192] > -60 && st[192] < 5, w = lu ? `${st[192].toFixed(1).replace("-", "−")} LUFS` : `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`; if (a.dataset.v !== v) { a.dataset.v = v; a.textContent = v.replace("|", "."); a.parentNode.setAttribute("aria-label", "Bar " + v.replace("|", ", beat ") + ". Song settings"); } if (tm.textContent !== w) tm.textContent = w;
 }
-const volText = v => v < .001 ? "Off" : (v > 1.006 ? "+" : "") + (20 * Math.log10(v)).toFixed(1).replace("-", "−").replace("−0.0", "0.0");
 
 // ---------- track meters: left and right, a line that holds the peak, and a red light that stays on after the track goes over 0 dB
 const hots = new Set(), tops = new Map(), holds = new Map();

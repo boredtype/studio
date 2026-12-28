@@ -7,17 +7,6 @@ const room = { v: 0, w: 0 };   // how bright the room is: up fast, down slowly
 const level = t => { const at = t.id < 16 ? 160 + 2 * t.id : 232 + 2 * t.id; return Math.max(st[at], st[at + 1]); };
 function glowTo(v) { v = clamp(v, 0, 1); room.v += (v - room.v) * (v > room.v ? .55 : .12); return room.v; }
 
-// ---------- volume of the picked track: rising bars, bright up to the level right now
-function drawVol() {
-  const c = $(".vst canvas"), t = tr(); if (!c || !t || !c.clientWidth) return; const [g, w, h] = fit(c), v = Math.sqrt(val(t, "gain") / 2), lv = st[1] ? clamp(1 + Math.log10(Math.max(level(t), 1e-4)) / 2.5, 0, 1) : 0, C = hue(t.color), dim = mix(C, "#17171a", .55), n = Math.floor(w / 4);
-  for (let i = 0; i < n; i++) { const p = i / (n - 1), y = 8 + 18 * p; g.fillStyle = p <= lv ? p > .92 ? "#ff5d4f" : C : p <= v ? dim : "#ffffff21"; g.fillRect(i * 4, (h - y) / 2, 2.4, y); }
-  g.fillStyle = "#fff"; g.beginPath(); g.roundRect(clamp(v, 0, 1) * (w - 6), (h - 38) / 2, 6, 38, 3); g.fill();
-}
-function volStrip() {
-  const e = $(".vst"), t = tr(); if (!e) return; e.hidden = !t || !!rec; if (e.hidden) return;
-  e.innerHTML = `<span class="vn">${esc(t.name)}</span><div class="tv" data-tv="${t.id}" role="slider" tabindex="0" aria-label="${esc(t.name)} volume" aria-valuetext="${volText(val(t, "gain"))} dB"><canvas></canvas></div><b class="vdb">${volText(val(t, "gain"))}</b>`; e.onpointerdown = q => { const v = q.target.closest("[data-tv]"); if (v) volDown(q, v); }; drawVol();
-}
-
 // ---------- the vocal booth: what you see while you sing
 const booth = { n: -30, pk: 0 };
 function boothOpen() {
@@ -45,7 +34,7 @@ function boothFrame(pos) {
   for (const [ex, al] of [[9, .13], [4, .22], [0, 1]]) { g.globalAlpha = al; g.fillStyle = C; let i = L.length - 1; for (let x = Math.floor(X); x > 0 && i >= 0; x -= 2) { const to = pos + (x - X) / px * SR, from = to - 2 / px * SR; let q = 0; if (to < rec.from) break; while (i >= 0 && L[i][0] > to) i--; for (let k = i; k >= 0 && L[k][0] > from; k--) q = Math.max(q, L[k][1]); if (!q && i >= 0) q = L[i][1]; const y = Math.min(1, q * 1.6) * (m - 6) + .6; if (ex && y < 3) continue; if (!ex && x > X - 14) g.fillStyle = "#fff"; else g.fillStyle = C; g.fillRect(x, m - y - ex / 2, ex ? 2 : 1.3, y * 2 + ex); } } g.globalAlpha = 1; g.fillStyle = "#fff"; g.fillRect(X, 4, 2, h - 8);
 }
 // The song screen's own light: the microphone and the room behind it follow the voice in the song.
-function stageFrame() { const d = $(".stage"); if (!d) return; const t = singer(); d.style.setProperty("--lv", glowTo(st[1] && t ? clamp(1 + Math.log10(Math.max(level(t), 1e-4)) / 2, 0, 1) : 0).toFixed(3)); drawVol(); }
+function stageFrame() { const d = $(".stage"); if (!d) return; const t = singer(); d.style.setProperty("--lv", glowTo(st[1] && t ? clamp(1 + Math.log10(Math.max(level(t), 1e-4)) / 2, 0, 1) : 0).toFixed(3)); }
 
 // ---------- a dial: a turned metal cap in 41 pictures, with marks of light around it
 const KNOB = new Image(); KNOB.src = "mics/knob.webp";
