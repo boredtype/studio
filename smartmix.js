@@ -3,8 +3,8 @@
 "use strict";
 // The tone was matched to three finished mixes, line by line, and stays within about 1.5 dB from voice to voice once the voice itself is measured (fitVoice).
 const SMART = {
-  lead: { ...VIBES.find(v => v.name === "Velvet smoke").p, tuneOn: 1, tuneSpeed: 4, tuneHuman: .2, tuneSteady: 0, tuneAmount: 1, tuneNatural: 0, eqLow: 1, eqMidF: 450, eqMid: 3, eqPres: 4.5, eqAir: 8, wideOn: 1, wide: .3, wideTime: .4, dlyOn: 1, dlyMode: 0, dlySmear: 0, dlyBeats: 1, dlyFb: .25, dlyMix: .18, dlyTone: .55, dlyPing: 1, dlyDuck: .3, revOn: 1, revMix: .1 },
-  back: { ...VIBES.find(v => v.name === "Ad-lib").p, tuneOn: 1, tuneSpeed: 4, tuneHuman: .2, tuneSteady: 0, tuneAmount: 1, tuneNatural: 0 }
+  lead: { ...VIBES.find(v => v.name === "Velvet smoke").p, tuneOn: 1, tuneSpeed: 4, tuneHuman: .2, tuneSteady: 40, tuneAmount: 1, tuneNatural: 0, eqLow: 1, eqMidF: 450, eqMid: 3, eqPres: 4.5, eqAir: 8, wideOn: 1, wide: .3, wideTime: .4, dlyOn: 1, dlyMode: 0, dlySmear: 0, dlyBeats: 1, dlyFb: .25, dlyMix: .18, dlyTone: .55, dlyPing: 1, dlyDuck: .3, revOn: 1, revMix: .1 },
+  back: { ...VIBES.find(v => v.name === "Ad-lib").p, tuneOn: 1, tuneSpeed: 4, tuneHuman: .2, tuneSteady: 40, tuneAmount: 1, tuneNatural: 0 }
 };
 // The echo lands on the beat, between a third and two thirds of a second whatever the tempo.
 const echoBeats = bpm => bpm < 95 ? .5 : bpm > 180 ? 2 : 1;
@@ -33,7 +33,7 @@ async function smartMix(s, say = () => {}) {
   if (sung.length) say("Listening to your voice");
   for (const [t, kind, n] of mine.sort((a, b) => (a[1] === "layer") - (b[1] === "layer"))) {
     const old = t.p, keep = Object.fromEntries(Object.entries(t.p).filter(([k]) => PERSONAL.test(k) || EXTRA.test(k))); t.p = kind === "layer" ? { ...layerSound(ownSpace(clone(base(t).p)), t.layer, n), ...keep } : { ...keep, ...smartSound(kind, c.bpm) };
-    if (kind !== "layer") { t.vibe = null; t.smart = soundMark(t.p); delete t.fresh; delete t.mine; }
+    if (kind !== "layer") { t.vibe = null; t.smart = soundMark(t.p); delete t.fresh; delete t.mine; delete t.was; }
     sameSpace(t.p, old);
     if (!t.p.fitOn) await fitVoice(t).catch(() => {}); if (gone()) return null;
   }
