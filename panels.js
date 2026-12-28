@@ -44,10 +44,9 @@ function tapFix(t, f) {
 }
 const fixTiles = t => `<p class="note fxn2">One change each, on top of your sound. Stack as many as you like.</p><div class="fixs">${fixList().map((f, i) => `<button data-fix="${i}" aria-pressed="${fixOn(t, f)}"><span><b>${esc(f.name)}</b><small>${esc(f.hint)}</small></span><i>${ic.chk}</i></button>`).join("")}</div>`;
 
-// ---------- the numbers on top: bar and beat, then the time
-function clockNow(s, bt) {
-  if (s === undefined) { const pos = Math.max(0, st[0]); s = pos / SR; bt = Math.max(0, (pos - song.grid) / spb()); } const a = $(".clk .bb"), tm = $(".clk .time"); if (!a) return;
-  const v = `${Math.floor(bt / 4 + 1e-6) + 1}|${Math.floor(bt + 1e-6) % 4 + 1}`, lu = st[1] && st[192] > -60 && st[192] < 5, w = lu ? `${st[192].toFixed(1).replace("-", "−")} LUFS` : `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`; if (a.dataset.v !== v) { a.dataset.v = v; a.textContent = v.replace("|", "."); a.parentNode.setAttribute("aria-label", "Bar " + v.replace("|", ", beat ") + ". Song settings"); } if (tm.textContent !== w) tm.textContent = w;
+// ---------- the clock on top: how far into the song you are, from 0:00.0
+function clockNow(s = Math.max(0, st[0]) / SR) {
+  const e = $(".clk .time"); if (!e) return; const t = Math.floor(s * 10 + 1e-6), w = `${Math.floor(t / 600)}:${String(Math.floor(t / 10) % 60).padStart(2, "0")}.${t % 10}`; if (e.textContent !== w) e.textContent = w;
 }
 
 // ---------- track meters: left and right, a line that holds the peak, and a red light that stays on after the track goes over 0 dB

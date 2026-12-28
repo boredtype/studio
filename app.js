@@ -474,7 +474,7 @@ const profileSheet = () => over("Edit profile", `<div class="pic">${face()}<butt
 function turn(v) { if (turn.at === v) return; turn.at = v; app.classList.add("turn"); clearTimeout(turn.t); turn.t = setTimeout(() => app.classList.remove("turn"), 320); }
 let wideSee = null;
 function studio() {
-  app.innerHTML = `<div class="top"><button class="ib" data-a="home" aria-label="Songs">${ic.back2}</button><div class="tt"><button class="name" data-a="name"><span></span></button><div class="nums"></div></div><button class="clk" data-a="name" aria-label="Song settings"><b class="bb"></b><small class="time"></small></button><button class="fin" data-a="master">Finish</button></div><button class="warn" data-a="export" ${save.bad ? "" : "hidden"}>${ic.warn}<span><b>This song isn't being saved</b><small>Your phone may be full. Tap to back it up.</small></span></button><div class="tlw"><div class="tl"><div class="inner"></div></div><i class="dusk"></i><i class="ph"></i></div><div class="dock stage"></div><div class="tools"></div>`;
+  app.innerHTML = `<div class="top"><button class="ib" data-a="home" aria-label="Songs">${ic.back2}</button><div class="tt"><button class="name" data-a="name"><span></span></button><div class="nums"></div></div><button class="clk" data-a="name" aria-label="Song settings"><b class="time"></b></button><button class="fin" data-a="master">Finish</button></div><button class="warn" data-a="export" ${save.bad ? "" : "hidden"}>${ic.warn}<span><b>This song isn't being saved</b><small>Your phone may be full. Tap to back it up.</small></span></button><div class="tlw"><div class="tl"><div class="inner"></div></div><i class="dusk"></i><i class="ph"></i></div><div class="dock stage"></div><div class="tools"></div>`;
   app.onclick = click; const tl = $(".tl"); tl.onpointerdown = tlDown; tl.onscroll = scrubbed; touchTl(tl); pinch(tl); draw(); turn("song");
   // Folding, turning, or a panel opening beside the song changes its room: draw it again in the new space, at the same spot.
   wideSee?.disconnect(); let w0 = tl.clientWidth, h0 = tl.clientHeight; wideSee = new ResizeObserver(() => { if (!tl.isConnected || tl.clientWidth === w0 && Math.abs(tl.clientHeight - h0) < 2) return; const wide = tl.clientWidth !== w0; w0 = tl.clientWidth; h0 = tl.clientHeight; if (wide && song) draw(); }); wideSee.observe(tl);
@@ -482,11 +482,15 @@ function studio() {
 // The playhead stays put and the song slides under it, so finding a spot is just a swipe.
 let org = HEAD, pad = 0, padR = 0, setTo = 0; const scrub = { t: 0, pos: 0 }, hand = { on: false, grab: false };
 // While a finger is on the tracks they belong to the finger: moving them from here would stop the swipe dead.
-function touchTl(el) { hand.on = hand.grab = false; const n = e => { hand.on = e.touches.length > 0; }; for (const k of ["touchstart", "touchend", "touchcancel"]) el.addEventListener(k, n, { passive: true }); }
+function touchTl(el) {
+  // The end is heard on the touched thing itself: a redraw can take it out of the page while the finger is still on it.
+  hand.on = hand.grab = false; const n = e => { hand.on = e.touches.length > 0; }; el.addEventListener("touchstart", e => { n(e); e.target.ontouchend = e.target.ontouchcancel = n; }, { passive: true });
+}
 function follow() { const tl = $(".tl"); if (!tl) return; gridAt(); if (hand.on && !rec && !pinch.on || Date.now() - scrub.t < 260 && scrub.by) return; const x = Math.max(0, st[0]) * z / spb(); if (Math.abs(tl.scrollLeft - x) >= .5) { tl.scrollLeft = x; } setTo = tl.scrollLeft; }
 function scrubbed() {
-  const tl = $(".tl"); if (!tl || Math.abs(tl.scrollLeft - setTo) < 1.500) return; if (rec) return follow(); setTo = tl.scrollLeft; if (st[1]) { stop(); st[1] = 0; transport(); } const f = Math.max(0, Math.round(tl.scrollLeft / z * spb())); Object.assign(scrub, { t: Date.now(), pos: f, by: 1 }); st[0] = f; frame();
-  clearTimeout(scrub.w); scrub.w = setTimeout(() => { scrub.t = Date.now(); scrub.by = 0; Host.cmd([[OP.SEEK, f]]); }, 90);
+  const tl = $(".tl"); if (!tl || Math.abs(tl.scrollLeft - setTo) < 1.500) return; if (rec) return follow(); setTo = tl.scrollLeft; if (st[1]) { stop(); scrub.on = true; st[1] = 0; } const f = Math.max(0, Math.round(tl.scrollLeft / z * spb())); Object.assign(scrub, { t: Date.now(), pos: f, by: 1 }); st[0] = f; frame();
+  clearTimeout(scrub.w); // A song that was playing carries on from where you let go.
+  scrub.w = setTimeout(function rest() { scrub.t = Date.now(); scrub.by = 0; if (!rest.sent) { rest.sent = true; Host.cmd([[OP.SEEK, f]]); } if (!scrub.on) return; if (hand.on || hand.grab) { scrub.w = setTimeout(rest, 60); return; } scrub.on = false; if (f < songEnd()) play(); else transport(); }, 90);
 }
 function draw() {
   if (!song || !$(".tl")) return; const ae = document.activeElement, foc = app.contains(ae) && !ae.closest(".sheet") ? ae.dataset.c ? `.clip[data-c="${ae.dataset.c}"]` : ae.dataset.a ? (ae.closest(".lane") ? `.lane[data-t="${ae.closest(".lane").dataset.t}"] ` : "") + `[data-a="${ae.dataset.a}"]` : "" : ""; $(".name span").textContent = song.name;
@@ -499,10 +503,16 @@ function draw() {
 // The track being drawn on, and where a volume sits in its lane. The rest is in lines.js.
 let lineOn = -1; const gy = g => (LH - 10) * (1 - Math.sqrt(clamp(g, 0, 2) / 2)) + 5, yg = y => 2 * clamp(1 - (y - 5) / (LH - 10), 0, 1) ** 2;
 // The ruler and the lines under the tracks: one picture, three screens wide, that moves with the song and is drawn again before its edge shows. Every line sits on the song's own BPM and first beat, on the same steps clips snap to.
-const win = { W: 0, a: 0, b: 0 }, beatsWide = () => Math.max(songEnd() / spb() + 32, 64), stepOf = () => z > 40 ? 4 : z > 14 ? 2 : 1;
+// The song has no right edge: there are always bars ahead, and more come as you swipe. Playing and saving still end with the last clip.
+const ahead = { id: 0, beats: 0 }, beatsWide = () => { if (ahead.id !== song.id) Object.assign(ahead, { id: song.id, beats: 0 }); return Math.max(songEnd() / spb() + 64, 192, ahead.beats); };
+function growTl(tl) {
+  const wide = tl.clientWidth, need = tl.scrollLeft + wide * 3; if (org + win.W >= need) return; ahead.id = song.id; ahead.beats = Math.ceil(need / z) + 128; const W = win.W = Math.ceil(ahead.beats * z);
+  $(".inner").style.width = org + W + padR + "px"; $(".ruler").style.width = W + pad + padR + "px"; win.b = 0;
+}
+const win = { W: 0, a: 0, b: 0 }, stepOf = () => z > 40 ? 4 : z > 14 ? 2 : 1;
 function drawRuler(W) { win.W = W; gridAt(true); document.querySelectorAll(".ruler .le").forEach((e, i) => { e.hidden = !song.loop; if (song.loop) e.style.left = pad + song.loop[i] / spb() * z + "px"; }); }
 function gridAt(now) {
-  const tl = $(".tl"), c = $(".ruler canvas"), b = $(".grid"); if (!tl || !c || !b) return; const wide = tl.clientWidth, sx = tl.scrollLeft; if (!now && sx >= win.a && sx + wide <= win.b) return;
+  const tl = $(".tl"), c = $(".ruler canvas"), b = $(".grid"); if (!tl || !c || !b) return; if (win.W) growTl(tl); const wide = tl.clientWidth, sx = tl.scrollLeft; if (!now && sx >= win.a && sx + wide <= win.b) return;
   const full = org + win.W + padR, L = Math.max(HEAD, Math.floor(sx - wide)), R = Math.min(full, Math.ceil(sx + wide * 2)), w = Math.max(1, R - L), D = Math.min(devicePixelRatio || 1, 3); win.a = L === HEAD ? -1e9 : L; win.b = R === full ? 1e9 : R;
   c.width = b.width = Math.round(w * D); c.height = RUL * D; b.height = 1; c.style.width = b.style.width = w + "px"; c.style.left = L - HEAD + "px"; b.style.left = L + "px"; c.style.height = RUL + "px";
   const g = c.getContext("2d"), k = b.getContext("2d"), o = org - L, off = o + song.grid / spb() * z, at = x => Math.round(x * D), px = Math.max(1, Math.round(D)), line = (x, a) => { k.fillStyle = `rgba(255,255,255,${a})`; k.fillRect(at(x), 0, px, 1); };
@@ -511,7 +521,7 @@ function gridAt(now) {
   for (let i = i0; i <= i1; i++) { const x = off + i * s, m = ((i % (n * 4)) + n * 4) % (n * 4), q = i / n / 4; if (m) { const a = m % n ? sub : beat; if (a > .004) line(x, a); } else line(x, q % 4 === 0 ? .3 : bar > 16 ? .2 : .09); }
   g.scale(D, D); g.font = "500 13px Hanken Grotesk,sans-serif"; const u = 1 / D;
   if (song.loop) { const [p, q] = song.loop.map(f => o + f / spb() * z); g.fillStyle = "#ffffff3d"; g.beginPath(); g.roundRect(p, 20, q - p, 20, 4); g.fill(); g.fillStyle = "#fff"; [p, q].forEach((x, i) => { g.beginPath(); g.roundRect(x - (i ? 5 : 0), 20, 5, 20, 2.500); g.fill(); }); }
-  for (let i = i0; i <= i1; i++) { const x = at(off + i * s) * u, m = ((i % (n * 4)) + n * 4) % (n * 4), q = i / n / 4; if (m) { if (m % n || beat < .05) continue; g.fillStyle = "#ffffff38"; g.fillRect(x, 35, 1, 5); continue; } if (q < 0 || q % bars) continue; g.fillStyle = "#a6a6ac"; g.fillRect(x, 24, 1, 16); g.fillText(q + 1, x + 6, 35); }
+  for (let i = i0; i <= i1; i++) { const x = at(off + i * s) * u, m = ((i % (n * 4)) + n * 4) % (n * 4), q = i / n / 4; if (m) { if (m % n || beat < .05) continue; g.fillStyle = "#ffffff38"; g.fillRect(x, 37, 1, 3); continue; } if (q < 0 || q % bars) continue; g.fillStyle = "#a6a6ac"; g.fillRect(x, 24, 1, 16); g.fillText(q + 1, x + 6, 35); }
 }
 // What can be stacked in a song, and what each layer looks like.
 const LAYERS = [["addb", "beat", "Add a beat", "Audio, stems or a MIDI file", 0], ["addvf", "lib", "Add vocals", "Voice memos, or files from another app", 5], ["addv", "mic", "Record a vocal", "On a new track", 1], ["addd", "drums", "Drums", "Beat pads and patterns", 3], ["addk", "keys", "Keys", "Piano, 808, bells, pads", 2], ["loops", "lay2", "Beats and loops", "Ready-made, in every style", 7], ["chopnew", "cut", "Chop", "Cut any sound into pads and flip it", 6]];
@@ -570,7 +580,7 @@ function dock() {
   const v = singer(), m = micOf(v), ib = (a, l, i, x = "") => `<button class="tb2" data-a="${a}" aria-label="${l}"${x}>${i}</button>`, lb = (a, i, n, x = "") => `<button class="sb2" data-a="${a}"${x}>${i}<span>${n}</span></button>`; d.style.setProperty("--mc", MICS[m][0]);
   d.innerHTML = `<div class="sgc"><button class="play" data-a="play" aria-label="Play">${ic.play}<span>Play</span></button><div>${ib("rew", "Back to start", ic.back)}${ib("loop", "Loop", ic.loop, ` aria-pressed="${!!song.loop}"`)}</div><div>${ib("undo", "Undo", ic.undo, undo.length ? "" : " disabled")}${ib("redo", "Redo", ic.redo, redo.length ? "" : " disabled")}</div></div><button class="rec" data-a="rec" aria-label="Record"><img src="${micImg(m, "c")}" alt=""><b>Tap to record</b></button><div class="sgc">${lb("mixme", ic.wand, "Auto mix")}<button class="sb2 addf" data-a="add" aria-label="Add a track">${ic.plus}<span>Add track</span></button>${lb("mixer", ic.mix, "Mixer", ` aria-pressed="${on}"`)}</div>`; transport();
 }
-function transport() { const p = $(".play"); if (!p) return; const on = st[1] > 0 || rec; if (p.dataset.on !== String(!!on)) { p.dataset.on = !!on; p.innerHTML = on ? `${ic.stop}<span>Stop</span>` : `${ic.play}<span>Play</span>`; p.setAttribute("aria-label", on ? "Stop" : "Play"); } $(".rec").classList.toggle("on", !!rec); document.querySelectorAll(".sheet [data-a=play]").forEach(q => { if (q.dataset.on !== String(!!on)) { q.dataset.on = !!on; q.innerHTML = (on ? ic.stop : ic.play) + (q.classList.contains("sb2") ? `<span>${on ? "Stop" : "Play"}</span>` : ""); } }); }
+function transport() { const p = $(".play"); if (!p) return; const on = st[1] > 0 || rec || scrub.on; if (p.dataset.on !== String(!!on)) { p.dataset.on = !!on; p.innerHTML = on ? `${ic.stop}<span>Stop</span>` : `${ic.play}<span>Play</span>`; p.setAttribute("aria-label", on ? "Stop" : "Play"); } $(".rec").classList.toggle("on", !!rec); document.querySelectorAll(".sheet [data-a=play]").forEach(q => { if (q.dataset.on !== String(!!on)) { q.dataset.on = !!on; q.innerHTML = (on ? ic.stop : ic.play) + (q.classList.contains("sb2") ? `<span>${on ? "Stop" : "Play"}</span>` : ""); } }); }
 function fitZoom() { const e = Math.max(32, songEnd() / spb()), w = ($(".tl")?.clientWidth || 390) - HEAD; z = clamp(w / Math.min(e, 34), 5, 24); draw(); }
 function zoom(f) { z = clamp(z * f, 1.500, 90); draw(); }
 // Two fingers stretch what is already on screen, because rebuilding it would take the touched clip away mid-gesture. It is drawn sharp when they lift.
@@ -598,7 +608,7 @@ function inkLive(l, w) {
 // If the phone can't keep up while a song plays, the light gets a little simpler. The sound is never touched.
 let paceAt = 0, slow = 0; function pace(now) { if (!st[1]) { paceAt = 0; return; } if (paceAt && now - paceAt < 200) { slow += ((now - paceAt > 20 ? 1 : 0) - slow) * .02; if (slow > .3) lite(true); } paceAt = now; requestAnimationFrame(pace); }
 function frame() {
-  if (!song || !$(".tl")) return; if (rec) recBar(); const pos = Math.max(0, st[0]), s = pos / SR, bt = Math.max(0, (pos - song.grid) / spb()); clockNow(s, bt); if (!rec) stageFrame();
+  if (!song || !$(".tl")) return; if (rec) recBar(); const pos = Math.max(0, st[0]), s = pos / SR; clockNow(s); if (!rec) stageFrame();
   follow(); if (st[1] || frame.m) { frame.m = st[1]; if (st[1]) tops.set("m", Math.max(tops.get("m") || 0, st[4], st[5])); app.querySelectorAll(".lane").forEach(l => { const u = $(".mt u", l), id = +l.dataset.t, at = id < 16 ? 160 + 2 * id : 232 + 2 * id, y = v => st[1] ? clamp(1 + Math.log10(Math.max(v, 1e-4)) / 2.5, 0, 1).toFixed(3) : 0; if (u) meterTo(l, u, id, st[at], st[at + 1], y); }); }
   const cd = $(".count"); if (rec && pos < rec.from) { const n = Math.ceil((rec.from - st[0]) / spb()); if (cd) cd.textContent = n; else app.insertAdjacentHTML("beforeend", `<div class="count">${n}</div>`); } else cd?.remove();
   if (rec && pos >= rec.from) { let l = $(".clip.live"); if (!l) { const L = $(`.lane[data-t="${rec.track}"]`); L?.insertAdjacentHTML("beforeend", `<div class="clip live"></div>`); l = $(".clip.live"); if (l) { l.style.left = org + rec.from / spb() * z + "px"; l.n = 0; } } if (l) { l.style.width = (pos - rec.from) / spb() * z + "px"; inkLive(l, (pos - rec.from) / spb() * z); } if (st[6] > .985) rec.clip = true; }
@@ -616,8 +626,8 @@ const late = []; Host.onState = s => {
 const showState = s => { const was = st[1]; if (!s[1] && Date.now() - scrub.t < 260) s[0] = scrub.pos; st = s; remember(); if (was !== s[1]) { transport(); if (s[1] && !paceAt) requestAnimationFrame(pace); } if (!Host.raf) { Host.raf = true; requestAnimationFrame(() => { Host.raf = false; transport(); frame(); }); } if (rec && !rec.ending && !s[2] && rec.seen) endRec(); if (rec && s[2]) rec.seen = true; const e = song && songEnd(); if (song && s[1] && !rec && !s[2] && !song.loop && e && s[0] > e + SR * 2.5) stop(); };
 
 // ---------- transport
-function play() { Host.start().catch(fail); if (st[0] > songEnd()) Host.cmd([[OP.SEEK, 0]]); Host.cmd([[OP.PLAY]]); }
-function stop() { Host.cmd([[OP.STOP]]); }
+function play() { scrub.on = false; Host.start().catch(fail); if (st[0] > songEnd()) Host.cmd([[OP.SEEK, 0]]); Host.cmd([[OP.PLAY]]); }
+function stop() { scrub.on = false; Host.cmd([[OP.STOP]]); }
 function seek(f) { if (rec) return; f = Math.max(0, Math.round(f)); Host.cmd([[OP.SEEK, f]]); late.length = 0; st[0] = f; Object.assign(scrub, { t: Date.now(), pos: f, by: 0 }); clearTimeout(scrub.w); frame(); }
 async function record(redo) {   // redo: the take this one replaces
   if (rec) return endRec(); if (busy) return; busy = true; try {
@@ -720,12 +730,14 @@ function tlDown(e) {
 }
 function dragClip(e, el, held) {
   const px = z / spb(), [t0, c] = clipById(+el.dataset.c); if (!c) return; const mode = e.target.classList.contains("l") ? "l" : e.target.classList.contains("r") ? "r" : "m", o = { ...c }, x0 = e.clientX, y0 = e.clientY, srcLen = c.loop ? Infinity : (peaks[c.src]?.length / 2 * 512 || c.off + c.len); let moved = false, before = clone(song), t = t0; hand.grab = true; try { el.setPointerCapture(e.pointerId); } catch {}
-  el.onpointermove = v => { if (pinch.on) return; const d = (v.clientX - x0) / px; if (!moved && Math.hypot(v.clientX - x0, v.clientY - y0) < 6) return; moved = true; const min = spb() / 4;
+  // Held at the edge of the screen, the song slides by under the clip.
+  const tl = $(".tl"), s0 = tl.scrollLeft, R = tl.getBoundingClientRect(); let last = e, raf = 0; const edge = () => { raf = 0; if (!hand.grab || !el.isConnected) return; const x = last.clientX, k = x > R.right - 40 ? x - R.right + 40 : x < R.left + HEAD + 24 ? x - R.left - HEAD - 24 : 0; if (!moved || !k) return; const was = tl.scrollLeft; tl.scrollLeft = Math.max(0, was + clamp(k * .3, -12, 12)); raf = requestAnimationFrame(edge); if (tl.scrollLeft !== was) move(last); };
+  const move = el.onpointermove = v => { if (pinch.on) return; last = v; if (!raf) raf = requestAnimationFrame(edge); const d = (v.clientX - x0 + tl.scrollLeft - s0) / px; if (!moved && Math.hypot(v.clientX - x0, v.clientY - y0) < 6) return; moved = true; const min = spb() / 4;
     if (mode === "m") { c.start = Math.round(snapTo(o.start + d)); const lane = document.elementsFromPoint(v.clientX, v.clientY).find(q => q.classList?.contains("lane")), nt = lane && song.tracks.find(q => q.id === +lane.dataset.t); if (nt && nt !== t && nt.type === t.type) { t.clips = t.clips.filter(q => q !== c); nt.clips.push(c); t = nt; lane.append(el); el.style.setProperty("--c", nt.color); } }
     else if (flipped(o) && !c.loop) { const s = mode === "l" ? Math.round(clamp(snapTo(o.start + d), Math.max(0, o.start - (srcLen - o.off - o.len)), o.start + o.len - min)) : o.start, en = mode === "r" ? Math.round(clamp(snapTo(o.start + o.len + d), o.start + min, o.start + o.len + o.off)) : o.start + o.len; c.start = s; c.len = en - s; c.off = mode === "r" ? o.off - (c.len - o.len) : o.off; }
     else if (mode === "l") { const s = Math.round(clamp(snapTo(o.start + d), Math.max(0, o.start - (c.loop ? 0 : o.off)), o.start + o.len - min)); c.start = s; c.off = o.off + s - o.start; c.len = o.len - (s - o.start); }
     else { const en = clamp(snapTo(o.start + o.len + d), o.start + min, o.start + srcLen - o.off); c.len = Math.round(en - o.start); }
-    el.style.left = org + c.start * px + "px"; el.style.width = c.len * px - 2 + "px"; if (mode !== "m") drawClip(t, c, px); };
+    el.style.left = org + c.start * px + "px"; el.style.width = c.len * px - 2 + "px"; if (mode !== "m") drawClip(t, c, px); else { const b = Math.round((c.start - song.grid) / spb() * 4) / 4, n = Math.floor(b / 4), w = b - n * 4; sayAt(v.clientX, el.getBoundingClientRect().top, `Bar ${n + 1}${w ? ", beat " + +(w + 1).toFixed(2) : ""}`); } };
   el.onpointerup = el.onpointercancel = () => { el.onpointermove = el.onpointerup = el.onpointercancel = null; hand.grab = false; el.classList.remove("held"); if (held) tlDown.moved = Date.now(); if (held && !moved) return draw(); if (moved) { delete c.reg; undo.push(before); redo = []; tlDown.moved = Date.now(); commit(); } };
 }
 

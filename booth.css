@@ -642,7 +642,7 @@ input[type=text],input[type=number],textarea,select{font-size:var(--f3)!importan
 .top .name{flex:none;width:100%;height:28px;padding:0 4px;text-align:left;line-height:28px;background:none;box-shadow:none}.top .name span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--f4);font-weight:var(--w3);letter-spacing:-.02em}
 .nums{display:flex;gap:0;height:22px;margin:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
 .nums button{flex:none;position:relative;padding:0 4px;height:22px;display:block;line-height:22px;font-size:var(--f1);color:var(--dim);white-space:nowrap;background:none;box-shadow:none}.nums button+button{box-shadow:none;margin-left:6px}.nums button:after{content:"";position:absolute;inset:-4px -3px -14px}
-.clk{flex:none;min-width:78px;padding:0 12px 0 8px;text-align:right;font-variant-numeric:tabular-nums}.clk b{display:block;font-size:var(--f6);font-weight:var(--w3);letter-spacing:-.03em;line-height:34px}.clk small{display:block;font-size:var(--f0);line-height:16px;color:var(--dim)}
+.clk{flex:none;min-width:96px;padding:0 12px 0 8px;text-align:right;font-variant-numeric:tabular-nums}.clk b{display:block;font-size:var(--f5);font-weight:var(--w3);letter-spacing:-.02em;line-height:44px}
 .fin{flex:none;height:40px;padding:0 16px;border-radius:var(--rp);background:#ffffff17;color:#fff;font-size:var(--f2);font-weight:var(--w2);box-shadow:none}
 .tlw{background:none}.tlw:after{content:none}
 .dusk{position:absolute;left:var(--head,92px);right:0;top:0;bottom:0;z-index:5;pointer-events:none;background:radial-gradient(150px 420px at calc(var(--ph) - var(--head,92px)) 0,#fff5e414,#0000),linear-gradient(90deg,#08080a00,#08080a00 calc(var(--ph) - var(--head,92px) + 90px),#08080a2e)}
@@ -923,7 +923,7 @@ h1,.big,.top .name,.wel h1,.count,.clk b,.mnm h1,.lf b,.head2 b{font-family:var(
 .hdb{position:sticky;left:0;width:var(--head,92px);height:0;z-index:1;pointer-events:none}.hdb i{top:0;bottom:auto;height:var(--gh,0);background-color:#08080a}.themed .hdb i{background-color:#08080ae6}
 .grid{top:40px;bottom:auto;height:var(--gh,0)}
 .th,.sel .th{box-shadow:inset 0 -1px #ffffff17}
-.clip.held{z-index:6;scale:1.03;box-shadow:inset 0 0 0 2px #fff,0 12px 28px #000!important;transition:scale .14s}
+.clip.held{z-index:6;scale:1 1.05;box-shadow:inset 0 0 0 2px #fff,0 12px 28px #000!important;transition:scale .14s}
 .stage:not(.low *):has(+.tools[hidden]){margin-bottom:max(14px,var(--sb))}
 /* On an upright phone the tracks reach both edges. */
 @media(orientation:portrait) and (max-width:599px){:root{--sl:0px;--sr:0px}}
