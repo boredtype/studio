@@ -822,3 +822,15 @@ h1,.big,.top .name,.wel h1,.count,.clk b,.mnm h1,.lf b,.head2 b{font-family:var(
 @media(max-width:380px){.nums button,.th .nm{letter-spacing:-.025em}}
 .lt em,.stx small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.025em;word-spacing:-.08em}.stx{min-width:0}
 .mth button{overflow:visible;white-space:nowrap}
+/* the EQ: sides you pull in, points you tap */
+.fx[data-f=eq] .gls{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.fx .hdl[hidden]{display:none}
+.fx .hdl.far{width:18px;height:18px;margin:-9px 0 0 -9px;background:var(--c);box-shadow:0 0 0 2px #17171a}
+.fx .hdl:not(.edge){z-index:2}.eqk{padding-bottom:6px}
+.fx .hdl.edge{top:78%;width:32px;height:56px;margin:-28px 0 0 -16px;border-radius:var(--rp);background:var(--c);box-shadow:0 0 0 3px #0009;color:#fff}.fx .hdl.edge.hi svg{rotate:180deg}.fx .hdl.edge.off{background:#2c2c33;color:#d9d9df}.fx .hdl.edge svg.i{width:18px;height:18px}
+.fx .hdl.edge.cur,.fx .hdl.edge.mv{background:#fff;color:#17171a}
+.eqr{display:flex;align-items:center;gap:8px;min-height:52px;margin-top:6px}.eqn{flex:1;min-width:0;height:48px;padding:0 2px;background:none;text-align:left}.eqn b{white-space:nowrap;display:flex;align-items:center;gap:4px;font-size:var(--f2);font-weight:var(--w3)}.eqn b svg.i{width:14px;height:14px;opacity:.6}.eqn[aria-expanded=true] svg.i{rotate:180deg}.eqn span{display:block;font-size:var(--f1);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.eqm{height:44px;padding:0 14px;border-radius:var(--rp);background:#ffffff14;color:#e2e1e8;font-size:var(--f1);font-weight:var(--w2);white-space:nowrap}.eqm[aria-checked=true]{background:#f0eff2;color:#17171a}
+.sheet .eqs{flex:none;padding:0;border-radius:var(--rp)}.sheet .eqs button{padding:0 11px;border-radius:var(--rp);font-size:var(--f1)}
+.eqa{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#ffffff14;color:#fff}.eqa svg.i{width:18px;height:18px}
+@media(max-width:350px){.eqr{gap:5px}.eqm{padding:0 10px}.sheet .eqs button{padding:0 8px}}
