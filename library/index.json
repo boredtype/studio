@@ -43,6 +43,27 @@
   ]
  },
  {
+  "id": "studio-drums",
+  "name": "Studio Drums",
+  "hint": "A session kit that answers to how hard you hit",
+  "cat": "drums",
+  "tags": [
+   "real",
+   "kit"
+  ],
+  "tier": "download",
+  "bytes": 1574009,
+  "range": [
+   36,
+   99
+  ],
+  "oneShot": true,
+  "sources": [
+   "virtuosity",
+   "franken"
+  ]
+ },
+ {
   "id": "grand",
   "name": "Grand Piano",
   "hint": "Big, clear and real",
