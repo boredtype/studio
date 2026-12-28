@@ -2,6 +2,8 @@
 const still = matchMedia("(prefers-reduced-motion:reduce)").matches, TAU = Math.PI * 2;
 const smooth = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 const mix = (a, b, k) => "#" + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, "0")).join("");
+// The same color at full strength: gray stays gray.
+const vivid = c => { const q = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), M = Math.max(...q), m = Math.min(...q); if (M - m < 32) return c; const s = Math.min(.92, (M - m) / M * 1.7), k = Math.max(M, 226); return "#" + q.map(v => Math.round(k * (1 - s * (M - v) / (M - m))).toString(16).padStart(2, "0")).join(""); };
 // Sizes a canvas to its box and hands back a clean context in CSS pixels.
 let thin = false; const lite = on => { thin = on; };   // for phones that can't keep up: fewer pixels, no widest glow
 function fit(c) { const d = Math.min(thin ? 1.5 : 2.5, devicePixelRatio || 1), w = c.clientWidth, h = c.clientHeight, g = c.getContext("2d"), W = Math.round(w * d), H = Math.round(h * d); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); return [g, w, h]; }

@@ -19,7 +19,7 @@ function tailPic(g, w, h, t, col, on = true) {
 }
 
 // ---- Pads: black rubber with a light inside. The light is tinted once for each color, then only its strength changes.
-const PADHUE = ["#a24fff", "#f2568a", "#5f7bff", "#1f86ff", "#22cbe6", "#f0a23f", "#0fbfb6", "#e05cf0"], padInk = new Map();
+const PADHUE = ["#a24fff", "#f2568a", "#5f7bff", "#1f86ff", "#22cbe6", "#ffa31f", "#0fbfb6", "#e05cf0"], padInk = new Map();
 function padLight(col) {
   if (padInk.has(col)) return padInk.get(col); const i = partPic("pad2lit"); if (!i) return ""; const c = document.createElement("canvas"), g = c.getContext("2d"), W = c.width = 200, H = c.height = 174; g.drawImage(i, 0, 0, W, H); const d = g.getImageData(0, 0, W, H), p = d.data, A = [1, 3, 5].map(q => parseInt(mix(col, "#ffffff", .42).slice(q, q + 2), 16)), B = [1, 3, 5].map(q => parseInt(col.slice(q, q + 2), 16));
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const q = (y * W + x) * 4, e = Math.min(1, Math.hypot((x - W / 2) / W, (y - H * .44) / H) * 1.7), lum = (p[q] + p[q + 1] + p[q + 2]) / 765 * p[q + 3] / 255; for (let z = 0; z < 3; z++) p[q + z] = e < .5 ? A[z] + (B[z] - A[z]) * e * 2 : B[z] * (1 - (e - .5) * 1.2); p[q + 3] = 255 * Math.min(1, lum * 1.15); }

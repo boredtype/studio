@@ -75,7 +75,7 @@ SHEETS.mic = el => {
 
 // ---------- dials that turn, and the pictures on the effect screens
 function turnTo(c, x, now) {
-  c.to = x; const col = () => mix((getComputedStyle(c).getPropertyValue("--c").trim() || "#8f6dff").slice(0, 7), "#ffffff", .3), show = () => { if (c.clientWidth) drawDial(c, c.x, col(), 1); };
+  c.to = x; const col = () => mix((getComputedStyle(c).getPropertyValue("--c").trim() || "#8a5cff").slice(0, 7), "#ffffff", .3), show = () => { if (c.clientWidth) drawDial(c, c.x, col(), 1); };
   if (now || c.x == null || still) { c.x = x; return c.clientWidth ? show() : requestAnimationFrame(show); }
   if (c.run) return; c.run = 1; const go = () => { const d = c.to - c.x; c.x = Math.abs(d) < .004 ? c.to : c.x + d * .28; show(); if (c.x !== c.to && c.isConnected) requestAnimationFrame(go); else c.run = 0; }; go();
 }
