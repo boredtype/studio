@@ -31,7 +31,7 @@ const PADS = ["Kick", "Snare", "Clap", "Hat", "Open hat", "Rim", "Perc", "Tom", 
 // What a drum track starts with, by feel: a little glue and a little room, or almost none.
 const DFX = {
   tight: { compOn: 1, ...C.fet, compThr: -14, compAtt: 8, compRel: 90, compMakeup: 2, compGrab: 0, revOn: 1, ...R.room, revLowcut: 700, revMix: .04 },
-  hard: { compOn: 1, ...C.fet, compThr: -18, compAtt: 5, compRel: 70, compMakeup: 3, compGrab: 0, driveOn: 1, driveMode: 0, drive: .22 },
+  hard: { compOn: 1, ...C.fet, compThr: -18, compAtt: 5, compRel: 70, compMakeup: 3, compGrab: 0, driveOn: 1, driveMode: 0, drive: .22, driveEven: 3 },
   old: { compOn: 1, ...C.opto, compThr: -18, compAtt: 12, compRel: 120, compMakeup: 2, compGrab: 0, driveOn: 1, driveMode: 1, drive: .3, eqOn: 1, eqHpf: 30, eqAir: -3, revOn: 1, ...R.room, revLowcut: 500, revMix: .07 },
   wide: { compOn: 1, ...C.fet, compThr: -13, compAtt: 10, compRel: 100, compMakeup: 1.5, compGrab: 0, revOn: 1, ...R.short, revLowcut: 900, revMix: .08 }
 };
