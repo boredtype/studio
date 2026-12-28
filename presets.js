@@ -133,10 +133,11 @@ const FIXES = [
 // shape: low shelf dB, high shelf dB, saturation, multiband amount, extra width, air, how hard the last stage works. lufs: how loud the finished song measures.
 // A song remembers its style by its place here: never move one. `old` ones stay for saved songs but aren't offered.
 const MASTERS = [
-  { name: "Off", hint: "Just your mix" }, { name: "Open", hint: "Streaming level, every hit stays big", lufs: -14, shape: [.5, .5, .08, .6, .08, .15, 0] }, { name: "Loud", hint: "Rap and trap level", lufs: -9, shape: [1, .5, .25, .2, .12, .25, .65] },
+  { name: "Off", hint: "Just your mix" }, { name: "Open", hint: "Streaming level, every hit stays big", lufs: -14, shape: [.5, .5, .08, .6, .08, .15, 0] }, { name: "Loud", hint: "Rap and trap level", lufs: -9, shape: [1, .5, .25, .2, .12, .25, .65], old: 1 },
   { name: "Warm", hint: "Heavy lows, soft highs", lufs: -10.5, shape: [2.8, -2.5, .5, .9, 0, 0, .4] }, { name: "Crisp", hint: "Bright, wide and clear", lufs: -10.5, shape: [-.5, 1.8, .1, .7, .28, .5, .4], old: 1 }, { name: "Bass", hint: "Heavy low end", lufs: -9.5, shape: [3.5, .2, .3, 1.1, .1, .15, .55], old: 1 },
   { name: "Max", hint: "As loud as it goes", lufs: -6, shape: [.5, .8, .35, .9, .15, .25, 1], old: 1 },
-  { name: "Match a song", hint: "Pick any song and get close to it", lufs: -9, shape: [0, 0, .15, .3, 0, 0, .65], match: 1 }
+  { name: "Match a song", hint: "Pick any song and get close to it", lufs: -9, shape: [0, 0, .15, .3, 0, 0, .65], match: 1 },
+  { name: "Smart", hint: "Listens to your song, then makes it full, loud and punchy", lufs: -8.2, shape: [1, .5, .25, .2, .12, .25, .85], lift: .5, smart: 1 }
 ];
 // Effects on one word or line. Order matches the engine's MV_ list. beats: choices for the timing control.
 const MOVES = [

@@ -1,14 +1,14 @@
 // Mastering that sounds like a song somebody picks. The song is measured on the device and let go: only these numbers and its name are kept, in song.master.ref:
 // { name, b: how loud each octave from 30 Hz is against the whole (dB), l: loudness (LUFS), w: side against middle above 250 Hz (dB) }.
 // What gets our song there is song.master.eq (nine octaves, dB) and song.master.wide (extra width).
-const MATCH = MASTERS.findIndex(m => m.match), EAR = 12, OCT = 9;
+const SMARTM = MASTERS.findIndex(m => m.smart), MATCH = MASTERS.findIndex(m => m.match), EAR = 12, OCT = 9;
 // As far as it may go, so a badly chosen song can't wreck a mix. Lows are lifted least: they eat the loudness.
 // Louder than about -8 LUFS, the files streaming services make from it start to clip. A song that is mostly sub stops a little earlier: a meter hardly hears sub, so holding that level would flatten the drums.
 const LIFT = [4, 5, 5, 5, 5, 5, 5, 5, 4.5], DROP = -6, QUIETEST = -14, LOUDEST = -8.2, WIDEST = .8, NARROWEST = -.7;
 const matchOn = m => !!MASTERS[m.style].match && !!m.ref, matchLoud = r => clamp(r.l, QUIETEST, LOUDEST - clamp((r.b[0] + 6) * .25, 0, 1.2)), matchHard = r => clamp(.65 + (matchLoud(r) + 9) * (matchLoud(r) > -9 ? .14 : .13), 0, 1);
-// What the engine tells about a stretch of sound, in two goes. `run` measures it with the extra commands it is given.
-async function hearTone(run) {
-  let a = await run([OP.MP, EAR, 1]), c = await run([OP.MP, EAR, 2]); const next = () => { const v = a % 256; a = Math.floor(a / 256); return v / 4 - 63.75; }, b = [next(), next(), next(), next(), next()], l = a / 20 - 100; a = c; b.push(next(), next(), next(), next()); return { b, l, w: a / 5 - 40 };
+// What the engine tells about a stretch of sound, in two goes, or only the five lowest octaves in one. `run` measures it with the extra commands it is given.
+async function hearTone(run, lows) {
+  let a = await run([OP.MP, EAR, 1]), c = lows ? 0 : await run([OP.MP, EAR, 2]); const next = () => { const v = a % 256; a = Math.floor(a / 256); return v / 4 - 63.75; }, b = [next(), next(), next(), next(), next()], l = a / 20 - 100; a = c; b.push(next(), next(), next(), next()); return { b, l, w: a / 5 - 40 };
 }
 // Measures a picked file and forgets it.
 async function readSong(file) {
