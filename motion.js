@@ -9,8 +9,8 @@ const CURVES = [["pan", "Pan", -1, 1], ["sendRev", "Shared reverb", 0, 1], ["sen
   ["scnMix", "Muffle or radio", 0, 1], ["scnHi", "Muffle top", 200, 18000, 1], ["scnLo", "Radio bottom", 20, 1500, 1], ["wide", "Doubler", 0, 1], ["imgAmt", "Width", 0, 1], ["modMix", "Chorus", 0, 1], ["modRate", "Chorus speed", .02, 12], ["modDepth", "Chorus depth", 0, 1], ["flgMix", "Flanger", 0, 1], ["flgFb", "Flanger feedback", -.97, .97], ["irMix", "Place", 0, 1], ["pocket", "Ducking", 0, 1]];
 const CURVE_BY = Object.fromEntries(CURVES.map(c => [c[0], c])), POINTS = 64, LINES = 64;
 // The engine's numbers for the effects that can move, and the order they're built in.
-const UNIT = { eq: 1, deq: 2, dees: 3, comp: 4, mb: 5, drive: 6, scn: 7, wide: 8, mod: 9, flg: 10, img: 11, dly: 12, rev: 13, ir: 14 };
-const ORDERED = ["eq", "deq", "dees", "comp", "mb", "drive", "scn", "ir", "wide", "mod", "flg", "img", "dly", "rev"];
+const UNIT = { eq: 1, deq: 2, dees: 3, comp: 4, mb: 5, drive: 6, scn: 7, wide: 8, mod: 9, flg: 10, img: 11, dly: 12, rev: 13, ir: 14, tub: 15, con: 16 };
+const ORDERED = ["eq", "deq", "dees", "con", "comp", "tub", "mb", "drive", "scn", "ir", "wide", "mod", "flg", "img", "dly", "rev"];
 const fxOrder = t => t?.order || ORDERED;
 // Every effect once: unknown ones dropped, missing ones back where they usually stand.
 function cleanOrder(o) { if (!Array.isArray(o)) return null; const a = [...new Set(o.filter(k => Object.hasOwn(UNIT, k)))]; ORDERED.forEach((k, i) => { if (!a.includes(k)) a.splice(i ? a.indexOf(ORDERED[i - 1]) + 1 : 0, 0, k); }); return a.join() === ORDERED.join() ? null : a; }

@@ -960,3 +960,4 @@ html.pwa{--st:calc(env(safe-area-inset-top) + min(env(safe-area-inset-top),26px)
 .fx .dials,.dials{justify-items:center}.dials.n2{grid-template-columns:none;grid-auto-columns:minmax(0,168px);justify-content:center}
 .note,.hint,.sheet p{text-wrap:pretty}
 @media(max-width:374px){.tl2 .sy{grid-template-columns:64px minmax(0,1fr);column-gap:10px}.tl2 .fxp{width:64px;height:44px}.tl2 b{white-space:nowrap}.mr:not(.two) button{font-size:var(--f2);padding-left:0;padding-right:0}}
+.pnl .inf .gr { white-space: nowrap; }

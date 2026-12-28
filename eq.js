@@ -103,3 +103,16 @@ function eqWire(t, el, pic, api) {
     if ("eqa" in d) { const i = eqUsed(t, 4) ? 5 : 4; put({ [EQP[i].g]: 0, [EQP[i].f]: i === 4 ? 700 : 2000 }); eqSel = i; } if (pro.eq) return api.re(); line.innerHTML = eqLine(t); api.all(); };
   eqMarks(t, el);
 }
+// The tube EQ and the desk channel, worked out as in engine/tone.h.
+function tubeShape(t) {
+  const v = k => val(t, k), F = [], c = 2 * SR, q = c * c, hill = (f, a, w, s = 1) => { if (a < .001) return; const [d, N] = tubHill(a, w); F.push(bell(f, clamp(10 ** (d / 40) * 3160 / Math.max(N, 1), .25, 4), s * d)); };
+  { const b = v("tubLow"), u = v("tubCut"), B = 8200 * b * b, A = 110000 * u ** 3, t2 = B * 28e-6 / v("tubLowF"), t1 = A * 1e-6 / v("tubLowF"), n0 = (1000 + B) * 11, n1 = (1000 * t2 + (1000 + B) * t1) * 11, n2 = 1000 * t1 * t2 * 11, d0 = 11000 + A + B, d1 = 11000 * (t1 + t2) + A * t2 + B * t1, d2 = 11000 * t1 * t2; F.push(bq.nz(n0 + n1 * c + n2 * q, 2 * n0 - 2 * n2 * q, n0 - n1 * c + n2 * q, d0 + d1 * c + d2 * q, 2 * d0 - 2 * d2 * q, d0 - d1 * c + d2 * q)); }
+  hill(v("tubHiF"), v("tubHi"), v("tubWide")); hill(v("tubBodyF"), v("tubBody"), .75); hill(v("tubDipF"), v("tubDip"), .75, -1); hill(v("tubBiteF"), v("tubBite") * .9, .75);
+  const T = 6.2 * v("tubTop") ** 2 / (TAU * v("tubTopF")); if (T > 0) { const a = Math.exp(-1 / (T * SR)), m = 1 / Math.sqrt(1 + (Math.PI * SR * T) ** 2), p = 1 - a, r = m * (1 + a); F.push([(p + r) / 2, (p - r) / 2, 0, -a, 0]); }
+  return f => F.reduce((a, b) => a + mag(b, f), 0);
+}
+function deskShape(t) {
+  const v = k => val(t, k), F = [], tight = d => .55 + .075 * Math.abs(d), hp = v("conHpf"); if (hp > 16.5) { const a = Math.exp(-TAU * hp / SR); F.push(bq.hp(hp, 1), [(1 + a) / 2, -(1 + a) / 2, 0, -a, 0]); }
+  F.push(shelf(v("conLowF"), v("conLow"), false), bell(v("conLowF") * 2.3, .9, -.13 * v("conLow")), bell(v("conMudF"), tight(v("conMud")), v("conMud")), bell(v("conBiteF"), tight(v("conBite")), v("conBite")), shelf(v("conAirF"), v("conAir"), true), bell(v("conAirF") / 2.3, .9, -.13 * v("conAir")));
+  return f => F.reduce((a, b) => a + mag(b, f), 0);
+}
