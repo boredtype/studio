@@ -65,7 +65,7 @@ async function smartMix(s, say = () => {}) {
     }
   }
 
-  const m = c.master, touched = m.set || m.style !== 1 || (m.amt ?? 1) !== 1 || (m.gain ?? 1) !== 1 || Object.values(m.x || {}).some(v => v); if (!touched && beat.length) { m.style = SMARTM; delete m.push; }
+  const m = c.master, touched = m.set || m.style !== 1 || (m.amt ?? 1) !== 1 || (m.gain ?? 1) !== 1 || Object.values(m.x || {}).some(v => v); if (!touched && beat.length) { m.style = SMARTM; m.cut = 1; delete m.push; }
   if (MASTERS[m.style].shape) { say("Mastering your song"); const got = await fitMaster(c); if (gone()) return null; if (got > -60) said.push(`Mastered it to ${got.toFixed(1)} LUFS`); }
   if (kept.length) { if (said.length > 4) said.splice(4); said.push(kept.length > 1 ? "Kept the sound on your other voices" : `Kept your sound on ${kept[0].name}`); }
   return { tracks: c.tracks, master: c.master, said: said.slice(0, 5) };
