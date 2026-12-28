@@ -30,7 +30,7 @@ SHEETS.unmix = (el, arg) => {
     on(b) {
       const say = $(".umn", b), bar = $(".prog", b), go = $(".umg", b), end = $('[data-um="stop"]', b), t0 = Date.now(), v0 = unmixing?.v || 0;
       const show = sheet.show = () => { const on = !!unmixing, v = unmixing?.v || 0; bar.hidden = end.hidden = !on; go.hidden = on; $("i", bar).style.width = v * 100 + "%"; const past = (Date.now() - t0) / 1000, left = v - v0 > .08 && past > 8 ? past / (v - v0) * (1 - v) : 0;
-        say.textContent = on ? `${unmixing.many > 2 ? "Pulling every part out" : "Pulling the vocals out of the beat"}… ${Math.round(v * 100)}%${left ? `, about ${Math.ceil(left / 60)} min left` : ""}. You can close this and carry on, just keep Voxade open.` : `Takes this song apart into its own tracks. It all happens on your phone. Only use music you have the right to use.${secs > 330 ? " This one is long, so it will take a while." : ""}`; }; show();
+        say.textContent = on ? `${unmixing.many > 2 ? "Pulling every part out" : "Pulling the vocals out of the beat"}… ${Math.round(v * 100)}%${left ? `, about ${Math.ceil(left / 60)} min left` : ""}. You can close this and carry on, just keep RAGE MIX STUDIO open.` : `Takes this song apart into its own tracks. It all happens on your phone. Only use music you have the right to use.${secs > 330 ? " This one is long, so it will take a while." : ""}`; }; show();
       go.onclick = e => { const x = e.target.closest("[data-um]"); if (!x) return; unmix(src, "", +x.dataset.um).catch(fail); show(); }; end.onclick = () => { Host.splitStop(); };
     } };
 };
