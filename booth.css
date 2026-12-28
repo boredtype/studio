@@ -916,3 +916,5 @@ h1,.big,.top .name,.wel h1,.count,.clk b,.mnm h1,.lf b,.head2 b{font-family:var(
 .big.ghost,.sheet .big.ghost,.sheet:not(.full) .big.ghost{background:none!important;box-shadow:none;color:#d6d5dc}
 .b-find:has(+.ipk){position:relative;z-index:2;width:56%;margin:0 0 -56px;top:8px}.b-find:has(+.ipk) input{height:40px;border-radius:var(--rp);background:#0b0b0fd9;box-shadow:inset 0 0 0 .5px #ffffff3d}
 .rcn b{color:#fff}@media(max-height:720px){.rcd canvas{width:min(100%,36dvh)}.rcn{margin-top:10px}.rcn b{font-size:var(--f5)}.rcn+.note{display:none}}
+.say{position:fixed;z-index:999;translate:-50% 0;pointer-events:none;white-space:nowrap;padding:9px 15px;border-radius:var(--rp);background:#f0eff2;color:#17171a;font-size:var(--f2);font-weight:var(--w3);font-variant-numeric:tabular-nums;box-shadow:0 8px 24px #000a;opacity:0;transition:opacity .2s}.say.on{opacity:1;transition-duration:.05s}
+.say small{display:block;margin-top:2px;font-size:var(--f1);font-weight:var(--w1);color:#55555e}
